@@ -1,4 +1,3 @@
-
 import Address from './address';
 import InternalAddress from './internal-address';
 

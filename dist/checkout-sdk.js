@@ -61,7 +61,7 @@ module.exports =
 /******/ 	__webpack_require__.p = "";
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 93);
+/******/ 	return __webpack_require__(__webpack_require__.s = 260);
 /******/ })
 /************************************************************************/
 /******/ ([
@@ -72,36 +72,38 @@ module.exports = require("tslib");
 
 /***/ }),
 /* 1 */
-/***/ (function(module, exports) {
-
-module.exports = require("@bigcommerce/data-store");
-
-/***/ }),
-/* 2 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var invalid_argument_error_1 = __webpack_require__(94);
+var invalid_argument_error_1 = __webpack_require__(93);
 exports.InvalidArgumentError = invalid_argument_error_1.default;
-var missing_data_error_1 = __webpack_require__(102);
+var missing_data_error_1 = __webpack_require__(103);
 exports.MissingDataError = missing_data_error_1.default;
-var not_implemented_error_1 = __webpack_require__(103);
+exports.MissingDataErrorType = missing_data_error_1.MissingDataErrorType;
+var not_implemented_error_1 = __webpack_require__(104);
 exports.NotImplementedError = not_implemented_error_1.default;
-var not_initialized_error_1 = __webpack_require__(104);
+var not_initialized_error_1 = __webpack_require__(105);
 exports.NotInitializedError = not_initialized_error_1.default;
-var request_error_1 = __webpack_require__(29);
+exports.NotInitializedErrorType = not_initialized_error_1.NotInitializedErrorType;
+var request_error_1 = __webpack_require__(32);
 exports.RequestError = request_error_1.default;
-var standard_error_1 = __webpack_require__(14);
+var standard_error_1 = __webpack_require__(18);
 exports.StandardError = standard_error_1.default;
-var timeout_error_1 = __webpack_require__(105);
+var timeout_error_1 = __webpack_require__(106);
 exports.TimeoutError = timeout_error_1.default;
-var unrecoverable_error_1 = __webpack_require__(106);
+var unrecoverable_error_1 = __webpack_require__(107);
 exports.UnrecoverableError = unrecoverable_error_1.default;
-var unsupported_browser_error_1 = __webpack_require__(107);
+var unsupported_browser_error_1 = __webpack_require__(108);
 exports.UnsupportedBrowserError = unsupported_browser_error_1.default;
 
+
+/***/ }),
+/* 2 */
+/***/ (function(module, exports) {
+
+module.exports = require("@bigcommerce/data-store");
 
 /***/ }),
 /* 3 */
@@ -135,42 +137,7 @@ module.exports = require("rxjs/Observable");
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-tslib_1.__exportStar(__webpack_require__(28), exports);
-var checkout_default_includes_1 = __webpack_require__(46);
-exports.CheckoutDefaultIncludes = checkout_default_includes_1.default;
-var checkout_action_creator_1 = __webpack_require__(47);
-exports.CheckoutActionCreator = checkout_action_creator_1.default;
-var checkout_client_1 = __webpack_require__(49);
-exports.CheckoutClient = checkout_client_1.default;
-var checkout_request_sender_1 = __webpack_require__(30);
-exports.CheckoutRequestSender = checkout_request_sender_1.default;
-var checkout_service_1 = __webpack_require__(50);
-exports.CheckoutService = checkout_service_1.default;
-var checkout_store_error_selector_1 = __webpack_require__(110);
-exports.CheckoutStoreErrorSelector = checkout_store_error_selector_1.default;
-var checkout_store_selector_1 = __webpack_require__(112);
-exports.CheckoutStoreSelector = checkout_store_selector_1.default;
-var checkout_store_status_selector_1 = __webpack_require__(113);
-exports.CheckoutStoreStatusSelector = checkout_store_status_selector_1.default;
-var checkout_validator_1 = __webpack_require__(52);
-exports.CheckoutValidator = checkout_validator_1.default;
-var create_checkout_client_1 = __webpack_require__(79);
-exports.createCheckoutClient = create_checkout_client_1.default;
-var create_checkout_service_1 = __webpack_require__(234);
-exports.createCheckoutService = create_checkout_service_1.default;
-var create_checkout_store_1 = __webpack_require__(90);
-exports.createCheckoutStore = create_checkout_store_1.default;
-
-
-/***/ }),
-/* 7 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var errors_1 = __webpack_require__(63);
+var errors_1 = __webpack_require__(59);
 var PaymentStrategy = /** @class */ (function () {
     function PaymentStrategy(_store) {
         this._store = _store;
@@ -193,21 +160,64 @@ exports.default = PaymentStrategy;
 
 
 /***/ }),
+/* 7 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+tslib_1.__exportStar(__webpack_require__(31), exports);
+var checkout_default_includes_1 = __webpack_require__(44);
+exports.CheckoutDefaultIncludes = checkout_default_includes_1.default;
+var checkout_action_creator_1 = __webpack_require__(45);
+exports.CheckoutActionCreator = checkout_action_creator_1.default;
+var checkout_client_1 = __webpack_require__(49);
+exports.CheckoutClient = checkout_client_1.default;
+var checkout_request_sender_1 = __webpack_require__(33);
+exports.CheckoutRequestSender = checkout_request_sender_1.default;
+var checkout_selector_1 = __webpack_require__(50);
+exports.CheckoutSelector = checkout_selector_1.default;
+var checkout_service_1 = __webpack_require__(52);
+exports.CheckoutService = checkout_service_1.default;
+var checkout_store_error_selector_1 = __webpack_require__(119);
+exports.CheckoutStoreErrorSelector = checkout_store_error_selector_1.default;
+var checkout_store_selector_1 = __webpack_require__(120);
+exports.CheckoutStoreSelector = checkout_store_selector_1.default;
+var checkout_store_status_selector_1 = __webpack_require__(232);
+exports.CheckoutStoreStatusSelector = checkout_store_status_selector_1.default;
+var checkout_validator_1 = __webpack_require__(84);
+exports.CheckoutValidator = checkout_validator_1.default;
+var create_checkout_client_1 = __webpack_require__(85);
+exports.createCheckoutClient = create_checkout_client_1.default;
+var create_checkout_service_1 = __webpack_require__(243);
+exports.createCheckoutService = create_checkout_service_1.default;
+var create_checkout_store_1 = __webpack_require__(89);
+exports.createCheckoutStore = create_checkout_store_1.default;
+var create_internal_checkout_selectors_1 = __webpack_require__(90);
+exports.createInternalCheckoutSelectors = create_internal_checkout_selectors_1.default;
+
+
+/***/ }),
 /* 8 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var bind_decorator_1 = __webpack_require__(95);
+var bind_decorator_1 = __webpack_require__(94);
 exports.bindDecorator = bind_decorator_1.default;
-var create_freeze_proxy_1 = __webpack_require__(96);
+var create_freeze_proxy_1 = __webpack_require__(95);
 exports.createFreezeProxy = create_freeze_proxy_1.default;
 exports.createFreezeProxies = create_freeze_proxy_1.createFreezeProxies;
-var cancellable_promise_1 = __webpack_require__(97);
+var cancellable_promise_1 = __webpack_require__(96);
 exports.CancellablePromise = cancellable_promise_1.default;
-var get_environment_1 = __webpack_require__(98);
+var get_environment_1 = __webpack_require__(97);
 exports.getEnvironment = get_environment_1.default;
+var is_equal_1 = __webpack_require__(98);
+exports.isEqual = is_equal_1.default;
+var is_private_1 = __webpack_require__(47);
+exports.isPrivate = is_private_1.default;
 var merge_or_push_1 = __webpack_require__(99);
 exports.mergeOrPush = merge_or_push_1.default;
 var omit_deep_1 = __webpack_require__(48);
@@ -216,6 +226,8 @@ var omit_private_1 = __webpack_require__(100);
 exports.omitPrivate = omit_private_1.default;
 var set_prototype_of_1 = __webpack_require__(101);
 exports.setPrototypeOf = set_prototype_of_1.default;
+var to_single_line_1 = __webpack_require__(102);
+exports.toSingleLine = to_single_line_1.default;
 
 
 /***/ }),
@@ -225,25 +237,25 @@ exports.setPrototypeOf = set_prototype_of_1.default;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var amount_transformer_1 = __webpack_require__(114);
+var amount_transformer_1 = __webpack_require__(124);
 exports.AmountTransformer = amount_transformer_1.default;
-var cart_comparator_1 = __webpack_require__(53);
+var cart_comparator_1 = __webpack_require__(125);
 exports.CartComparator = cart_comparator_1.default;
-var cart_reducer_1 = __webpack_require__(115);
+var cart_reducer_1 = __webpack_require__(126);
 exports.cartReducer = cart_reducer_1.default;
-var cart_request_sender_1 = __webpack_require__(202);
+var cart_request_sender_1 = __webpack_require__(127);
 exports.CartRequestSender = cart_request_sender_1.default;
-var cart_selector_1 = __webpack_require__(203);
+var cart_selector_1 = __webpack_require__(128);
 exports.CartSelector = cart_selector_1.default;
-var map_to_internal_cart_1 = __webpack_require__(41);
+var map_to_internal_cart_1 = __webpack_require__(55);
 exports.map = map_to_internal_cart_1.default;
-var map_gift_certificate_to_internal_line_item_1 = __webpack_require__(77);
+var map_gift_certificate_to_internal_line_item_1 = __webpack_require__(82);
 exports.mapGiftCertificateToInternalLineItem = map_gift_certificate_to_internal_line_item_1.default;
-var map_to_internal_cart_2 = __webpack_require__(41);
+var map_to_internal_cart_2 = __webpack_require__(55);
 exports.mapToInternalCart = map_to_internal_cart_2.default;
-var map_to_internal_line_item_1 = __webpack_require__(78);
+var map_to_internal_line_item_1 = __webpack_require__(83);
 exports.mapToInternalLineItem = map_to_internal_line_item_1.default;
-var map_to_internal_line_items_1 = __webpack_require__(76);
+var map_to_internal_line_items_1 = __webpack_require__(81);
 exports.mapToInternalLineItems = map_to_internal_line_items_1.default;
 
 
@@ -254,12 +266,18 @@ exports.mapToInternalLineItems = map_to_internal_line_items_1.default;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var payment_argument_invalid_error_1 = __webpack_require__(154);
-exports.PaymentArgumentInvalidError = payment_argument_invalid_error_1.default;
-var payment_method_invalid_error_1 = __webpack_require__(155);
-exports.PaymentMethodInvalidError = payment_method_invalid_error_1.default;
-var payment_method_cancelled_error_1 = __webpack_require__(156);
-exports.PaymentMethodCancelledError = payment_method_cancelled_error_1.default;
+var tslib_1 = __webpack_require__(0);
+tslib_1.__exportStar(__webpack_require__(34), exports);
+var order_action_creator_1 = __webpack_require__(133);
+exports.OrderActionCreator = order_action_creator_1.default;
+var order_reducer_1 = __webpack_require__(134);
+exports.orderReducer = order_reducer_1.default;
+var order_request_sender_1 = __webpack_require__(135);
+exports.OrderRequestSender = order_request_sender_1.default;
+var order_selector_1 = __webpack_require__(136);
+exports.OrderSelector = order_selector_1.default;
+var map_to_internal_order_1 = __webpack_require__(137);
+exports.mapToInternalOrder = map_to_internal_order_1.default;
 
 
 /***/ }),
@@ -269,26 +287,10 @@ exports.PaymentMethodCancelledError = payment_method_cancelled_error_1.default;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var create_customer_strategy_registry_1 = __webpack_require__(116);
-exports.createCustomerStrategyRegistry = create_customer_strategy_registry_1.default;
-var customer_actions_1 = __webpack_require__(40);
-exports.CustomerActionType = customer_actions_1.CustomerActionType;
-var customer_reducer_1 = __webpack_require__(193);
-exports.customerReducer = customer_reducer_1.default;
-var customer_action_creator_1 = __webpack_require__(73);
-exports.CustomerActionCreator = customer_action_creator_1.default;
-var customer_request_sender_1 = __webpack_require__(194);
-exports.CustomerRequestSender = customer_request_sender_1.default;
-var customer_selector_1 = __webpack_require__(195);
-exports.CustomerSelector = customer_selector_1.default;
-var customer_strategy_action_creator_1 = __webpack_require__(196);
-exports.CustomerStrategyActionCreator = customer_strategy_action_creator_1.default;
-var customer_strategy_selector_1 = __webpack_require__(197);
-exports.CustomerStrategySelector = customer_strategy_selector_1.default;
-var customer_strategy_reducer_1 = __webpack_require__(198);
-exports.customerStrategyReducer = customer_strategy_reducer_1.default;
-var map_to_internal_customer_1 = __webpack_require__(74);
-exports.mapToInternalCustomer = map_to_internal_customer_1.default;
+var content_type_1 = __webpack_require__(109);
+exports.ContentType = content_type_1.default;
+var to_form_url_encoded_1 = __webpack_require__(110);
+exports.toFormUrlEncoded = to_form_url_encoded_1.default;
 
 
 /***/ }),
@@ -298,44 +300,175 @@ exports.mapToInternalCustomer = map_to_internal_customer_1.default;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-tslib_1.__exportStar(__webpack_require__(35), exports);
-var create_payment_client_1 = __webpack_require__(118);
-exports.createPaymentClient = create_payment_client_1.default;
-var create_payment_strategy_registry_1 = __webpack_require__(120);
-exports.createPaymentStrategyRegistry = create_payment_strategy_registry_1.default;
-var payment_action_creator_1 = __webpack_require__(56);
-exports.PaymentActionCreator = payment_action_creator_1.default;
-var payment_method_action_creator_1 = __webpack_require__(59);
-exports.PaymentMethodActionCreator = payment_method_action_creator_1.default;
-var payment_method_reducer_1 = __webpack_require__(181);
-exports.paymentMethodReducer = payment_method_reducer_1.default;
-var payment_method_request_sender_1 = __webpack_require__(182);
-exports.PaymentMethodRequestSender = payment_method_request_sender_1.default;
-var payment_method_selector_1 = __webpack_require__(183);
-exports.PaymentMethodSelector = payment_method_selector_1.default;
-var payment_reducer_1 = __webpack_require__(184);
-exports.paymentReducer = payment_reducer_1.default;
-var payment_request_sender_1 = __webpack_require__(61);
-exports.PaymentRequestSender = payment_request_sender_1.default;
-var payment_strategy_action_creator_1 = __webpack_require__(185);
-exports.PaymentStrategyActionCreator = payment_strategy_action_creator_1.default;
-var payment_strategy_reducer_1 = __webpack_require__(187);
-exports.paymentStrategyReducer = payment_strategy_reducer_1.default;
-var payment_strategy_registry_1 = __webpack_require__(62);
-exports.PaymentStrategyRegistry = payment_strategy_registry_1.default;
-var payment_strategy_selector_1 = __webpack_require__(188);
-exports.PaymentStrategySelector = payment_strategy_selector_1.default;
+var payment_argument_invalid_error_1 = __webpack_require__(115);
+exports.PaymentArgumentInvalidError = payment_argument_invalid_error_1.default;
+var payment_method_invalid_error_1 = __webpack_require__(116);
+exports.PaymentMethodInvalidError = payment_method_invalid_error_1.default;
+var payment_method_cancelled_error_1 = __webpack_require__(117);
+exports.PaymentMethodCancelledError = payment_method_cancelled_error_1.default;
 
 
 /***/ }),
 /* 13 */
-/***/ (function(module, exports) {
+/***/ (function(module, exports, __webpack_require__) {
 
-module.exports = require("@bigcommerce/request-sender");
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+tslib_1.__exportStar(__webpack_require__(35), exports);
+tslib_1.__exportStar(__webpack_require__(20), exports);
+var create_payment_client_1 = __webpack_require__(138);
+exports.createPaymentClient = create_payment_client_1.default;
+var create_payment_strategy_registry_1 = __webpack_require__(140);
+exports.createPaymentStrategyRegistry = create_payment_strategy_registry_1.default;
+var payment_action_creator_1 = __webpack_require__(58);
+exports.PaymentActionCreator = payment_action_creator_1.default;
+var payment_method_action_creator_1 = __webpack_require__(72);
+exports.PaymentMethodActionCreator = payment_method_action_creator_1.default;
+var payment_method_reducer_1 = __webpack_require__(214);
+exports.paymentMethodReducer = payment_method_reducer_1.default;
+var payment_method_request_sender_1 = __webpack_require__(215);
+exports.PaymentMethodRequestSender = payment_method_request_sender_1.default;
+var payment_method_selector_1 = __webpack_require__(216);
+exports.PaymentMethodSelector = payment_method_selector_1.default;
+var payment_reducer_1 = __webpack_require__(217);
+exports.paymentReducer = payment_reducer_1.default;
+var payment_request_sender_1 = __webpack_require__(74);
+exports.PaymentRequestSender = payment_request_sender_1.default;
+var payment_selector_1 = __webpack_require__(218);
+exports.PaymentSelector = payment_selector_1.default;
+var payment_strategy_action_creator_1 = __webpack_require__(219);
+exports.PaymentStrategyActionCreator = payment_strategy_action_creator_1.default;
+var payment_strategy_reducer_1 = __webpack_require__(221);
+exports.paymentStrategyReducer = payment_strategy_reducer_1.default;
+var payment_strategy_registry_1 = __webpack_require__(75);
+exports.PaymentStrategyRegistry = payment_strategy_registry_1.default;
+var payment_strategy_selector_1 = __webpack_require__(222);
+exports.PaymentStrategySelector = payment_strategy_selector_1.default;
+
 
 /***/ }),
 /* 14 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var create_customer_strategy_registry_1 = __webpack_require__(156);
+exports.createCustomerStrategyRegistry = create_customer_strategy_registry_1.default;
+var customer_actions_1 = __webpack_require__(65);
+exports.CustomerActionType = customer_actions_1.CustomerActionType;
+var customer_reducer_1 = __webpack_require__(173);
+exports.customerReducer = customer_reducer_1.default;
+var customer_action_creator_1 = __webpack_require__(64);
+exports.CustomerActionCreator = customer_action_creator_1.default;
+var customer_request_sender_1 = __webpack_require__(174);
+exports.CustomerRequestSender = customer_request_sender_1.default;
+var customer_selector_1 = __webpack_require__(175);
+exports.CustomerSelector = customer_selector_1.default;
+var customer_strategy_action_creator_1 = __webpack_require__(176);
+exports.CustomerStrategyActionCreator = customer_strategy_action_creator_1.default;
+var customer_strategy_selector_1 = __webpack_require__(177);
+exports.CustomerStrategySelector = customer_strategy_selector_1.default;
+var customer_strategy_reducer_1 = __webpack_require__(178);
+exports.customerStrategyReducer = customer_strategy_reducer_1.default;
+var map_to_internal_customer_1 = __webpack_require__(180);
+exports.mapToInternalCustomer = map_to_internal_customer_1.default;
+
+
+/***/ }),
+/* 15 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var is_address_equal_1 = __webpack_require__(121);
+exports.isAddressEqual = is_address_equal_1.default;
+var map_from_internal_address_1 = __webpack_require__(122);
+exports.mapFromInternalAddress = map_from_internal_address_1.default;
+var map_to_internal_address_1 = __webpack_require__(123);
+exports.mapToInternalAddress = map_to_internal_address_1.default;
+
+
+/***/ }),
+/* 16 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+tslib_1.__exportStar(__webpack_require__(23), exports);
+tslib_1.__exportStar(__webpack_require__(27), exports);
+var coupon_action_creator_1 = __webpack_require__(129);
+exports.CouponActionCreator = coupon_action_creator_1.default;
+var coupon_request_sender_1 = __webpack_require__(130);
+exports.CouponRequestSender = coupon_request_sender_1.default;
+var coupon_selector_1 = __webpack_require__(131);
+exports.CouponSelector = coupon_selector_1.default;
+var coupon_reducer_1 = __webpack_require__(132);
+exports.couponReducer = coupon_reducer_1.default;
+var gift_certificate_action_creator_1 = __webpack_require__(223);
+exports.GiftCertificateActionCreator = gift_certificate_action_creator_1.default;
+var gift_certificate_request_sender_1 = __webpack_require__(224);
+exports.GiftCertificateRequestSender = gift_certificate_request_sender_1.default;
+var gift_certificate_selector_1 = __webpack_require__(225);
+exports.GiftCertificateSelector = gift_certificate_selector_1.default;
+var gift_certificate_reducer_1 = __webpack_require__(226);
+exports.giftCertificateReducer = gift_certificate_reducer_1.default;
+var map_to_internal_coupon_1 = __webpack_require__(227);
+exports.mapToInternalCoupon = map_to_internal_coupon_1.default;
+var map_to_internal_gift_certificate_1 = __webpack_require__(228);
+exports.mapToInternalGiftCertificate = map_to_internal_gift_certificate_1.default;
+
+
+/***/ }),
+/* 17 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+tslib_1.__exportStar(__webpack_require__(24), exports);
+var create_shipping_strategy_registry_1 = __webpack_require__(181);
+exports.createShippingStrategyRegistry = create_shipping_strategy_registry_1.default;
+var consignment_selector_1 = __webpack_require__(186);
+exports.ConsignmentSelector = consignment_selector_1.default;
+var consignment_reducer_1 = __webpack_require__(187);
+exports.consignmentReducer = consignment_reducer_1.default;
+var consignment_action_creator_1 = __webpack_require__(67);
+exports.ConsignmentActionCreator = consignment_action_creator_1.default;
+var consignment_request_sender_1 = __webpack_require__(188);
+exports.ConsignmentRequestSender = consignment_request_sender_1.default;
+var shipping_address_selector_1 = __webpack_require__(189);
+exports.ShippingAddressSelector = shipping_address_selector_1.default;
+var shipping_country_action_creator_1 = __webpack_require__(190);
+exports.ShippingCountryActionCreator = shipping_country_action_creator_1.default;
+var shipping_country_request_sender_1 = __webpack_require__(191);
+exports.ShippingCountryRequestSender = shipping_country_request_sender_1.default;
+var shipping_country_selector_1 = __webpack_require__(192);
+exports.ShippingCountrySelector = shipping_country_selector_1.default;
+var shipping_country_reducer_1 = __webpack_require__(193);
+exports.shippingCountryReducer = shipping_country_reducer_1.default;
+var shipping_option_selector_1 = __webpack_require__(194);
+exports.ShippingOptionSelector = shipping_option_selector_1.default;
+var shipping_strategy_action_creator_1 = __webpack_require__(195);
+exports.ShippingStrategyActionCreator = shipping_strategy_action_creator_1.default;
+var shipping_strategy_selector_1 = __webpack_require__(196);
+exports.ShippingStrategySelector = shipping_strategy_selector_1.default;
+var shipping_strategy_reducer_1 = __webpack_require__(197);
+exports.shippingStrategyReducer = shipping_strategy_reducer_1.default;
+var map_to_internal_shipping_option_1 = __webpack_require__(70);
+exports.mapToInternalShippingOption = map_to_internal_shipping_option_1.default;
+var map_to_internal_shipping_options_1 = __webpack_require__(199);
+exports.mapToInternalShippingOptions = map_to_internal_shipping_options_1.default;
+
+
+/***/ }),
+/* 18 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -364,92 +497,10 @@ exports.default = StandardError;
 
 
 /***/ }),
-/* 15 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var content_type_1 = __webpack_require__(108);
-exports.ContentType = content_type_1.default;
-
-
-/***/ }),
-/* 16 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-tslib_1.__exportStar(__webpack_require__(36), exports);
-var order_action_creator_1 = __webpack_require__(126);
-exports.OrderActionCreator = order_action_creator_1.default;
-var order_reducer_1 = __webpack_require__(127);
-exports.orderReducer = order_reducer_1.default;
-var order_request_sender_1 = __webpack_require__(138);
-exports.OrderRequestSender = order_request_sender_1.default;
-var order_selector_1 = __webpack_require__(139);
-exports.OrderSelector = order_selector_1.default;
-var map_to_internal_order_1 = __webpack_require__(54);
-exports.mapToInternalOrder = map_to_internal_order_1.default;
-
-
-/***/ }),
-/* 17 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var BillingAddressActionTypes;
-(function (BillingAddressActionTypes) {
-    BillingAddressActionTypes["UpdateBillingAddressRequested"] = "UPDATE_BILLING_ADDRESS_REQUESTED";
-    BillingAddressActionTypes["UpdateBillingAddressSucceeded"] = "UPDATE_BILLING_ADDRESS_SUCCEEDED";
-    BillingAddressActionTypes["UpdateBillingAddressFailed"] = "UPDATE_BILLING_ADDRESS_FAILED";
-})(BillingAddressActionTypes = exports.BillingAddressActionTypes || (exports.BillingAddressActionTypes = {}));
-
-
-/***/ }),
-/* 18 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var coupon_action_creator_1 = __webpack_require__(128);
-exports.CouponActionCreator = coupon_action_creator_1.default;
-var coupon_request_sender_1 = __webpack_require__(129);
-exports.CouponRequestSender = coupon_request_sender_1.default;
-var coupon_selector_1 = __webpack_require__(130);
-exports.CouponSelector = coupon_selector_1.default;
-var coupon_reducer_1 = __webpack_require__(131);
-exports.couponReducer = coupon_reducer_1.default;
-var gift_certificate_action_creator_1 = __webpack_require__(132);
-exports.GiftCertificateActionCreator = gift_certificate_action_creator_1.default;
-var gift_certificate_request_sender_1 = __webpack_require__(133);
-exports.GiftCertificateRequestSender = gift_certificate_request_sender_1.default;
-var gift_certificate_selector_1 = __webpack_require__(134);
-exports.GiftCertificateSelector = gift_certificate_selector_1.default;
-var gift_certificate_reducer_1 = __webpack_require__(135);
-exports.giftCertificateReducer = gift_certificate_reducer_1.default;
-var map_to_internal_coupon_1 = __webpack_require__(136);
-exports.mapToInternalCoupon = map_to_internal_coupon_1.default;
-var map_to_internal_gift_certificate_1 = __webpack_require__(137);
-exports.mapToInternalGiftCertificate = map_to_internal_gift_certificate_1.default;
-
-
-/***/ }),
 /* 19 */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ (function(module, exports) {
 
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ACKNOWLEDGE = 'PAYMENT_STATUS_ACKNOWLEDGE';
-exports.FINALIZE = 'PAYMENT_STATUS_FINALIZE';
-exports.INITIALIZE = 'PAYMENT_STATUS_INITIALIZE';
-
+module.exports = require("@bigcommerce/request-sender");
 
 /***/ }),
 /* 20 */
@@ -458,14 +509,9 @@ exports.INITIALIZE = 'PAYMENT_STATUS_INITIALIZE';
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var remote_checkout_action_creator_1 = __webpack_require__(140);
-exports.RemoteCheckoutActionCreator = remote_checkout_action_creator_1.default;
-var remote_checkout_request_sender_1 = __webpack_require__(141);
-exports.RemoteCheckoutRequestSender = remote_checkout_request_sender_1.default;
-var remote_checkout_selector_1 = __webpack_require__(142);
-exports.RemoteCheckoutSelector = remote_checkout_selector_1.default;
-var remote_checkout_reducer_1 = __webpack_require__(143);
-exports.remoteCheckoutReducer = remote_checkout_reducer_1.default;
+exports.ACKNOWLEDGE = 'ACKNOWLEDGE';
+exports.FINALIZE = 'FINALIZE';
+exports.INITIALIZE = 'INITIALIZE';
 
 
 /***/ }),
@@ -475,15 +521,16 @@ exports.remoteCheckoutReducer = remote_checkout_reducer_1.default;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var ConsignmentActionTypes;
-(function (ConsignmentActionTypes) {
-    ConsignmentActionTypes["CreateConsignmentsRequested"] = "CREATE_CONSIGNMENTS_REQUESTED";
-    ConsignmentActionTypes["CreateConsignmentsSucceeded"] = "CREATE_CONSIGNMENTS_SUCCEEDED";
-    ConsignmentActionTypes["CreateConsignmentsFailed"] = "CREATE_CONSIGNMENTS_FAILED";
-    ConsignmentActionTypes["UpdateConsignmentRequested"] = "UPDATE_CONSIGNMENT_REQUESTED";
-    ConsignmentActionTypes["UpdateConsignmentSucceeded"] = "UPDATE_CONSIGNMENT_SUCCEEDED";
-    ConsignmentActionTypes["UpdateConsignmentFailed"] = "UPDATE_CONSIGNMENT_FAILED";
-})(ConsignmentActionTypes = exports.ConsignmentActionTypes || (exports.ConsignmentActionTypes = {}));
+var tslib_1 = __webpack_require__(0);
+tslib_1.__exportStar(__webpack_require__(22), exports);
+var billing_address_selector_1 = __webpack_require__(141);
+exports.BillingAddressSelector = billing_address_selector_1.default;
+var billing_address_action_creator_1 = __webpack_require__(142);
+exports.BillingAddressActionCreator = billing_address_action_creator_1.default;
+var billing_address_request_sender_1 = __webpack_require__(143);
+exports.BillingAddressRequestSender = billing_address_request_sender_1.default;
+var billing_address_reducer_1 = __webpack_require__(144);
+exports.billingAddressReducer = billing_address_reducer_1.default;
 
 
 /***/ }),
@@ -493,14 +540,12 @@ var ConsignmentActionTypes;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var billing_address_selector_1 = __webpack_require__(122);
-exports.BillingAddressSelector = billing_address_selector_1.default;
-var billing_address_action_creator_1 = __webpack_require__(123);
-exports.BillingAddressActionCreator = billing_address_action_creator_1.default;
-var billing_address_request_sender_1 = __webpack_require__(124);
-exports.BillingAddressRequestSender = billing_address_request_sender_1.default;
-var billing_address_reducer_1 = __webpack_require__(125);
-exports.billingAddressReducer = billing_address_reducer_1.default;
+var BillingAddressActionType;
+(function (BillingAddressActionType) {
+    BillingAddressActionType["UpdateBillingAddressRequested"] = "UPDATE_BILLING_ADDRESS_REQUESTED";
+    BillingAddressActionType["UpdateBillingAddressSucceeded"] = "UPDATE_BILLING_ADDRESS_SUCCEEDED";
+    BillingAddressActionType["UpdateBillingAddressFailed"] = "UPDATE_BILLING_ADDRESS_FAILED";
+})(BillingAddressActionType = exports.BillingAddressActionType || (exports.BillingAddressActionType = {}));
 
 
 /***/ }),
@@ -510,16 +555,54 @@ exports.billingAddressReducer = billing_address_reducer_1.default;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var is_address_equal_1 = __webpack_require__(159);
-exports.isAddressEqual = is_address_equal_1.default;
-var map_from_internal_address_1 = __webpack_require__(160);
-exports.mapFromInternalAddress = map_from_internal_address_1.default;
-var map_to_internal_address_1 = __webpack_require__(161);
-exports.mapToInternalAddress = map_to_internal_address_1.default;
+var CouponActionType;
+(function (CouponActionType) {
+    CouponActionType["ApplyCouponRequested"] = "APPLY_COUPON_REQUESTED";
+    CouponActionType["ApplyCouponSucceeded"] = "APPLY_COUPON_SUCCEEDED";
+    CouponActionType["ApplyCouponFailed"] = "APPLY_COUPON_FAILED";
+    CouponActionType["RemoveCouponRequested"] = "REMOVE_COUPON_REQUESTED";
+    CouponActionType["RemoveCouponSucceeded"] = "REMOVE_COUPON_SUCCEEDED";
+    CouponActionType["RemoveCouponFailed"] = "REMOVE_COUPON_FAILED";
+})(CouponActionType = exports.CouponActionType || (exports.CouponActionType = {}));
 
 
 /***/ }),
 /* 24 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var ConsignmentActionType;
+(function (ConsignmentActionType) {
+    ConsignmentActionType["CreateConsignmentsRequested"] = "CREATE_CONSIGNMENTS_REQUESTED";
+    ConsignmentActionType["CreateConsignmentsSucceeded"] = "CREATE_CONSIGNMENTS_SUCCEEDED";
+    ConsignmentActionType["CreateConsignmentsFailed"] = "CREATE_CONSIGNMENTS_FAILED";
+    ConsignmentActionType["UpdateConsignmentRequested"] = "UPDATE_CONSIGNMENT_REQUESTED";
+    ConsignmentActionType["UpdateConsignmentSucceeded"] = "UPDATE_CONSIGNMENT_SUCCEEDED";
+    ConsignmentActionType["UpdateConsignmentFailed"] = "UPDATE_CONSIGNMENT_FAILED";
+})(ConsignmentActionType = exports.ConsignmentActionType || (exports.ConsignmentActionType = {}));
+
+
+/***/ }),
+/* 25 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var remote_checkout_action_creator_1 = __webpack_require__(145);
+exports.RemoteCheckoutActionCreator = remote_checkout_action_creator_1.default;
+var remote_checkout_request_sender_1 = __webpack_require__(146);
+exports.RemoteCheckoutRequestSender = remote_checkout_request_sender_1.default;
+var remote_checkout_selector_1 = __webpack_require__(147);
+exports.RemoteCheckoutSelector = remote_checkout_selector_1.default;
+var remote_checkout_reducer_1 = __webpack_require__(148);
+exports.remoteCheckoutReducer = remote_checkout_reducer_1.default;
+
+
+/***/ }),
+/* 26 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -544,82 +627,65 @@ exports.default = CustomerStrategy;
 
 
 /***/ }),
-/* 25 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var config_action_creator_1 = __webpack_require__(206);
-exports.ConfigActionCreator = config_action_creator_1.default;
-var config_selector_1 = __webpack_require__(207);
-exports.ConfigSelector = config_selector_1.default;
-var config_reducer_1 = __webpack_require__(208);
-exports.configReducer = config_reducer_1.default;
-var config_request_sender_1 = __webpack_require__(209);
-exports.ConfigRequestSender = config_request_sender_1.default;
-
-
-/***/ }),
-/* 26 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var country_action_creator_1 = __webpack_require__(210);
-exports.CountryActionCreator = country_action_creator_1.default;
-var country_request_sender_1 = __webpack_require__(211);
-exports.CountryRequestSender = country_request_sender_1.default;
-var country_selector_1 = __webpack_require__(212);
-exports.CountrySelector = country_selector_1.default;
-var country_reducer_1 = __webpack_require__(213);
-exports.countryReducer = country_reducer_1.default;
-
-
-/***/ }),
 /* 27 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var create_shipping_strategy_registry_1 = __webpack_require__(217);
-exports.createShippingStrategyRegistry = create_shipping_strategy_registry_1.default;
-var consignment_reducer_1 = __webpack_require__(221);
-exports.consignmentReducer = consignment_reducer_1.default;
-var consignment_action_creator_1 = __webpack_require__(83);
-exports.ConsignmentActionCreator = consignment_action_creator_1.default;
-var consignment_request_sender_1 = __webpack_require__(222);
-exports.ConsignmentRequestSender = consignment_request_sender_1.default;
-var shipping_address_selector_1 = __webpack_require__(223);
-exports.ShippingAddressSelector = shipping_address_selector_1.default;
-var shipping_country_action_creator_1 = __webpack_require__(224);
-exports.ShippingCountryActionCreator = shipping_country_action_creator_1.default;
-var shipping_country_request_sender_1 = __webpack_require__(225);
-exports.ShippingCountryRequestSender = shipping_country_request_sender_1.default;
-var shipping_country_selector_1 = __webpack_require__(226);
-exports.ShippingCountrySelector = shipping_country_selector_1.default;
-var shipping_country_reducer_1 = __webpack_require__(227);
-exports.shippingCountryReducer = shipping_country_reducer_1.default;
-var shipping_option_selector_1 = __webpack_require__(228);
-exports.ShippingOptionSelector = shipping_option_selector_1.default;
-var shipping_option_reducer_1 = __webpack_require__(229);
-exports.shippingOptionReducer = shipping_option_reducer_1.default;
-var shipping_strategy_action_creator_1 = __webpack_require__(230);
-exports.ShippingStrategyActionCreator = shipping_strategy_action_creator_1.default;
-var shipping_strategy_selector_1 = __webpack_require__(231);
-exports.ShippingStrategySelector = shipping_strategy_selector_1.default;
-var shipping_strategy_reducer_1 = __webpack_require__(232);
-exports.shippingStrategyReducer = shipping_strategy_reducer_1.default;
-var map_to_internal_shipping_option_1 = __webpack_require__(86);
-exports.mapToInternalShippingOption = map_to_internal_shipping_option_1.default;
-var map_to_internal_shipping_options_1 = __webpack_require__(85);
-exports.mapToInternalShippingOptions = map_to_internal_shipping_options_1.default;
+var GiftCertificateActionType;
+(function (GiftCertificateActionType) {
+    GiftCertificateActionType["ApplyGiftCertificateRequested"] = "APPLY_GIFT_CERTIFICATE_REQUESTED";
+    GiftCertificateActionType["ApplyGiftCertificateSucceeded"] = "APPLY_GIFT_CERTIFICATE_SUCCEEDED";
+    GiftCertificateActionType["ApplyGiftCertificateFailed"] = "APPLY_GIFT_CERTIFICATE_FAILED";
+    GiftCertificateActionType["RemoveGiftCertificateRequested"] = "REMOVE_GIFT_CERTIFICATE_REQUESTED";
+    GiftCertificateActionType["RemoveGiftCertificateSucceeded"] = "REMOVE_GIFT_CERTIFICATE_SUCCEEDED";
+    GiftCertificateActionType["RemoveGiftCertificateFailed"] = "REMOVE_GIFT_CERTIFICATE_FAILED";
+})(GiftCertificateActionType = exports.GiftCertificateActionType || (exports.GiftCertificateActionType = {}));
 
 
 /***/ }),
 /* 28 */
+/***/ (function(module, exports) {
+
+module.exports = require("rxjs/observable/concat");
+
+/***/ }),
+/* 29 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var config_action_creator_1 = __webpack_require__(235);
+exports.ConfigActionCreator = config_action_creator_1.default;
+var config_selector_1 = __webpack_require__(236);
+exports.ConfigSelector = config_selector_1.default;
+var config_reducer_1 = __webpack_require__(237);
+exports.configReducer = config_reducer_1.default;
+var config_request_sender_1 = __webpack_require__(238);
+exports.ConfigRequestSender = config_request_sender_1.default;
+
+
+/***/ }),
+/* 30 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var country_action_creator_1 = __webpack_require__(239);
+exports.CountryActionCreator = country_action_creator_1.default;
+var country_request_sender_1 = __webpack_require__(240);
+exports.CountryRequestSender = country_request_sender_1.default;
+var country_selector_1 = __webpack_require__(241);
+exports.CountrySelector = country_selector_1.default;
+var country_reducer_1 = __webpack_require__(242);
+exports.countryReducer = country_reducer_1.default;
+
+
+/***/ }),
+/* 31 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -634,14 +700,14 @@ var CheckoutActionType;
 
 
 /***/ }),
-/* 29 */
+/* 32 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var standard_error_1 = __webpack_require__(14);
+var standard_error_1 = __webpack_require__(18);
 var DEFAULT_RESPONSE = {
     body: {},
     headers: {},
@@ -680,14 +746,14 @@ function joinErrors(errors) {
 
 
 /***/ }),
-/* 30 */
+/* 33 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var http_request_1 = __webpack_require__(15);
-var checkout_default_includes_1 = __webpack_require__(46);
+var http_request_1 = __webpack_require__(11);
+var checkout_default_includes_1 = __webpack_require__(44);
 var CheckoutRequestSender = /** @class */ (function () {
     function CheckoutRequestSender(_requestSender) {
         this._requestSender = _requestSender;
@@ -710,71 +776,7 @@ exports.default = CheckoutRequestSender;
 
 
 /***/ }),
-/* 31 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var CouponActionType;
-(function (CouponActionType) {
-    CouponActionType["ApplyCouponRequested"] = "APPLY_COUPON_REQUESTED";
-    CouponActionType["ApplyCouponSucceeded"] = "APPLY_COUPON_SUCCEEDED";
-    CouponActionType["ApplyCouponFailed"] = "APPLY_COUPON_FAILED";
-    CouponActionType["RemoveCouponRequested"] = "REMOVE_COUPON_REQUESTED";
-    CouponActionType["RemoveCouponSucceeded"] = "REMOVE_COUPON_SUCCEEDED";
-    CouponActionType["RemoveCouponFailed"] = "REMOVE_COUPON_FAILED";
-})(CouponActionType = exports.CouponActionType || (exports.CouponActionType = {}));
-
-
-/***/ }),
-/* 32 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var GiftCertificateActionType;
-(function (GiftCertificateActionType) {
-    GiftCertificateActionType["ApplyGiftCertificateRequested"] = "APPLY_GIFT_CERTIFICATE_REQUESTED";
-    GiftCertificateActionType["ApplyGiftCertificateSucceeded"] = "APPLY_GIFT_CERTIFICATE_SUCCEEDED";
-    GiftCertificateActionType["ApplyGiftCertificateFailed"] = "APPLY_GIFT_CERTIFICATE_FAILED";
-    GiftCertificateActionType["RemoveGiftCertificateRequested"] = "REMOVE_GIFT_CERTIFICATE_REQUESTED";
-    GiftCertificateActionType["RemoveGiftCertificateSucceeded"] = "REMOVE_GIFT_CERTIFICATE_SUCCEEDED";
-    GiftCertificateActionType["RemoveGiftCertificateFailed"] = "REMOVE_GIFT_CERTIFICATE_FAILED";
-})(GiftCertificateActionType = exports.GiftCertificateActionType || (exports.GiftCertificateActionType = {}));
-
-
-/***/ }),
-/* 33 */
-/***/ (function(module, exports) {
-
-module.exports = require("@bigcommerce/script-loader");
-
-/***/ }),
 /* 34 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var registry_1 = __webpack_require__(117);
-exports.Registry = registry_1.default;
-
-
-/***/ }),
-/* 35 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.HOSTED = 'PAYMENT_TYPE_HOSTED';
-exports.OFFLINE = 'PAYMENT_TYPE_OFFLINE';
-
-
-/***/ }),
-/* 36 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -795,18 +797,71 @@ var OrderActionType;
 
 
 /***/ }),
+/* 35 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.HOSTED = 'PAYMENT_TYPE_HOSTED';
+exports.OFFLINE = 'PAYMENT_TYPE_OFFLINE';
+
+
+/***/ }),
+/* 36 */
+/***/ (function(module, exports) {
+
+module.exports = require("@bigcommerce/script-loader");
+
+/***/ }),
 /* 37 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var amazon_pay_script_loader_1 = __webpack_require__(146);
+var amazon_pay_script_loader_1 = __webpack_require__(151);
 exports.AmazonPayScriptLoader = amazon_pay_script_loader_1.default;
 
 
 /***/ }),
 /* 38 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var registry_1 = __webpack_require__(157);
+exports.Registry = registry_1.default;
+
+
+/***/ }),
+/* 39 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var braintree_credit_card_payment_strategy_1 = __webpack_require__(158);
+exports.BraintreeCreditCardPaymentStrategy = braintree_credit_card_payment_strategy_1.default;
+var braintree_payment_processor_1 = __webpack_require__(60);
+exports.BraintreePaymentProcessor = braintree_payment_processor_1.default;
+var braintree_paypal_payment_strategy_1 = __webpack_require__(161);
+exports.BraintreePaypalPaymentStrategy = braintree_paypal_payment_strategy_1.default;
+var braintree_visacheckout_payment_processor_1 = __webpack_require__(61);
+exports.BraintreeVisaCheckoutPaymentProcessor = braintree_visacheckout_payment_processor_1.default;
+var create_braintree_payment_processor_1 = __webpack_require__(162);
+exports.createBraintreePaymentProcessor = create_braintree_payment_processor_1.default;
+var create_braintree_visacheckout_payment_processor_1 = __webpack_require__(163);
+exports.createBraintreeVisaCheckoutPaymentProcessor = create_braintree_visacheckout_payment_processor_1.default;
+var visacheckout_script_loader_1 = __webpack_require__(164);
+exports.VisaCheckoutScriptLoader = visacheckout_script_loader_1.default;
+var braintree_visacheckout_payment_strategy_1 = __webpack_require__(165);
+exports.BraintreeVisaCheckoutPaymentStrategy = braintree_visacheckout_payment_strategy_1.default;
+
+
+/***/ }),
+/* 40 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -819,139 +874,7 @@ exports.default = isVaultedInstrument;
 
 
 /***/ }),
-/* 39 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var braintree_credit_card_payment_strategy_1 = __webpack_require__(172);
-exports.BraintreeCreditCardPaymentStrategy = braintree_credit_card_payment_strategy_1.default;
-var braintree_payment_processor_1 = __webpack_require__(66);
-exports.BraintreePaymentProcessor = braintree_payment_processor_1.default;
-var braintree_paypal_payment_strategy_1 = __webpack_require__(174);
-exports.BraintreePaypalPaymentStrategy = braintree_paypal_payment_strategy_1.default;
-var braintree_visacheckout_payment_processor_1 = __webpack_require__(67);
-exports.BraintreeVisaCheckoutPaymentProcessor = braintree_visacheckout_payment_processor_1.default;
-var create_braintree_payment_processor_1 = __webpack_require__(175);
-exports.createBraintreePaymentProcessor = create_braintree_payment_processor_1.default;
-var create_braintree_visacheckout_payment_processor_1 = __webpack_require__(176);
-exports.createBraintreeVisaCheckoutPaymentProcessor = create_braintree_visacheckout_payment_processor_1.default;
-var visacheckout_script_loader_1 = __webpack_require__(177);
-exports.VisaCheckoutScriptLoader = visacheckout_script_loader_1.default;
-var braintree_visacheckout_payment_strategy_1 = __webpack_require__(178);
-exports.BraintreeVisaCheckoutPaymentStrategy = braintree_visacheckout_payment_strategy_1.default;
-
-
-/***/ }),
-/* 40 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var CustomerActionType;
-(function (CustomerActionType) {
-    CustomerActionType["SignInCustomerRequested"] = "SIGN_IN_CUSTOMER_REQUESTED";
-    CustomerActionType["SignInCustomerSucceeded"] = "SIGN_IN_CUSTOMER_SUCCEEDED";
-    CustomerActionType["SignInCustomerFailed"] = "SIGN_IN_CUSTOMER_FAILED";
-    CustomerActionType["SignOutCustomerRequested"] = "SIGN_OUT_CUSTOMER_REQUESTED";
-    CustomerActionType["SignOutCustomerSucceeded"] = "SIGN_OUT_CUSTOMER_SUCCEEDED";
-    CustomerActionType["SignOutCustomerFailed"] = "SIGN_OUT_CUSTOMER_FAILED";
-})(CustomerActionType = exports.CustomerActionType || (exports.CustomerActionType = {}));
-
-
-/***/ }),
 /* 41 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var lodash_1 = __webpack_require__(4);
-var coupon_1 = __webpack_require__(18);
-var promotion_1 = __webpack_require__(200);
-var _1 = __webpack_require__(9);
-var map_to_internal_line_items_1 = __webpack_require__(76);
-function mapToInternalCart(checkout) {
-    var decimalPlaces = checkout.cart.currency.decimalPlaces;
-    var amountTransformer = new _1.AmountTransformer(decimalPlaces);
-    return {
-        id: checkout.cart.id,
-        items: map_to_internal_line_items_1.default(checkout.cart.lineItems, decimalPlaces),
-        currency: checkout.cart.currency.code,
-        coupon: {
-            discountedAmount: lodash_1.reduce(checkout.cart.coupons, function (sum, coupon) {
-                return sum + coupon.discountedAmount;
-            }, 0),
-            coupons: checkout.cart.coupons.map(coupon_1.mapToInternalCoupon),
-        },
-        discount: {
-            amount: checkout.cart.discountAmount,
-            integerAmount: amountTransformer.toInteger(checkout.cart.discountAmount),
-        },
-        discountNotifications: promotion_1.mapToDiscountNotifications(checkout.promotions),
-        giftCertificate: {
-            totalDiscountedAmount: lodash_1.reduce(checkout.giftCertificates, function (sum, certificate) {
-                return sum + certificate.used;
-            }, 0),
-            appliedGiftCertificates: lodash_1.keyBy(checkout.giftCertificates.map(coupon_1.mapToInternalGiftCertificate), 'code'),
-        },
-        shipping: {
-            amount: checkout.shippingCostTotal,
-            integerAmount: amountTransformer.toInteger(checkout.shippingCostTotal),
-            amountBeforeDiscount: checkout.shippingCostBeforeDiscount,
-            integerAmountBeforeDiscount: amountTransformer.toInteger(checkout.shippingCostBeforeDiscount),
-            required: lodash_1.some(checkout.cart.lineItems.physicalItems, function (lineItem) { return lineItem.isShippingRequired; }),
-        },
-        subtotal: {
-            amount: checkout.subtotal,
-            integerAmount: amountTransformer.toInteger(checkout.subtotal),
-        },
-        storeCredit: {
-            amount: checkout.customer ? checkout.customer.storeCredit : 0,
-        },
-        taxSubtotal: {
-            amount: checkout.taxTotal,
-            integerAmount: amountTransformer.toInteger(checkout.taxTotal),
-        },
-        taxes: checkout.taxes,
-        taxTotal: {
-            amount: checkout.taxTotal,
-            integerAmount: amountTransformer.toInteger(checkout.taxTotal),
-        },
-        handling: {
-            amount: checkout.handlingCostTotal,
-            integerAmount: amountTransformer.toInteger(checkout.handlingCostTotal),
-        },
-        grandTotal: {
-            amount: checkout.grandTotal,
-            integerAmount: amountTransformer.toInteger(checkout.grandTotal),
-        },
-    };
-}
-exports.default = mapToInternalCart;
-
-
-/***/ }),
-/* 42 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var quote_reducer_1 = __webpack_require__(214);
-exports.quoteReducer = quote_reducer_1.default;
-var quote_request_sender_1 = __webpack_require__(215);
-exports.QuoteRequestSender = quote_request_sender_1.default;
-var quote_selector_1 = __webpack_require__(216);
-exports.QuoteSelector = quote_selector_1.default;
-var map_to_internal_quote_1 = __webpack_require__(82);
-exports.mapToInternalQuote = map_to_internal_quote_1.default;
-
-
-/***/ }),
-/* 43 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -975,7 +898,7 @@ var ShippingStrategyActionType;
 
 
 /***/ }),
-/* 44 */
+/* 42 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -1000,24 +923,24 @@ exports.default = ShippingStrategy;
 
 
 /***/ }),
-/* 45 */
+/* 43 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var instrument_action_creator_1 = __webpack_require__(237);
+var instrument_action_creator_1 = __webpack_require__(246);
 exports.InstrumentActionCreator = instrument_action_creator_1.default;
-var instrument_request_sender_1 = __webpack_require__(241);
+var instrument_request_sender_1 = __webpack_require__(250);
 exports.InstrumentRequestSender = instrument_request_sender_1.default;
-var instrument_selector_1 = __webpack_require__(242);
+var instrument_selector_1 = __webpack_require__(251);
 exports.InstrumentSelector = instrument_selector_1.default;
-var instrument_reducer_1 = __webpack_require__(243);
+var instrument_reducer_1 = __webpack_require__(252);
 exports.instrumentReducer = instrument_reducer_1.default;
 
 
 /***/ }),
-/* 46 */
+/* 44 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -1034,16 +957,17 @@ exports.default = DEFAULT_INCLUDES;
 
 
 /***/ }),
-/* 47 */
+/* 45 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
+var data_store_1 = __webpack_require__(2);
+var defer_1 = __webpack_require__(46);
 var Observable_1 = __webpack_require__(5);
-var errors_1 = __webpack_require__(2);
-var checkout_actions_1 = __webpack_require__(28);
+var errors_1 = __webpack_require__(1);
+var checkout_actions_1 = __webpack_require__(31);
 var CheckoutActionCreator = /** @class */ (function () {
     function CheckoutActionCreator(_checkoutRequestSender) {
         this._checkoutRequestSender = _checkoutRequestSender;
@@ -1065,18 +989,37 @@ var CheckoutActionCreator = /** @class */ (function () {
     };
     CheckoutActionCreator.prototype.loadCurrentCheckout = function (options) {
         var _this = this;
-        return function (store) {
+        return function (store) { return defer_1.defer(function () {
             var state = store.getState();
             var checkout = state.checkout.getCheckout();
             if (!checkout) {
-                throw new errors_1.MissingDataError('Unable to reload the current checkout because "checkout.id" is missing.');
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
             }
             return _this.loadCheckout(checkout.id, options);
-        };
+        }); };
     };
     return CheckoutActionCreator;
 }());
 exports.default = CheckoutActionCreator;
+
+
+/***/ }),
+/* 46 */
+/***/ (function(module, exports) {
+
+module.exports = require("rxjs/observable/defer");
+
+/***/ }),
+/* 47 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+function isPrivate(key) {
+    return ("" + key).indexOf('$$') === 0 || ("" + key).indexOf('_') === 0;
+}
+exports.default = isPrivate;
 
 
 /***/ }),
@@ -1115,24 +1058,16 @@ var CheckoutClient = /** @class */ (function () {
     /**
      * @internal
      */
-    function CheckoutClient(_billingAddressRequestSender, _cartRequestSender, _configRequestSender, _consignmentRequestSender, _countryRequestSender, _customerRequestSender, _orderRequestSender, _paymentMethodRequestSender, _quoteRequestSender, _shippingCountryRequestSender) {
+    function CheckoutClient(_billingAddressRequestSender, _configRequestSender, _consignmentRequestSender, _countryRequestSender, _customerRequestSender, _orderRequestSender, _paymentMethodRequestSender, _shippingCountryRequestSender) {
         this._billingAddressRequestSender = _billingAddressRequestSender;
-        this._cartRequestSender = _cartRequestSender;
         this._configRequestSender = _configRequestSender;
         this._consignmentRequestSender = _consignmentRequestSender;
         this._countryRequestSender = _countryRequestSender;
         this._customerRequestSender = _customerRequestSender;
         this._orderRequestSender = _orderRequestSender;
         this._paymentMethodRequestSender = _paymentMethodRequestSender;
-        this._quoteRequestSender = _quoteRequestSender;
         this._shippingCountryRequestSender = _shippingCountryRequestSender;
     }
-    CheckoutClient.prototype.loadQuote = function (options) {
-        return this._quoteRequestSender.loadQuote(options);
-    };
-    CheckoutClient.prototype.loadCart = function (options) {
-        return this._cartRequestSender.loadCart(options);
-    };
     CheckoutClient.prototype.loadOrder = function (orderId, options) {
         return this._orderRequestSender.loadOrder(orderId, options);
     };
@@ -1187,7 +1122,145 @@ exports.default = CheckoutClient;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var create_checkout_selectors_1 = __webpack_require__(109);
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var CheckoutSelector = /** @class */ (function () {
+    function CheckoutSelector(_checkout, _billingAddress, _cart, _consignments, _coupons, _customer, _giftCertificates) {
+        this._checkout = _checkout;
+        this._billingAddress = _billingAddress;
+        this._cart = _cart;
+        this._consignments = _consignments;
+        this._coupons = _coupons;
+        this._customer = _customer;
+        this._giftCertificates = _giftCertificates;
+    }
+    CheckoutSelector.prototype.getCheckout = function () {
+        var data = this._checkout.data;
+        var billingAddress = this._billingAddress.getBillingAddress();
+        var cart = this._cart.getCart();
+        var customer = this._customer.getCustomer();
+        var consignments = this._consignments.getConsignments() || [];
+        var coupons = this._coupons.getCoupons() || [];
+        var giftCertificates = this._giftCertificates.getGiftCertificates() || [];
+        if (!data || !cart || !customer) {
+            return;
+        }
+        return tslib_1.__assign({}, data, { billingAddress: billingAddress,
+            cart: cart,
+            customer: customer,
+            consignments: consignments,
+            coupons: coupons,
+            giftCertificates: giftCertificates });
+    };
+    CheckoutSelector.prototype.getLoadError = function () {
+        return this._checkout.errors.loadError;
+    };
+    CheckoutSelector.prototype.isLoading = function () {
+        return this._checkout.statuses.isLoading === true;
+    };
+    CheckoutSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], CheckoutSelector);
+    return CheckoutSelector;
+}());
+exports.default = CheckoutSelector;
+
+
+/***/ }),
+/* 51 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var lodash_1 = __webpack_require__(4);
+var utility_1 = __webpack_require__(8);
+var cache_key_resolver_1 = __webpack_require__(111);
+/**
+ * Decorates a class by patching all of its methods to cache their return values
+ * and return them if they are called again with the same set of parameters. The
+ * decorator also binds all the methods to the calling instance so it can be
+ * destructed.
+ */
+function selectorDecorator(target) {
+    var decoratedTarget = /** @class */ (function (_super) {
+        tslib_1.__extends(class_1, _super);
+        function class_1() {
+            return _super !== null && _super.apply(this, arguments) || this;
+        }
+        return class_1;
+    }(target));
+    Object.getOwnPropertyNames(target.prototype)
+        .forEach(function (key) {
+        var descriptor = Object.getOwnPropertyDescriptor(target.prototype, key);
+        if (!descriptor || key === 'constructor') {
+            return;
+        }
+        Object.defineProperty(decoratedTarget.prototype, key, selectorMethodDecorator(target.prototype, key, descriptor));
+    });
+    return decoratedTarget;
+}
+exports.default = selectorDecorator;
+function selectorMethodDecorator(target, key, descriptor) {
+    if (typeof descriptor.value !== 'function') {
+        return descriptor;
+    }
+    var resolver = new cache_key_resolver_1.default();
+    var method = descriptor.value;
+    var memoizedMethod = lodash_1.memoize(method, function () {
+        var args = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            args[_i] = arguments[_i];
+        }
+        return resolver.getKey.apply(resolver, args);
+    });
+    return utility_1.bindDecorator(target, key, {
+        get: function () {
+            var _this = this;
+            var value = (function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                var cachedValue = memoizedMethod.call.apply(memoizedMethod, [_this].concat(args));
+                if (resolver.getUsedCount.apply(resolver, args) === 1) {
+                    return cachedValue;
+                }
+                var newValue = method.call.apply(method, [_this].concat(args));
+                if (utility_1.isEqual(newValue, cachedValue, { keyFilter: function (key) { return !utility_1.isPrivate(key); } })) {
+                    return cachedValue;
+                }
+                memoizedMethod.cache.set(resolver.getKey.apply(resolver, args), newValue);
+                return newValue;
+            });
+            Object.defineProperty(this, key, tslib_1.__assign({}, descriptor, { value: value }));
+            return value;
+        },
+        set: function (value) {
+            resolver = new cache_key_resolver_1.default();
+            method = value;
+            memoizedMethod = lodash_1.memoize(method, function () {
+                var args = [];
+                for (var _i = 0; _i < arguments.length; _i++) {
+                    args[_i] = arguments[_i];
+                }
+                return resolver.getKey.apply(resolver, args);
+            });
+        },
+    });
+}
+
+
+/***/ }),
+/* 52 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var create_checkout_selectors_1 = __webpack_require__(112);
+var create_checkout_service_error_transformer_1 = __webpack_require__(113);
 /**
  * Responsible for completing the checkout process for the current customer.
  *
@@ -1217,6 +1290,7 @@ var CheckoutService = /** @class */ (function () {
         this._shippingCountryActionCreator = _shippingCountryActionCreator;
         this._shippingStrategyActionCreator = _shippingStrategyActionCreator;
         this._state = create_checkout_selectors_1.default(this._store.getState());
+        this._errorTransformer = create_checkout_service_error_transformer_1.default();
         this._store.subscribe(function (state) {
             _this._state = create_checkout_selectors_1.default(state);
         });
@@ -1308,10 +1382,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.loadCheckout = function (id, options) {
-        var _this = this;
         var action = this._checkoutActionCreator.loadCheckout(id, options);
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
     };
     /**
      * Loads the checkout configuration of a store.
@@ -1330,10 +1402,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.loadConfig = function (options) {
-        var _this = this;
         var action = this._configActionCreator.loadConfig(options);
-        return this._store.dispatch(action, { queueId: 'config' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'config' });
     };
     /**
      * Loads an order by an id.
@@ -1353,10 +1423,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.loadOrder = function (orderId, options) {
-        var _this = this;
         var action = this._orderActionCreator.loadOrder(orderId, options);
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
     };
     /**
      * Submits an order, thereby completing a checkout process.
@@ -1400,10 +1468,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.submitOrder = function (payload, options) {
-        var _this = this;
         var action = this._paymentStrategyActionCreator.execute(payload, options);
-        return this._store.dispatch(action, { queueId: 'paymentStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'paymentStrategy' });
     };
     /**
      * Finalizes the submission process for an order.
@@ -1436,10 +1502,8 @@ var CheckoutService = /** @class */ (function () {
      * is not required for the current order at the time of execution.
      */
     CheckoutService.prototype.finalizeOrderIfNeeded = function (options) {
-        var _this = this;
         var action = this._paymentStrategyActionCreator.finalize(options);
-        return this._store.dispatch(action, { queueId: 'paymentStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'paymentStrategy' });
     };
     /**
      * Loads a list of payment methods available for checkout.
@@ -1465,10 +1529,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.loadPaymentMethods = function (options) {
-        var _this = this;
         var action = this._paymentMethodActionCreator.loadPaymentMethods(options);
-        return this._store.dispatch(action, { queueId: 'paymentMethods' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'paymentMethods' });
     };
     /**
      * Loads a payment method by an id.
@@ -1482,10 +1544,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.loadPaymentMethod = function (methodId, options) {
-        var _this = this;
         var action = this._paymentMethodActionCreator.loadPaymentMethod(methodId, options);
-        return this._store.dispatch(action, { queueId: 'paymentMethods' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'paymentMethods' });
     };
     /**
      * Initializes the payment step of a checkout process.
@@ -1508,10 +1568,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.initializePayment = function (options) {
-        var _this = this;
         var action = this._paymentStrategyActionCreator.initialize(options);
-        return this._store.dispatch(action, { queueId: 'paymentStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'paymentStrategy' });
     };
     /**
      * De-initializes the payment step of a checkout process.
@@ -1531,10 +1589,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.deinitializePayment = function (options) {
-        var _this = this;
         var action = this._paymentStrategyActionCreator.deinitialize(options);
-        return this._store.dispatch(action, { queueId: 'paymentStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'paymentStrategy' });
     };
     /**
      * Loads a list of countries available for billing.
@@ -1552,10 +1608,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.loadBillingCountries = function (options) {
-        var _this = this;
         var action = this._countryActionCreator.loadCountries(options);
-        return this._store.dispatch(action, { queueId: 'billingCountries' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'billingCountries' });
     };
     /**
      * Loads a list of countries available for shipping.
@@ -1575,10 +1629,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.loadShippingCountries = function (options) {
-        var _this = this;
         var action = this._shippingCountryActionCreator.loadCountries(options);
-        return this._store.dispatch(action, { queueId: 'shippingCountries' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'shippingCountries' });
     };
     /**
      * Loads a set of form fields that should be presented to customers in order
@@ -1639,10 +1691,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.initializeCustomer = function (options) {
-        var _this = this;
         var action = this._customerStrategyActionCreator.initialize(options);
-        return this._store.dispatch(action, { queueId: 'customerStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'customerStrategy' });
     };
     /**
      * De-initializes the sign-in step of a checkout process.
@@ -1662,10 +1712,18 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.deinitializeCustomer = function (options) {
-        var _this = this;
         var action = this._customerStrategyActionCreator.deinitialize(options);
-        return this._store.dispatch(action, { queueId: 'customerStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'customerStrategy' });
+    };
+    /**
+     * @deprecated This method has been renamed to `continueAsGuest`.
+     * @param credentials - The guest credentials to use.
+     * @param options - Options for continuing as a guest.
+     * @returns A promise that resolves to the current state.
+     */
+    CheckoutService.prototype.signInGuest = function (credentials, options) {
+        var action = this._billingAddressActionCreator.updateAddress(credentials, options);
+        return this._dispatch(action);
     };
     /**
      * Continues to check out as a guest.
@@ -1678,11 +1736,9 @@ var CheckoutService = /** @class */ (function () {
      * @param options - Options for continuing as a guest.
      * @returns A promise that resolves to the current state.
      */
-    CheckoutService.prototype.signInGuest = function (credentials, options) {
-        var _this = this;
+    CheckoutService.prototype.continueAsGuest = function (credentials, options) {
         var action = this._billingAddressActionCreator.updateAddress(credentials, options);
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
     };
     /**
      * Signs into a customer's registered account.
@@ -1706,10 +1762,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.signInCustomer = function (credentials, options) {
-        var _this = this;
         var action = this._customerStrategyActionCreator.signIn(credentials, options);
-        return this._store.dispatch(action, { queueId: 'customerStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'customerStrategy' });
     };
     /**
      * Signs out the current customer if they are previously signed in.
@@ -1728,10 +1782,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.signOutCustomer = function (options) {
-        var _this = this;
         var action = this._customerStrategyActionCreator.signOut(options);
-        return this._store.dispatch(action, { queueId: 'customerStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'customerStrategy' });
     };
     /**
      * Loads a list of shipping options available for checkout.
@@ -1751,10 +1803,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.loadShippingOptions = function (options) {
-        var _this = this;
         var action = this._consignmentActionCreator.loadShippingOptions(options);
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
     };
     /**
      * Initializes the shipping step of a checkout process.
@@ -1776,10 +1826,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.initializeShipping = function (options) {
-        var _this = this;
         var action = this._shippingStrategyActionCreator.initialize(options);
-        return this._store.dispatch(action, { queueId: 'shippingStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'shippingStrategy' });
     };
     /**
      * De-initializes the shipping step of a checkout process.
@@ -1799,10 +1847,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.deinitializeShipping = function (options) {
-        var _this = this;
         var action = this._shippingStrategyActionCreator.deinitialize(options);
-        return this._store.dispatch(action, { queueId: 'shippingStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'shippingStrategy' });
     };
     /**
      * Selects a shipping option for a given address.
@@ -1822,10 +1868,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.selectShippingOption = function (shippingOptionId, options) {
-        var _this = this;
         var action = this._shippingStrategyActionCreator.selectOption(shippingOptionId, options);
-        return this._store.dispatch(action, { queueId: 'shippingStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'shippingStrategy' });
     };
     /**
      * Updates the shipping address for the current checkout.
@@ -1853,10 +1897,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.updateShippingAddress = function (address, options) {
-        var _this = this;
         var action = this._shippingStrategyActionCreator.updateAddress(address, options);
-        return this._store.dispatch(action, { queueId: 'shippingStrategy' })
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action, { queueId: 'shippingStrategy' });
     };
     /**
      * Updates the billing address for the current checkout.
@@ -1878,11 +1920,9 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.updateBillingAddress = function (address, options) {
-        var _this = this;
         if (options === void 0) { options = {}; }
         var action = this._billingAddressActionCreator.updateAddress(address, options);
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
     };
     /**
      * Applies a coupon code to the current checkout.
@@ -1900,10 +1940,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.applyCoupon = function (code, options) {
-        var _this = this;
         var action = this._couponActionCreator.applyCoupon(code, options);
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
     };
     /**
      * Removes a coupon code from the current checkout.
@@ -1920,10 +1958,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.removeCoupon = function (code, options) {
-        var _this = this;
         var action = this._couponActionCreator.removeCoupon(code, options);
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
     };
     /**
      * Applies a gift certificate to the current checkout.
@@ -1940,10 +1976,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.applyGiftCertificate = function (code, options) {
-        var _this = this;
         var action = this._giftCertificateActionCreator.applyGiftCertificate(code, options);
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
     };
     /**
      * Removes a gift certificate from an order.
@@ -1960,10 +1994,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.removeGiftCertificate = function (code, options) {
-        var _this = this;
         var action = this._giftCertificateActionCreator.removeGiftCertificate(code, options);
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
     };
     /**
      * Loads a list of payment instruments associated with a customer.
@@ -1982,10 +2014,8 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.loadInstruments = function () {
-        var _this = this;
         var action = this._instrumentActionCreator.loadInstruments();
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
     };
     /**
      * Deletes a payment instrument by an id.
@@ -2003,134 +2033,27 @@ var CheckoutService = /** @class */ (function () {
      * @returns A promise that resolves to the current state.
      */
     CheckoutService.prototype.deleteInstrument = function (instrumentId) {
-        var _this = this;
         var action = this._instrumentActionCreator.deleteInstrument(instrumentId);
-        return this._store.dispatch(action)
-            .then(function () { return _this.getState(); });
+        return this._dispatch(action);
+    };
+    /**
+     * Dispatches an action through the data store and returns the current state
+     * once the action is dispatched.
+     *
+     * @param action - The action to dispatch.
+     * @returns A promise that resolves to the current state.
+     */
+    CheckoutService.prototype._dispatch = function (action, options) {
+        var _this = this;
+        return this._store.dispatch(action, options)
+            .then(function () { return _this.getState(); })
+            .catch(function (error) {
+            throw _this._errorTransformer.transform(error);
+        });
     };
     return CheckoutService;
 }());
 exports.default = CheckoutService;
-
-
-/***/ }),
-/* 51 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var lodash_1 = __webpack_require__(4);
-var utility_1 = __webpack_require__(8);
-var cache_key_resolver_1 = __webpack_require__(111);
-/**
- * Decorates a class by patching all of its methods to cache their return values
- * and return them if they are called again with the same set of parameters. The
- * decorator also binds all the methods to the calling instance so it can be
- * destructed.
- */
-function selectorDecorator(target) {
-    var decoratedTarget = /** @class */ (function (_super) {
-        tslib_1.__extends(class_1, _super);
-        function class_1() {
-            return _super !== null && _super.apply(this, arguments) || this;
-        }
-        return class_1;
-    }(target));
-    Object.getOwnPropertyNames(target.prototype)
-        .forEach(function (key) {
-        var descriptor = Object.getOwnPropertyDescriptor(target.prototype, key);
-        if (!descriptor || key === 'constructor') {
-            return;
-        }
-        Object.defineProperty(decoratedTarget.prototype, key, selectorMethodDecorator(target.prototype, key, descriptor));
-    });
-    return decoratedTarget;
-}
-exports.default = selectorDecorator;
-function selectorMethodDecorator(target, key, descriptor) {
-    if (typeof descriptor.value !== 'function') {
-        return descriptor;
-    }
-    var resolver = new cache_key_resolver_1.default();
-    var method = descriptor.value;
-    var memoizedMethod = lodash_1.memoize(method, function () {
-        var args = [];
-        for (var _i = 0; _i < arguments.length; _i++) {
-            args[_i] = arguments[_i];
-        }
-        return resolver.getKey.apply(resolver, args);
-    });
-    return utility_1.bindDecorator(target, key, {
-        get: function () {
-            var _this = this;
-            var value = (function () {
-                var args = [];
-                for (var _i = 0; _i < arguments.length; _i++) {
-                    args[_i] = arguments[_i];
-                }
-                var cachedValue = memoizedMethod.call.apply(memoizedMethod, [_this].concat(args));
-                if (resolver.getUsedCount.apply(resolver, args) === 1) {
-                    return cachedValue;
-                }
-                var newValue = method.call.apply(method, [_this].concat(args));
-                if (lodash_1.isEqual(newValue, cachedValue)) {
-                    return cachedValue;
-                }
-                memoizedMethod.cache.set(resolver.getKey.apply(resolver, args), newValue);
-                return newValue;
-            });
-            Object.defineProperty(this, key, tslib_1.__assign({}, descriptor, { value: value }));
-            return value;
-        },
-        set: function (value) {
-            resolver = new cache_key_resolver_1.default();
-            method = value;
-            memoizedMethod = lodash_1.memoize(method, function () {
-                var args = [];
-                for (var _i = 0; _i < arguments.length; _i++) {
-                    args[_i] = arguments[_i];
-                }
-                return resolver.getKey.apply(resolver, args);
-            });
-        },
-    });
-}
-
-
-/***/ }),
-/* 52 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var cart_1 = __webpack_require__(9);
-var cart_comparator_1 = __webpack_require__(53);
-var errors_1 = __webpack_require__(204);
-var errors_2 = __webpack_require__(2);
-var CheckoutValidator = /** @class */ (function () {
-    function CheckoutValidator(_checkoutRequestSender) {
-        this._checkoutRequestSender = _checkoutRequestSender;
-    }
-    CheckoutValidator.prototype.validate = function (cart, options) {
-        if (!cart) {
-            throw new errors_2.MissingDataError();
-        }
-        return this._checkoutRequestSender.loadCheckout(cart.id, options)
-            .then(function (response) {
-            var comparator = new cart_comparator_1.default();
-            var serverCart = cart_1.mapToInternalCart(response.body);
-            if (cart && comparator.isEqual(cart, serverCart)) {
-                return;
-            }
-            throw new errors_1.CartChangedError();
-        });
-    };
-    return CheckoutValidator;
-}());
-exports.default = CheckoutValidator;
 
 
 /***/ }),
@@ -2140,23 +2063,12 @@ exports.default = CheckoutValidator;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var lodash_1 = __webpack_require__(4);
-var utility_1 = __webpack_require__(8);
-var CartComparator = /** @class */ (function () {
-    function CartComparator() {
-    }
-    CartComparator.prototype.isEqual = function (cartA, cartB) {
-        return lodash_1.isEqual(this._normalize(cartA), this._normalize(cartB));
-    };
-    CartComparator.prototype._normalize = function (cart) {
-        return utility_1.omitPrivate(tslib_1.__assign({}, cart, { taxSubtotal: cart.taxTotal, giftCertificate: {
-                appliedGiftCertificates: lodash_1.mapValues(cart.giftCertificate.appliedGiftCertificates, function (gc) { return lodash_1.omit(gc, 'giftCertificate'); }),
-            }, items: cart.items && cart.items.map(function (item) { return lodash_1.omit(item, ['id', 'imageUrl', 'tax', 'integerTax']); }) }));
-    };
-    return CartComparator;
-}());
-exports.default = CartComparator;
+var create_request_error_factory_1 = __webpack_require__(114);
+exports.createRequestErrorFactory = create_request_error_factory_1.default;
+var error_message_transformer_1 = __webpack_require__(118);
+exports.ErrorMessageTransformer = error_message_transformer_1.default;
+var request_error_factory_1 = __webpack_require__(54);
+exports.RequestErrorFactory = request_error_factory_1.default;
 
 
 /***/ }),
@@ -2167,144 +2079,115 @@ exports.default = CartComparator;
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var lodash_1 = __webpack_require__(4);
-var cart_1 = __webpack_require__(9);
-var cart_2 = __webpack_require__(9);
-var coupon_1 = __webpack_require__(18);
-var payment_1 = __webpack_require__(12);
-function mapToInternalOrder(order) {
-    var decimalPlaces = order.currency.decimalPlaces;
-    var amountTransformer = new cart_1.AmountTransformer(decimalPlaces);
-    return {
-        id: order.orderId,
-        items: cart_2.mapToInternalLineItems(order.lineItems, order.currency.decimalPlaces, 'productId'),
-        orderId: order.orderId,
-        currency: order.currency.code,
-        customerCanBeCreated: order.customerCanBeCreated,
-        payment: mapToInteralOrderPayment(order.payments),
-        subtotal: {
-            amount: order.baseAmount,
-            integerAmount: amountTransformer.toInteger(order.baseAmount),
-        },
-        coupon: {
-            discountedAmount: lodash_1.reduce(order.coupons, function (sum, coupon) {
-                return sum + coupon.discountedAmount;
-            }, 0),
-            coupons: order.coupons.map(coupon_1.mapToInternalCoupon),
-        },
-        discount: {
-            amount: order.discountAmount,
-            integerAmount: amountTransformer.toInteger(order.discountAmount),
-        },
-        discountNotifications: [],
-        giftCertificate: mapToGiftCertificates(order.payments),
-        socialData: mapToInternalSocialDataList(order),
-        status: order.status,
-        hasDigitalItems: order.hasDigitalItems,
-        isDownloadable: order.isDownloadable,
-        isComplete: order.isComplete,
-        shipping: {
-            amount: order.shippingCostTotal,
-            integerAmount: amountTransformer.toInteger(order.shippingCostTotal),
-            amountBeforeDiscount: order.shippingCostBeforeDiscount,
-            integerAmountBeforeDiscount: amountTransformer.toInteger(order.shippingCostBeforeDiscount),
-        },
-        storeCredit: {
-            amount: mapToStoreCredit(order.payments),
-        },
-        taxes: order.taxes,
-        handling: {
-            amount: order.handlingCostTotal,
-            integerAmount: amountTransformer.toInteger(order.handlingCostTotal),
-        },
-        grandTotal: {
-            amount: order.orderAmount,
-            integerAmount: order.orderAmountAsInteger,
-        },
-    };
-}
-exports.default = mapToInternalOrder;
-function mapToInternalIncompleteOrder(checkout) {
-    var payment = lodash_1.find(checkout.payments, { providerType: payment_1.HOSTED });
-    return {
-        orderId: null,
-        isComplete: false,
-        payment: !payment ? {} : {
-            id: payment.providerId,
-            gateway: payment.gatewayId,
-            status: mapToInternalPaymentStatus(payment.detail.step),
-        },
-    };
-}
-exports.mapToInternalIncompleteOrder = mapToInternalIncompleteOrder;
-function mapToInternalPaymentStatus(status) {
-    return "PAYMENT_STATUS_" + status;
-}
-function mapToStoreCredit(payments) {
-    var item = lodash_1.find(payments, { providerId: 'storecredit' });
-    return item ? item.amount : 0;
-}
-function mapToGiftCertificates(payments) {
-    var items = lodash_1.filter(payments, { providerId: 'giftcertificate' });
-    return {
-        totalDiscountedAmount: lodash_1.reduce(items, function (sum, item) { return item.amount + sum; }, 0),
-        appliedGiftCertificates: lodash_1.keyBy(items.map(function (item) { return ({
-            code: item.detail.code,
-            discountedAmount: item.amount,
-            remainingBalance: item.detail.remaining,
-            giftCertificate: {
-                balance: item.amount + item.detail.remaining,
-                code: item.detail.code,
-                purchaseDate: '',
-            },
-        }); }), 'code'),
-    };
-}
-function mapToInteralOrderPayment(payments) {
-    var item = lodash_1.find(payments, isDefaultOrderPayment);
-    if (!item) {
-        return {};
+var errors_1 = __webpack_require__(1);
+var RequestErrorFactory = /** @class */ (function () {
+    function RequestErrorFactory() {
+        this._factoryMethods = {};
+        this.register('default', function (response, message) { return new errors_1.RequestError(response, message); });
+        this.register('timeout', function (response) { return new errors_1.TimeoutError(response); });
     }
-    return {
-        id: item.providerId,
-        status: mapToInternalPaymentStatus(item.detail.step),
-        helpText: item.detail.instructions,
+    RequestErrorFactory.prototype.register = function (type, factoryMethod) {
+        this._factoryMethods[type] = factoryMethod;
     };
-}
-function isDefaultOrderPayment(payment) {
-    return payment.providerId !== 'giftcertificate' && payment.providerId !== 'storecredit';
-}
-function mapToInternalSocialDataList(order) {
-    var socialDataObject = {};
-    var items = order.lineItems.physicalItems.concat(order.lineItems.digitalItems);
-    items.forEach(function (item) {
-        socialDataObject[item.id] = mapToInternalSocialData(item);
-    });
-    return socialDataObject;
-}
-function mapToInternalSocialData(lineItem) {
-    var codes = ['fb', 'tw', 'gp'];
-    return codes.reduce(function (socialData, code) {
-        var item = lineItem.socialMedia && lineItem.socialMedia.find(function (item) { return item.code === code; });
-        if (!item) {
-            return socialData;
+    RequestErrorFactory.prototype.createError = function (response, message) {
+        var factoryMethod = this._factoryMethods[this._getType(response)] || this._factoryMethods.default;
+        return factoryMethod(response, message);
+    };
+    RequestErrorFactory.prototype._getType = function (response) {
+        if (response.status === 0) {
+            return 'timeout';
         }
-        socialData[code] = {
-            name: lineItem.name,
-            description: lineItem.name,
-            image: lineItem.imageUrl,
-            url: item.link,
-            shareText: item.text,
-            sharingLink: item.link,
-            channelName: item.channel,
-            channelCode: item.code,
-        };
-        return socialData;
-    }, {});
-}
+        if (response.body && typeof response.body.type === 'string') {
+            return lodash_1.last(response.body.type.split('/')) || 'default';
+        }
+        var error = lodash_1.last(response.body && response.body.errors);
+        return error && error.code ? error.code : 'default';
+    };
+    return RequestErrorFactory;
+}());
+exports.default = RequestErrorFactory;
 
 
 /***/ }),
 /* 55 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var lodash_1 = __webpack_require__(4);
+var coupon_1 = __webpack_require__(16);
+var promotion_1 = __webpack_require__(229);
+var _1 = __webpack_require__(9);
+var map_to_internal_line_items_1 = __webpack_require__(81);
+function mapToInternalCart(checkout) {
+    var decimalPlaces = checkout.cart.currency.decimalPlaces;
+    var amountTransformer = new _1.AmountTransformer(decimalPlaces);
+    return {
+        id: checkout.cart.id,
+        items: map_to_internal_line_items_1.default(checkout.cart.lineItems, decimalPlaces),
+        currency: checkout.cart.currency.code,
+        coupon: {
+            discountedAmount: lodash_1.reduce(checkout.cart.coupons, function (sum, coupon) {
+                return sum + coupon.discountedAmount;
+            }, 0),
+            coupons: checkout.cart.coupons.map(coupon_1.mapToInternalCoupon),
+        },
+        discount: {
+            amount: checkout.cart.discountAmount,
+            integerAmount: amountTransformer.toInteger(checkout.cart.discountAmount),
+        },
+        discountNotifications: promotion_1.mapToDiscountNotifications(checkout.promotions),
+        giftCertificate: {
+            totalDiscountedAmount: lodash_1.reduce(checkout.giftCertificates, function (sum, certificate) {
+                return sum + certificate.used;
+            }, 0),
+            appliedGiftCertificates: lodash_1.keyBy(checkout.giftCertificates.map(coupon_1.mapToInternalGiftCertificate), 'code'),
+        },
+        shipping: {
+            amount: checkout.shippingCostTotal,
+            integerAmount: amountTransformer.toInteger(checkout.shippingCostTotal),
+            amountBeforeDiscount: checkout.shippingCostBeforeDiscount,
+            integerAmountBeforeDiscount: amountTransformer.toInteger(checkout.shippingCostBeforeDiscount),
+            required: lodash_1.some(checkout.cart.lineItems.physicalItems, function (lineItem) { return lineItem.isShippingRequired; }),
+        },
+        subtotal: {
+            amount: checkout.subtotal,
+            integerAmount: amountTransformer.toInteger(checkout.subtotal),
+        },
+        storeCredit: {
+            amount: checkout.customer ? checkout.customer.storeCredit : 0,
+        },
+        taxSubtotal: {
+            amount: checkout.taxTotal,
+            integerAmount: amountTransformer.toInteger(checkout.taxTotal),
+        },
+        taxes: checkout.taxes,
+        taxTotal: {
+            amount: checkout.taxTotal,
+            integerAmount: amountTransformer.toInteger(checkout.taxTotal),
+        },
+        handling: {
+            amount: checkout.handlingCostTotal,
+            integerAmount: amountTransformer.toInteger(checkout.handlingCostTotal),
+        },
+        grandTotal: {
+            amount: checkout.grandTotal,
+            integerAmount: amountTransformer.toInteger(checkout.grandTotal),
+        },
+    };
+}
+exports.default = mapToInternalCart;
+
+
+/***/ }),
+/* 56 */
+/***/ (function(module, exports) {
+
+module.exports = require("@bigcommerce/form-poster");
+
+/***/ }),
+/* 57 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -2329,24 +2212,25 @@ exports.UPDATE_REMOTE_CHECKOUT = 'UPDATE_REMOTE_CHECKOUT';
 
 
 /***/ }),
-/* 56 */
+/* 58 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
+var data_store_1 = __webpack_require__(2);
 var lodash_1 = __webpack_require__(4);
-var concat_1 = __webpack_require__(57);
-var defer_1 = __webpack_require__(151);
+var concat_1 = __webpack_require__(28);
 var Observable_1 = __webpack_require__(5);
-var errors_1 = __webpack_require__(2);
-var is_vaulted_instrument_1 = __webpack_require__(38);
-var actionTypes = __webpack_require__(58);
-/**
- * @todo Convert this file into TypeScript properly
- */
+var address_1 = __webpack_require__(15);
+var cart_1 = __webpack_require__(9);
+var errors_1 = __webpack_require__(1);
+var customer_1 = __webpack_require__(14);
+var order_1 = __webpack_require__(10);
+var shipping_1 = __webpack_require__(17);
+var is_vaulted_instrument_1 = __webpack_require__(40);
+var payment_actions_1 = __webpack_require__(71);
 var PaymentActionCreator = /** @class */ (function () {
     function PaymentActionCreator(_paymentRequestSender, _orderActionCreator) {
         this._paymentRequestSender = _paymentRequestSender;
@@ -2355,46 +2239,40 @@ var PaymentActionCreator = /** @class */ (function () {
     PaymentActionCreator.prototype.submitPayment = function (payment) {
         var _this = this;
         return function (store) { return concat_1.concat(Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(actionTypes.SUBMIT_PAYMENT_REQUESTED));
+            observer.next(data_store_1.createAction(payment_actions_1.PaymentActionType.SubmitPaymentRequested));
             return _this._paymentRequestSender.submitPayment(_this._getPaymentRequestBody(payment, store.getState()))
                 .then(function (_a) {
                 var body = _a.body;
-                observer.next(data_store_1.createAction(actionTypes.SUBMIT_PAYMENT_SUCCEEDED, body));
+                observer.next(data_store_1.createAction(payment_actions_1.PaymentActionType.SubmitPaymentSucceeded, body));
                 observer.complete();
             })
                 .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(actionTypes.SUBMIT_PAYMENT_FAILED, response));
+                observer.error(data_store_1.createErrorAction(payment_actions_1.PaymentActionType.SubmitPaymentFailed, response));
             });
-        }), defer_1.defer(function () {
-            var state = store.getState();
-            var order = state.order.getOrder();
-            if (!order || !order.orderId) {
-                throw new errors_1.MissingDataError('Unable to reload order data because "order.orderId" is missing');
-            }
-            return _this._orderActionCreator.loadOrder(order.orderId);
-        })); };
+        }), _this._orderActionCreator.loadCurrentOrder()(store)); };
     };
     PaymentActionCreator.prototype.initializeOffsitePayment = function (payment) {
         var _this = this;
         return function (store) {
             return Observable_1.Observable.create(function (observer) {
-                observer.next(data_store_1.createAction(actionTypes.INITIALIZE_OFFSITE_PAYMENT_REQUESTED));
+                observer.next(data_store_1.createAction(payment_actions_1.PaymentActionType.InitializeOffsitePaymentRequested));
                 return _this._paymentRequestSender.initializeOffsitePayment(_this._getPaymentRequestBody(payment, store.getState()))
                     .then(function () {
-                    observer.next(data_store_1.createAction(actionTypes.INITIALIZE_OFFSITE_PAYMENT_SUCCEEDED));
+                    observer.next(data_store_1.createAction(payment_actions_1.PaymentActionType.InitializeOffsitePaymentSucceeded));
                     observer.complete();
                 })
                     .catch(function () {
-                    observer.error(data_store_1.createErrorAction(actionTypes.INITIALIZE_OFFSITE_PAYMENT_FAILED));
+                    observer.error(data_store_1.createErrorAction(payment_actions_1.PaymentActionType.InitializeOffsitePaymentFailed));
                 });
             });
         };
     };
     PaymentActionCreator.prototype._getPaymentRequestBody = function (payment, state) {
-        var paymentMeta = state.paymentMethods.getPaymentMethodsMeta();
-        var deviceSessionId = paymentMeta && paymentMeta.request.deviceSessionId;
+        if (!payment.paymentData) {
+            throw new errors_1.InvalidArgumentError('Unable to construct payment request because `payment.paymentData` is not provided.');
+        }
         var billingAddress = state.billingAddress.getBillingAddress();
-        var cart = state.cart.getCart();
+        var checkout = state.checkout.getCheckout();
         var customer = state.customer.getCustomer();
         var order = state.order.getOrder();
         var paymentMethod = this._getPaymentMethod(payment, state.paymentMethods);
@@ -2402,34 +2280,31 @@ var PaymentActionCreator = /** @class */ (function () {
         var shippingOption = state.shippingOptions.getSelectedShippingOption();
         var config = state.config.getStoreConfig();
         var instrumentMeta = state.instruments.getInstrumentsMeta();
-        if (!config) {
-            throw new errors_1.NotInitializedError('Config data is missing');
-        }
-        var authToken = payment.paymentData && instrumentMeta && is_vaulted_instrument_1.default(payment.paymentData) ?
-            state.order.getPaymentAuthToken() + ", " + instrumentMeta.vaultAccessToken :
-            state.order.getPaymentAuthToken();
-        if (!authToken || !payment.paymentData) {
-            throw new errors_1.MissingDataError('Unable to submit payment because "authToken" or "paymentData" is missing.');
-        }
+        var paymentMeta = state.paymentMethods.getPaymentMethodsMeta();
+        var internalCustomer = customer && billingAddress && checkout && checkout.cart &&
+            customer_1.mapToInternalCustomer(customer, checkout.cart, billingAddress);
+        var authToken = instrumentMeta && is_vaulted_instrument_1.default(payment.paymentData) ?
+            state.payment.getPaymentToken() + ", " + instrumentMeta.vaultAccessToken :
+            state.payment.getPaymentToken();
         if (!authToken) {
-            throw new errors_1.MissingDataError('Unable to submit payment because "authToken" is missing.');
+            throw new errors_1.StandardError();
         }
         return {
-            billingAddress: billingAddress,
-            cart: cart,
-            customer: customer,
-            order: order,
-            paymentMethod: paymentMethod,
-            shippingAddress: shippingAddress,
-            shippingOption: shippingOption,
             authToken: authToken,
+            paymentMethod: paymentMethod,
+            customer: internalCustomer,
+            billingAddress: billingAddress && address_1.mapToInternalAddress(billingAddress),
+            shippingAddress: shippingAddress && address_1.mapToInternalAddress(shippingAddress),
+            shippingOption: shippingOption && shipping_1.mapToInternalShippingOption(shippingOption, true),
+            cart: checkout && cart_1.mapToInternalCart(checkout),
+            order: order && order_1.mapToInternalOrder(order),
             orderMeta: state.order.getOrderMeta(),
             payment: payment.paymentData,
             quoteMeta: {
-                request: tslib_1.__assign({}, (paymentMeta && paymentMeta.request), { deviceSessionId: deviceSessionId }),
+                request: paymentMeta && paymentMeta.request,
             },
             source: 'bigcommerce-checkout-js-sdk',
-            store: lodash_1.pick(config.storeProfile, [
+            store: lodash_1.pick(config && config.storeProfile, [
                 'storeHash',
                 'storeId',
                 'storeLanguage',
@@ -2448,74 +2323,14 @@ exports.default = PaymentActionCreator;
 
 
 /***/ }),
-/* 57 */
-/***/ (function(module, exports) {
-
-module.exports = require("rxjs/observable/concat");
-
-/***/ }),
-/* 58 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.SUBMIT_PAYMENT_REQUESTED = 'SUBMIT_PAYMENT_REQUESTED';
-exports.SUBMIT_PAYMENT_SUCCEEDED = 'SUBMIT_PAYMENT_SUCCEEDED';
-exports.SUBMIT_PAYMENT_FAILED = 'SUBMIT_PAYMENT_FAILED';
-exports.INITIALIZE_OFFSITE_PAYMENT_REQUESTED = 'INITIALIZE_OFFSITE_PAYMENT_REQUESTED';
-exports.INITIALIZE_OFFSITE_PAYMENT_SUCCEEDED = 'INITIALIZE_OFFSITE_PAYMENT_SUCCEEDED';
-exports.INITIALIZE_OFFSITE_PAYMENT_FAILED = 'INITIALIZE_OFFSITE_PAYMENT_FAILED';
-
-
-/***/ }),
 /* 59 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
-var Observable_1 = __webpack_require__(5);
-var actionTypes = __webpack_require__(60);
-/**
- * @todo Convert this file into TypeScript properly
- */
-var PaymentMethodActionCreator = /** @class */ (function () {
-    function PaymentMethodActionCreator(_checkoutClient) {
-        this._checkoutClient = _checkoutClient;
-    }
-    PaymentMethodActionCreator.prototype.loadPaymentMethods = function (options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(actionTypes.LOAD_PAYMENT_METHODS_REQUESTED));
-            _this._checkoutClient.loadPaymentMethods(options)
-                .then(function (response) {
-                observer.next(data_store_1.createAction(actionTypes.LOAD_PAYMENT_METHODS_SUCCEEDED, response.body.data, response.body.meta));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(actionTypes.LOAD_PAYMENT_METHODS_FAILED, response));
-            });
-        });
-    };
-    PaymentMethodActionCreator.prototype.loadPaymentMethod = function (methodId, options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(actionTypes.LOAD_PAYMENT_METHOD_REQUESTED, undefined, { methodId: methodId }));
-            _this._checkoutClient.loadPaymentMethod(methodId, options)
-                .then(function (response) {
-                observer.next(data_store_1.createAction(actionTypes.LOAD_PAYMENT_METHOD_SUCCEEDED, response.body.data, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(actionTypes.LOAD_PAYMENT_METHOD_FAILED, response, { methodId: methodId }));
-            });
-        });
-    };
-    return PaymentMethodActionCreator;
-}());
-exports.default = PaymentMethodActionCreator;
+var order_finalization_not_required_error_1 = __webpack_require__(160);
+exports.OrderFinalizationNotRequiredError = order_finalization_not_required_error_1.default;
 
 
 /***/ }),
@@ -2525,196 +2340,10 @@ exports.default = PaymentMethodActionCreator;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LOAD_PAYMENT_METHODS_REQUESTED = 'LOAD_PAYMENT_METHODS_REQUESTED';
-exports.LOAD_PAYMENT_METHODS_SUCCEEDED = 'LOAD_PAYMENT_METHODS_SUCCEEDED';
-exports.LOAD_PAYMENT_METHODS_FAILED = 'LOAD_PAYMENT_METHODS_FAILED';
-exports.LOAD_PAYMENT_METHOD_REQUESTED = 'LOAD_PAYMENT_METHOD_REQUESTED';
-exports.LOAD_PAYMENT_METHOD_SUCCEEDED = 'LOAD_PAYMENT_METHOD_SUCCEEDED';
-exports.LOAD_PAYMENT_METHOD_FAILED = 'LOAD_PAYMENT_METHOD_FAILED';
-exports.INITIALIZE_PAYMENT_METHOD_REQUESTED = 'INITIALIZE_PAYMENT_METHOD_REQUESTED';
-exports.INITIALIZE_PAYMENT_METHOD_SUCCEEDED = 'INITIALIZE_PAYMENT_METHOD_SUCCEEDED';
-exports.INITIALIZE_PAYMENT_METHOD_FAILED = 'INITIALIZE_PAYMENT_METHOD_FAILED';
-
-
-/***/ }),
-/* 61 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-/**
- * @todo Convert this file into TypeScript properly
- */
-var PaymentRequestSender = /** @class */ (function () {
-    /**
-     * @constructor
-     * @param {BigpayClient} client
-     */
-    function PaymentRequestSender(_client) {
-        this._client = _client;
-    }
-    PaymentRequestSender.prototype.submitPayment = function (payload) {
-        var _this = this;
-        return new Promise(function (resolve, reject) {
-            _this._client.submitPayment(payload, function (error, response) {
-                if (error) {
-                    reject(_this._transformResponse(error));
-                }
-                else {
-                    resolve(_this._transformResponse(response));
-                }
-            });
-        });
-    };
-    PaymentRequestSender.prototype.initializeOffsitePayment = function (payload) {
-        var _this = this;
-        return new Promise(function () {
-            _this._client.initializeOffsitePayment(payload);
-        });
-    };
-    PaymentRequestSender.prototype._transformResponse = function (response) {
-        return {
-            headers: {},
-            body: response.data,
-            status: response.status,
-            statusText: response.statusText,
-        };
-    };
-    return PaymentRequestSender;
-}());
-exports.default = PaymentRequestSender;
-
-
-/***/ }),
-/* 62 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var lodash_1 = __webpack_require__(4);
-var errors_1 = __webpack_require__(2);
-var registry_1 = __webpack_require__(34);
-var paymentMethodTypes = __webpack_require__(35);
-var PaymentStrategyRegistry = /** @class */ (function (_super) {
-    tslib_1.__extends(PaymentStrategyRegistry, _super);
-    function PaymentStrategyRegistry(_store, options) {
-        var _this = _super.call(this, options) || this;
-        _this._store = _store;
-        return _this;
-    }
-    PaymentStrategyRegistry.prototype.getByMethod = function (paymentMethod) {
-        if (!paymentMethod) {
-            return this.get();
-        }
-        var token = this._getToken(paymentMethod);
-        var cacheToken = paymentMethod.gateway || paymentMethod.id;
-        return this.get(token, cacheToken);
-    };
-    PaymentStrategyRegistry.prototype._getToken = function (paymentMethod) {
-        var methodId = paymentMethod.gateway || paymentMethod.id;
-        if (this.hasFactory(methodId)) {
-            return methodId;
-        }
-        if (paymentMethod.type === paymentMethodTypes.OFFLINE) {
-            return 'offline';
-        }
-        if (this._isLegacyMethod(paymentMethod)) {
-            return 'legacy';
-        }
-        if (paymentMethod.type === paymentMethodTypes.HOSTED) {
-            return 'offsite';
-        }
-        return 'creditcard';
-    };
-    PaymentStrategyRegistry.prototype._isLegacyMethod = function (paymentMethod) {
-        var config = this._store.getState().config.getStoreConfig();
-        if (!config) {
-            throw new errors_1.NotInitializedError('Config data is missing');
-        }
-        var clientSidePaymentProviders = config.paymentSettings.clientSidePaymentProviders;
-        if (!clientSidePaymentProviders || paymentMethod.gateway === 'adyen') {
-            return false;
-        }
-        return !lodash_1.some(clientSidePaymentProviders, function (id) {
-            return paymentMethod.id === id || paymentMethod.gateway === id;
-        });
-    };
-    return PaymentStrategyRegistry;
-}(registry_1.Registry));
-exports.default = PaymentStrategyRegistry;
-
-
-/***/ }),
-/* 63 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var order_finalization_not_required_error_1 = __webpack_require__(157);
-exports.OrderFinalizationNotRequiredError = order_finalization_not_required_error_1.default;
-
-
-/***/ }),
-/* 64 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var remote_checkout_synchronization_error_1 = __webpack_require__(162);
-exports.RemoteCheckoutSynchronizationError = remote_checkout_synchronization_error_1.default;
-
-
-/***/ }),
-/* 65 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(10);
-var payment_strategy_1 = __webpack_require__(7);
-var CreditCardPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(CreditCardPaymentStrategy, _super);
-    function CreditCardPaymentStrategy(store, _orderActionCreator, _paymentActionCreator) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._paymentActionCreator = _paymentActionCreator;
-        return _this;
-    }
-    CreditCardPaymentStrategy.prototype.execute = function (payload, options) {
-        var _this = this;
-        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
-        var paymentData = payment && payment.paymentData;
-        if (!payment || !paymentData) {
-            throw new errors_1.PaymentArgumentInvalidError(['payment.paymentData']);
-        }
-        return this._store.dispatch(this._orderActionCreator.submitOrder(order, options))
-            .then(function () {
-            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(tslib_1.__assign({}, payment, { paymentData: paymentData })));
-        });
-    };
-    return CreditCardPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = CreditCardPaymentStrategy;
-
-
-/***/ }),
-/* 66 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
+var errors_1 = __webpack_require__(1);
 var utility_1 = __webpack_require__(8);
-var errors_2 = __webpack_require__(10);
+var errors_2 = __webpack_require__(12);
 var BraintreePaymentProcessor = /** @class */ (function () {
     function BraintreePaymentProcessor(_braintreeSDKCreator) {
         this._braintreeSDKCreator = _braintreeSDKCreator;
@@ -2752,7 +2381,7 @@ var BraintreePaymentProcessor = /** @class */ (function () {
     };
     BraintreePaymentProcessor.prototype.verifyCard = function (payment, billingAddress, amount) {
         if (!this._threeDSecureOptions) {
-            throw new errors_1.NotInitializedError('Unable to verify card because the choosen payment method has not been initialized.');
+            throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
         }
         var _a = this._threeDSecureOptions, addFrame = _a.addFrame, removeFrame = _a.removeFrame;
         return Promise.all([
@@ -2790,9 +2419,9 @@ var BraintreePaymentProcessor = /** @class */ (function () {
         return this._braintreeSDKCreator.teardown();
     };
     BraintreePaymentProcessor.prototype._mapToCreditCard = function (creditCard, billingAddress) {
-        var streetAddress = billingAddress.addressLine1;
-        if (billingAddress.addressLine2) {
-            streetAddress = " " + billingAddress.addressLine2;
+        var streetAddress = billingAddress.address1;
+        if (billingAddress.address2) {
+            streetAddress = " " + billingAddress.address2;
         }
         return {
             data: {
@@ -2806,7 +2435,7 @@ var BraintreePaymentProcessor = /** @class */ (function () {
                     },
                     billingAddress: {
                         countryName: billingAddress.country,
-                        postalCode: billingAddress.postCode,
+                        postalCode: billingAddress.postalCode,
                         streetAddress: streetAddress,
                     },
                 },
@@ -2821,23 +2450,20 @@ exports.default = BraintreePaymentProcessor;
 
 
 /***/ }),
-/* 67 */
+/* 61 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
+var http_request_1 = __webpack_require__(11);
 var BraintreeVisaCheckoutPaymentProcessor = /** @class */ (function () {
     function BraintreeVisaCheckoutPaymentProcessor(_braintreeSDKCreator, _requestSender) {
         this._braintreeSDKCreator = _braintreeSDKCreator;
         this._requestSender = _requestSender;
     }
     BraintreeVisaCheckoutPaymentProcessor.prototype.initialize = function (clientToken, options) {
-        if (!clientToken) {
-            throw new errors_1.NotInitializedError();
-        }
         this._braintreeSDKCreator.initialize(clientToken);
         return this._braintreeSDKCreator.getVisaCheckout()
             .then(function (visaCheckout) { return visaCheckout.createInitOptions({
@@ -2879,7 +2505,7 @@ var BraintreeVisaCheckoutPaymentProcessor = /** @class */ (function () {
                 Accept: 'text/html',
                 'Content-Type': 'application/x-www-form-urlencoded',
             },
-            body: this._toFormUrlEncoded({
+            body: http_request_1.toFormUrlEncoded({
                 payment_type: paymentData.type,
                 nonce: paymentData.nonce,
                 provider: 'braintreevisacheckout',
@@ -2891,18 +2517,6 @@ var BraintreeVisaCheckoutPaymentProcessor = /** @class */ (function () {
             }),
         });
     };
-    BraintreeVisaCheckoutPaymentProcessor.prototype._toFormUrlEncoded = function (data) {
-        return Object.keys(data)
-            .filter(function (key) { return data[key] !== undefined; })
-            .map(function (key) {
-            var value = data[key];
-            if (typeof value === 'string') {
-                return key + "=" + encodeURIComponent(value);
-            }
-            return key + "=" + encodeURIComponent(JSON.stringify(value) || '');
-        })
-            .join('&');
-    };
     BraintreeVisaCheckoutPaymentProcessor.prototype._toVisaCheckoutAddress = function (address) {
         if (!address) {
             return {};
@@ -2911,12 +2525,12 @@ var BraintreeVisaCheckoutPaymentProcessor = /** @class */ (function () {
             firstName: address.firstName,
             lastName: address.lastName,
             phoneNumber: address.phone,
-            streetAddress: address.addressLine1,
-            extendedAddress: address.addressLine2,
+            streetAddress: address.address1,
+            extendedAddress: address.address2,
             locality: address.city,
-            region: address.provinceCode,
+            region: address.stateOrProvinceCode,
             countryCode: address.countryCode,
-            postalCode: address.postCode,
+            postalCode: address.postalCode,
         };
     };
     BraintreeVisaCheckoutPaymentProcessor.prototype._getAddress = function (email, address) {
@@ -2946,13 +2560,13 @@ exports.default = BraintreeVisaCheckoutPaymentProcessor;
 
 
 /***/ }),
-/* 68 */
+/* 62 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var errors_1 = __webpack_require__(2);
+var errors_1 = __webpack_require__(1);
 var BraintreeScriptLoader = /** @class */ (function () {
     function BraintreeScriptLoader(_scriptLoader, _window) {
         if (_window === void 0) { _window = window; }
@@ -3020,13 +2634,13 @@ exports.default = BraintreeScriptLoader;
 
 
 /***/ }),
-/* 69 */
+/* 63 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var errors_1 = __webpack_require__(2);
+var errors_1 = __webpack_require__(1);
 var BraintreeSDKCreator = /** @class */ (function () {
     function BraintreeSDKCreator(_braintreeScriptLoader) {
         this._braintreeScriptLoader = _braintreeScriptLoader;
@@ -3037,7 +2651,7 @@ var BraintreeSDKCreator = /** @class */ (function () {
     BraintreeSDKCreator.prototype.getClient = function () {
         var _this = this;
         if (!this._clientToken) {
-            throw new errors_1.NotInitializedError();
+            throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
         }
         if (!this._client) {
             this._client = this._braintreeScriptLoader.loadClient()
@@ -3126,101 +2740,58 @@ exports.default = BraintreeSDKCreator;
 
 
 /***/ }),
-/* 70 */
+/* 64 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var square_payment_strategy_1 = __webpack_require__(179);
-exports.SquarePaymentStrategy = square_payment_strategy_1.default;
-var square_script_loader_1 = __webpack_require__(180);
-exports.SquareScriptLoader = square_script_loader_1.default;
-
-
-/***/ }),
-/* 71 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var PaymentStrategyActionType;
-(function (PaymentStrategyActionType) {
-    PaymentStrategyActionType["ExecuteFailed"] = "PAYMENT_STRATEGY_EXECUTE_FAILED";
-    PaymentStrategyActionType["ExecuteRequested"] = "PAYMENT_STRATEGY_EXECUTE_REQUESTED";
-    PaymentStrategyActionType["ExecuteSucceeded"] = "PAYMENT_STRATEGY_EXECUTE_SUCCEEDED";
-    PaymentStrategyActionType["FinalizeFailed"] = "PAYMENT_STRATEGY_FINALIZE_FAILED";
-    PaymentStrategyActionType["FinalizeRequested"] = "PAYMENT_STRATEGY_FINALIZE_REQUESTED";
-    PaymentStrategyActionType["FinalizeSucceeded"] = "PAYMENT_STRATEGY_FINALIZE_SUCCEEDED";
-    PaymentStrategyActionType["InitializeFailed"] = "PAYMENT_STRATEGY_INITIALIZE_FAILED";
-    PaymentStrategyActionType["InitializeRequested"] = "PAYMENT_STRATEGY_INITIALIZE_REQUESTED";
-    PaymentStrategyActionType["InitializeSucceeded"] = "PAYMENT_STRATEGY_INITIALIZE_SUCCEEDED";
-    PaymentStrategyActionType["DeinitializeFailed"] = "PAYMENT_STRATEGY_DEINITIALIZE_FAILED";
-    PaymentStrategyActionType["DeinitializeRequested"] = "PAYMENT_STRATEGY_DEINITIALIZE_REQUESTED";
-    PaymentStrategyActionType["DeinitializeSucceeded"] = "PAYMENT_STRATEGY_DEINITIALIZE_SUCCEEDED";
-    PaymentStrategyActionType["WidgetInteractionStarted"] = "PAYMENT_STRATEGY_WIDGET_INTERACTION_STARTED";
-    PaymentStrategyActionType["WidgetInteractionFinished"] = "PAYMENT_STRATEGY_WIDGET_INTERACTION_FINISHED";
-    PaymentStrategyActionType["WidgetInteractionFailed"] = "PAYMENT_STRATEGY_WIDGET_INTERACTION_FAILED";
-})(PaymentStrategyActionType = exports.PaymentStrategyActionType || (exports.PaymentStrategyActionType = {}));
-
-
-/***/ }),
-/* 72 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.DEFAULT_STATE = {
-    errors: {},
-    statuses: {},
-};
-
-
-/***/ }),
-/* 73 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
+var data_store_1 = __webpack_require__(2);
+var concat_1 = __webpack_require__(28);
 var Observable_1 = __webpack_require__(5);
-var customer_actions_1 = __webpack_require__(40);
+var customer_actions_1 = __webpack_require__(65);
 var CustomerActionCreator = /** @class */ (function () {
-    function CustomerActionCreator(_checkoutClient) {
-        this._checkoutClient = _checkoutClient;
+    function CustomerActionCreator(_customerRequestSender, _checkoutActionCreator) {
+        this._customerRequestSender = _customerRequestSender;
+        this._checkoutActionCreator = _checkoutActionCreator;
     }
     CustomerActionCreator.prototype.signInCustomer = function (credentials, options) {
         var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(customer_actions_1.CustomerActionType.SignInCustomerRequested));
-            _this._checkoutClient.signInCustomer(credentials, options)
-                .then(function (_a) {
-                var _b = _a.body, body = _b === void 0 ? {} : _b;
-                observer.next(data_store_1.createAction(customer_actions_1.CustomerActionType.SignInCustomerSucceeded, body.data));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(customer_actions_1.CustomerActionType.SignInCustomerFailed, response));
+        return function (store) {
+            var signInAction = new Observable_1.Observable(function (observer) {
+                observer.next(data_store_1.createAction(customer_actions_1.CustomerActionType.SignInCustomerRequested));
+                _this._customerRequestSender.signInCustomer(credentials, options)
+                    .then(function (_a) {
+                    var body = _a.body;
+                    observer.next(data_store_1.createAction(customer_actions_1.CustomerActionType.SignInCustomerSucceeded, body.data));
+                    observer.complete();
+                })
+                    .catch(function (response) {
+                    observer.error(data_store_1.createErrorAction(customer_actions_1.CustomerActionType.SignInCustomerFailed, response));
+                });
             });
-        });
+            var loadCheckoutAction = _this._checkoutActionCreator.loadCurrentCheckout(options)(store);
+            return concat_1.concat(signInAction, loadCheckoutAction);
+        };
     };
     CustomerActionCreator.prototype.signOutCustomer = function (options) {
         var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(customer_actions_1.CustomerActionType.SignOutCustomerRequested));
-            _this._checkoutClient.signOutCustomer(options)
-                .then(function (_a) {
-                var _b = _a.body, body = _b === void 0 ? {} : _b;
-                observer.next(data_store_1.createAction(customer_actions_1.CustomerActionType.SignOutCustomerSucceeded, body.data));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(customer_actions_1.CustomerActionType.SignOutCustomerFailed, response));
+        return function (store) {
+            var signOutAction = new Observable_1.Observable(function (observer) {
+                observer.next(data_store_1.createAction(customer_actions_1.CustomerActionType.SignOutCustomerRequested));
+                _this._customerRequestSender.signOutCustomer(options)
+                    .then(function (_a) {
+                    var body = _a.body;
+                    observer.next(data_store_1.createAction(customer_actions_1.CustomerActionType.SignOutCustomerSucceeded, body.data));
+                    observer.complete();
+                })
+                    .catch(function (response) {
+                    observer.error(data_store_1.createErrorAction(customer_actions_1.CustomerActionType.SignOutCustomerFailed, response));
+                });
             });
-        });
+            var loadCheckoutAction = _this._checkoutActionCreator.loadCurrentCheckout(options)(store);
+            return concat_1.concat(signOutAction, loadCheckoutAction);
+        };
     };
     return CustomerActionCreator;
 }());
@@ -3228,29 +2799,25 @@ exports.default = CustomerActionCreator;
 
 
 /***/ }),
-/* 74 */
+/* 65 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var address_1 = __webpack_require__(23);
-function mapToInternalCustomer(checkout) {
-    return {
-        addresses: checkout.customer.addresses.map(function (address) { return address_1.mapToInternalAddress(address); }),
-        customerId: checkout.cart.customerId,
-        isGuest: checkout.customer.isGuest,
-        storeCredit: checkout.customer.storeCredit,
-        email: checkout.customer.email || checkout.billingAddress.email || '',
-        firstName: checkout.customer.firstName,
-        name: checkout.customer.fullName,
-    };
-}
-exports.default = mapToInternalCustomer;
+var CustomerActionType;
+(function (CustomerActionType) {
+    CustomerActionType["SignInCustomerRequested"] = "SIGN_IN_CUSTOMER_REQUESTED";
+    CustomerActionType["SignInCustomerSucceeded"] = "SIGN_IN_CUSTOMER_SUCCEEDED";
+    CustomerActionType["SignInCustomerFailed"] = "SIGN_IN_CUSTOMER_FAILED";
+    CustomerActionType["SignOutCustomerRequested"] = "SIGN_OUT_CUSTOMER_REQUESTED";
+    CustomerActionType["SignOutCustomerSucceeded"] = "SIGN_OUT_CUSTOMER_SUCCEEDED";
+    CustomerActionType["SignOutCustomerFailed"] = "SIGN_OUT_CUSTOMER_FAILED";
+})(CustomerActionType = exports.CustomerActionType || (exports.CustomerActionType = {}));
 
 
 /***/ }),
-/* 75 */
+/* 66 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -3277,15 +2844,468 @@ var CustomerStrategyActionType;
 
 
 /***/ }),
+/* 67 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var Observable_1 = __webpack_require__(5);
+var checkout_1 = __webpack_require__(7);
+var errors_1 = __webpack_require__(1);
+var consignment_actions_1 = __webpack_require__(24);
+var ConsignmentActionCreator = /** @class */ (function () {
+    function ConsignmentActionCreator(_checkoutClient, _checkoutRequestSender) {
+        this._checkoutClient = _checkoutClient;
+        this._checkoutRequestSender = _checkoutRequestSender;
+    }
+    ConsignmentActionCreator.prototype.selectShippingOption = function (id, options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var state = store.getState();
+            var checkout = state.checkout.getCheckout();
+            var address = state.shippingAddress.getShippingAddress();
+            if (!checkout) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+            }
+            if (!address) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingShippingAddress);
+            }
+            observer.next(data_store_1.createAction(consignment_actions_1.ConsignmentActionType.UpdateConsignmentRequested));
+            var consignmentUpdateBody = {
+                id: address.id,
+                shippingOptionId: id,
+            };
+            _this._checkoutClient.updateConsignment(checkout.id, consignmentUpdateBody, options)
+                .then(function (_a) {
+                var _b = _a.body, body = _b === void 0 ? {} : _b;
+                observer.next(data_store_1.createAction(consignment_actions_1.ConsignmentActionType.UpdateConsignmentSucceeded, body));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(consignment_actions_1.ConsignmentActionType.UpdateConsignmentFailed, response));
+            });
+        }); };
+    };
+    ConsignmentActionCreator.prototype.loadShippingOptions = function (options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var checkout = store.getState().checkout.getCheckout();
+            if (!checkout) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+            }
+            observer.next(data_store_1.createAction(checkout_1.CheckoutActionType.LoadCheckoutRequested));
+            _this._checkoutRequestSender.loadCheckout(checkout.id, tslib_1.__assign({}, options, { params: {
+                    include: ['consignments.availableShippingOptions'],
+                } }))
+                .then(function (_a) {
+                var body = _a.body;
+                observer.next(data_store_1.createAction(checkout_1.CheckoutActionType.LoadCheckoutSucceeded, body));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(checkout_1.CheckoutActionType.LoadCheckoutFailed, response));
+            });
+        }); };
+    };
+    ConsignmentActionCreator.prototype.updateAddress = function (address, options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var consignment = _this._getConsignmentRequestBody(address, store);
+            var checkout = store.getState().checkout.getCheckout();
+            var consignments = store.getState().consignments.getConsignments();
+            if (!checkout || !checkout.id) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+            }
+            if (consignments && consignments.length) {
+                consignment.id = consignments[0].id;
+            }
+            observer.next(data_store_1.createAction(consignment_actions_1.ConsignmentActionType.CreateConsignmentsRequested));
+            _this._createOrUpdateConsignment(checkout.id, consignment, options)
+                .then(function (_a) {
+                var _b = _a.body, body = _b === void 0 ? {} : _b;
+                observer.next(data_store_1.createAction(consignment_actions_1.ConsignmentActionType.CreateConsignmentsSucceeded, body));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(consignment_actions_1.ConsignmentActionType.CreateConsignmentsFailed, response));
+            });
+        }); };
+    };
+    ConsignmentActionCreator.prototype._createOrUpdateConsignment = function (checkoutId, consignment, options) {
+        if (consignment.id) {
+            return this._checkoutClient.updateConsignment(checkoutId, consignment, options);
+        }
+        return this._checkoutClient.createConsignments(checkoutId, [consignment], options);
+    };
+    ConsignmentActionCreator.prototype._getConsignmentRequestBody = function (shippingAddress, store) {
+        var state = store.getState();
+        var cart = state.cart.getCart();
+        if (!cart) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCart);
+        }
+        return {
+            shippingAddress: shippingAddress,
+            lineItems: (cart.lineItems && cart.lineItems.physicalItems || [])
+                .map(function (item) { return ({
+                itemId: item.id,
+                quantity: item.quantity,
+            }); }),
+        };
+    };
+    return ConsignmentActionCreator;
+}());
+exports.default = ConsignmentActionCreator;
+
+
+/***/ }),
+/* 68 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var remote_checkout_synchronization_error_1 = __webpack_require__(184);
+exports.RemoteCheckoutSynchronizationError = remote_checkout_synchronization_error_1.default;
+
+
+/***/ }),
+/* 69 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.LOAD_SHIPPING_COUNTRIES_REQUESTED = 'LOAD_SHIPPING_COUNTRIES_REQUESTED';
+exports.LOAD_SHIPPING_COUNTRIES_SUCCEEDED = 'LOAD_SHIPPING_COUNTRIES_SUCCEEDED';
+exports.LOAD_SHIPPING_COUNTRIES_FAILED = 'LOAD_SHIPPING_COUNTRIES_FAILED';
+
+
+/***/ }),
+/* 70 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+function mapToInternalShippingOption(option, isSelected) {
+    return {
+        description: option.description,
+        module: option.type,
+        price: option.cost,
+        id: option.id,
+        selected: isSelected,
+        isRecommended: option.isRecommended,
+        imageUrl: option.imageUrl,
+        transitTime: option.transitTime,
+    };
+}
+exports.default = mapToInternalShippingOption;
+
+
+/***/ }),
+/* 71 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var PaymentActionType;
+(function (PaymentActionType) {
+    PaymentActionType["SubmitPaymentRequested"] = "SUBMIT_PAYMENT_REQUESTED";
+    PaymentActionType["SubmitPaymentSucceeded"] = "SUBMIT_PAYMENT_SUCCEEDED";
+    PaymentActionType["SubmitPaymentFailed"] = "SUBMIT_PAYMENT_FAILED";
+    PaymentActionType["InitializeOffsitePaymentRequested"] = "INITIALIZE_OFFSITE_PAYMENT_REQUESTED";
+    PaymentActionType["InitializeOffsitePaymentSucceeded"] = "INITIALIZE_OFFSITE_PAYMENT_SUCCEEDED";
+    PaymentActionType["InitializeOffsitePaymentFailed"] = "INITIALIZE_OFFSITE_PAYMENT_FAILED";
+})(PaymentActionType = exports.PaymentActionType || (exports.PaymentActionType = {}));
+
+
+/***/ }),
+/* 72 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var data_store_1 = __webpack_require__(2);
+var Observable_1 = __webpack_require__(5);
+var actionTypes = __webpack_require__(73);
+/**
+ * @todo Convert this file into TypeScript properly
+ */
+var PaymentMethodActionCreator = /** @class */ (function () {
+    function PaymentMethodActionCreator(_checkoutClient) {
+        this._checkoutClient = _checkoutClient;
+    }
+    PaymentMethodActionCreator.prototype.loadPaymentMethods = function (options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            observer.next(data_store_1.createAction(actionTypes.LOAD_PAYMENT_METHODS_REQUESTED));
+            _this._checkoutClient.loadPaymentMethods(options)
+                .then(function (response) {
+                observer.next(data_store_1.createAction(actionTypes.LOAD_PAYMENT_METHODS_SUCCEEDED, response.body.data, response.body.meta));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(actionTypes.LOAD_PAYMENT_METHODS_FAILED, response));
+            });
+        });
+    };
+    PaymentMethodActionCreator.prototype.loadPaymentMethod = function (methodId, options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            observer.next(data_store_1.createAction(actionTypes.LOAD_PAYMENT_METHOD_REQUESTED, undefined, { methodId: methodId }));
+            _this._checkoutClient.loadPaymentMethod(methodId, options)
+                .then(function (response) {
+                observer.next(data_store_1.createAction(actionTypes.LOAD_PAYMENT_METHOD_SUCCEEDED, response.body.data, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(actionTypes.LOAD_PAYMENT_METHOD_FAILED, response, { methodId: methodId }));
+            });
+        });
+    };
+    return PaymentMethodActionCreator;
+}());
+exports.default = PaymentMethodActionCreator;
+
+
+/***/ }),
+/* 73 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.LOAD_PAYMENT_METHODS_REQUESTED = 'LOAD_PAYMENT_METHODS_REQUESTED';
+exports.LOAD_PAYMENT_METHODS_SUCCEEDED = 'LOAD_PAYMENT_METHODS_SUCCEEDED';
+exports.LOAD_PAYMENT_METHODS_FAILED = 'LOAD_PAYMENT_METHODS_FAILED';
+exports.LOAD_PAYMENT_METHOD_REQUESTED = 'LOAD_PAYMENT_METHOD_REQUESTED';
+exports.LOAD_PAYMENT_METHOD_SUCCEEDED = 'LOAD_PAYMENT_METHOD_SUCCEEDED';
+exports.LOAD_PAYMENT_METHOD_FAILED = 'LOAD_PAYMENT_METHOD_FAILED';
+exports.INITIALIZE_PAYMENT_METHOD_REQUESTED = 'INITIALIZE_PAYMENT_METHOD_REQUESTED';
+exports.INITIALIZE_PAYMENT_METHOD_SUCCEEDED = 'INITIALIZE_PAYMENT_METHOD_SUCCEEDED';
+exports.INITIALIZE_PAYMENT_METHOD_FAILED = 'INITIALIZE_PAYMENT_METHOD_FAILED';
+
+
+/***/ }),
+/* 74 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+/**
+ * @todo Convert this file into TypeScript properly
+ */
+var PaymentRequestSender = /** @class */ (function () {
+    /**
+     * @constructor
+     * @param {BigpayClient} client
+     */
+    function PaymentRequestSender(_client) {
+        this._client = _client;
+    }
+    PaymentRequestSender.prototype.submitPayment = function (payload) {
+        var _this = this;
+        return new Promise(function (resolve, reject) {
+            _this._client.submitPayment(payload, function (error, response) {
+                if (error) {
+                    reject(_this._transformResponse(error));
+                }
+                else {
+                    resolve(_this._transformResponse(response));
+                }
+            });
+        });
+    };
+    PaymentRequestSender.prototype.initializeOffsitePayment = function (payload) {
+        var _this = this;
+        return new Promise(function () {
+            _this._client.initializeOffsitePayment(payload);
+        });
+    };
+    PaymentRequestSender.prototype._transformResponse = function (response) {
+        return {
+            headers: {},
+            body: response.data,
+            status: response.status,
+            statusText: response.statusText,
+        };
+    };
+    return PaymentRequestSender;
+}());
+exports.default = PaymentRequestSender;
+
+
+/***/ }),
+/* 75 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var lodash_1 = __webpack_require__(4);
+var errors_1 = __webpack_require__(1);
+var registry_1 = __webpack_require__(38);
+var paymentMethodTypes = __webpack_require__(35);
+var PaymentStrategyRegistry = /** @class */ (function (_super) {
+    tslib_1.__extends(PaymentStrategyRegistry, _super);
+    function PaymentStrategyRegistry(_store, options) {
+        var _this = _super.call(this, options) || this;
+        _this._store = _store;
+        return _this;
+    }
+    PaymentStrategyRegistry.prototype.getByMethod = function (paymentMethod) {
+        if (!paymentMethod) {
+            return this.get();
+        }
+        var token = this._getToken(paymentMethod);
+        var cacheToken = paymentMethod.gateway || paymentMethod.id;
+        return this.get(token, cacheToken);
+    };
+    PaymentStrategyRegistry.prototype._getToken = function (paymentMethod) {
+        var methodId = paymentMethod.gateway || paymentMethod.id;
+        if (this.hasFactory(methodId)) {
+            return methodId;
+        }
+        if (paymentMethod.type === paymentMethodTypes.OFFLINE) {
+            return 'offline';
+        }
+        if (this._isLegacyMethod(paymentMethod)) {
+            return 'legacy';
+        }
+        if (paymentMethod.type === paymentMethodTypes.HOSTED) {
+            return 'offsite';
+        }
+        return 'creditcard';
+    };
+    PaymentStrategyRegistry.prototype._isLegacyMethod = function (paymentMethod) {
+        var config = this._store.getState().config.getStoreConfig();
+        if (!config) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckoutConfig);
+        }
+        var clientSidePaymentProviders = config.paymentSettings.clientSidePaymentProviders;
+        if (!clientSidePaymentProviders || paymentMethod.gateway === 'adyen') {
+            return false;
+        }
+        return !lodash_1.some(clientSidePaymentProviders, function (id) {
+            return paymentMethod.id === id || paymentMethod.gateway === id;
+        });
+    };
+    return PaymentStrategyRegistry;
+}(registry_1.Registry));
+exports.default = PaymentStrategyRegistry;
+
+
+/***/ }),
 /* 76 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var map_gift_certificate_to_internal_line_item_1 = __webpack_require__(77);
-var map_to_internal_line_item_1 = __webpack_require__(78);
-function notificationsmapToInternalLineItems(itemMap, decimalPlaces, idKey) {
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(12);
+var payment_strategy_1 = __webpack_require__(6);
+var CreditCardPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(CreditCardPaymentStrategy, _super);
+    function CreditCardPaymentStrategy(store, _orderActionCreator, _paymentActionCreator) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._paymentActionCreator = _paymentActionCreator;
+        return _this;
+    }
+    CreditCardPaymentStrategy.prototype.execute = function (payload, options) {
+        var _this = this;
+        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
+        var paymentData = payment && payment.paymentData;
+        if (!payment || !paymentData) {
+            throw new errors_1.PaymentArgumentInvalidError(['payment.paymentData']);
+        }
+        return this._store.dispatch(this._orderActionCreator.submitOrder(order, options))
+            .then(function () {
+            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(tslib_1.__assign({}, payment, { paymentData: paymentData })));
+        });
+    };
+    return CreditCardPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = CreditCardPaymentStrategy;
+
+
+/***/ }),
+/* 77 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var square_payment_strategy_1 = __webpack_require__(212);
+exports.SquarePaymentStrategy = square_payment_strategy_1.default;
+var square_script_loader_1 = __webpack_require__(213);
+exports.SquareScriptLoader = square_script_loader_1.default;
+
+
+/***/ }),
+/* 78 */
+/***/ (function(module, exports) {
+
+module.exports = require("rxjs/observable/from");
+
+/***/ }),
+/* 79 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var PaymentStrategyActionType;
+(function (PaymentStrategyActionType) {
+    PaymentStrategyActionType["ExecuteFailed"] = "PAYMENT_STRATEGY_EXECUTE_FAILED";
+    PaymentStrategyActionType["ExecuteRequested"] = "PAYMENT_STRATEGY_EXECUTE_REQUESTED";
+    PaymentStrategyActionType["ExecuteSucceeded"] = "PAYMENT_STRATEGY_EXECUTE_SUCCEEDED";
+    PaymentStrategyActionType["FinalizeFailed"] = "PAYMENT_STRATEGY_FINALIZE_FAILED";
+    PaymentStrategyActionType["FinalizeRequested"] = "PAYMENT_STRATEGY_FINALIZE_REQUESTED";
+    PaymentStrategyActionType["FinalizeSucceeded"] = "PAYMENT_STRATEGY_FINALIZE_SUCCEEDED";
+    PaymentStrategyActionType["InitializeFailed"] = "PAYMENT_STRATEGY_INITIALIZE_FAILED";
+    PaymentStrategyActionType["InitializeRequested"] = "PAYMENT_STRATEGY_INITIALIZE_REQUESTED";
+    PaymentStrategyActionType["InitializeSucceeded"] = "PAYMENT_STRATEGY_INITIALIZE_SUCCEEDED";
+    PaymentStrategyActionType["DeinitializeFailed"] = "PAYMENT_STRATEGY_DEINITIALIZE_FAILED";
+    PaymentStrategyActionType["DeinitializeRequested"] = "PAYMENT_STRATEGY_DEINITIALIZE_REQUESTED";
+    PaymentStrategyActionType["DeinitializeSucceeded"] = "PAYMENT_STRATEGY_DEINITIALIZE_SUCCEEDED";
+    PaymentStrategyActionType["WidgetInteractionStarted"] = "PAYMENT_STRATEGY_WIDGET_INTERACTION_STARTED";
+    PaymentStrategyActionType["WidgetInteractionFinished"] = "PAYMENT_STRATEGY_WIDGET_INTERACTION_FINISHED";
+    PaymentStrategyActionType["WidgetInteractionFailed"] = "PAYMENT_STRATEGY_WIDGET_INTERACTION_FAILED";
+})(PaymentStrategyActionType = exports.PaymentStrategyActionType || (exports.PaymentStrategyActionType = {}));
+
+
+/***/ }),
+/* 80 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.DEFAULT_STATE = {
+    errors: {},
+    statuses: {},
+};
+
+
+/***/ }),
+/* 81 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var map_gift_certificate_to_internal_line_item_1 = __webpack_require__(82);
+var map_to_internal_line_item_1 = __webpack_require__(83);
+function mapToInternalLineItems(itemMap, decimalPlaces, idKey) {
     if (idKey === void 0) { idKey = 'id'; }
     return Object.keys(itemMap)
         .reduce(function (result, key) { return result.concat(itemMap[key].map(function (item) {
@@ -3295,7 +3315,7 @@ function notificationsmapToInternalLineItems(itemMap, decimalPlaces, idKey) {
         return map_to_internal_line_item_1.default(item, mapToInternalLineItemType(key), decimalPlaces, idKey);
     })); }, []);
 }
-exports.default = notificationsmapToInternalLineItems;
+exports.default = mapToInternalLineItems;
 function mapToInternalLineItemType(type) {
     switch (type) {
         case 'physicalItems':
@@ -3311,7 +3331,7 @@ function mapToInternalLineItemType(type) {
 
 
 /***/ }),
-/* 77 */
+/* 82 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -3342,7 +3362,7 @@ exports.default = mapGiftCertificateToInternalLineItem;
 
 
 /***/ }),
-/* 78 */
+/* 83 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -3375,43 +3395,82 @@ exports.default = mapToInternalLineItem;
 
 
 /***/ }),
-/* 79 */
+/* 84 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var request_sender_1 = __webpack_require__(13);
-var billing_1 = __webpack_require__(22);
+var lodash_1 = __webpack_require__(4);
 var cart_1 = __webpack_require__(9);
-var config_1 = __webpack_require__(25);
-var customer_1 = __webpack_require__(11);
-var geography_1 = __webpack_require__(26);
-var order_1 = __webpack_require__(16);
-var payment_1 = __webpack_require__(12);
-var quote_1 = __webpack_require__(42);
-var shipping_1 = __webpack_require__(27);
+var errors_1 = __webpack_require__(233);
+var errors_2 = __webpack_require__(1);
+var CheckoutValidator = /** @class */ (function () {
+    function CheckoutValidator(_checkoutRequestSender) {
+        this._checkoutRequestSender = _checkoutRequestSender;
+    }
+    CheckoutValidator.prototype.validate = function (checkout, options) {
+        var _this = this;
+        if (!checkout) {
+            throw new errors_2.MissingDataError(errors_2.MissingDataErrorType.MissingCheckout);
+        }
+        return this._checkoutRequestSender.loadCheckout(checkout.id, options)
+            .then(function (response) {
+            var comparator = new cart_1.CartComparator();
+            if (checkout.grandTotal === response.body.grandTotal
+                && _this._compareCoupons(checkout.coupons, response.body.coupons)
+                && _this._compareGiftCertificates(checkout.giftCertificates, response.body.giftCertificates)
+                && comparator.isEqual(checkout.cart, response.body.cart)) {
+                return;
+            }
+            throw new errors_1.CartChangedError();
+        });
+    };
+    CheckoutValidator.prototype._compareCoupons = function (couponsA, couponsB) {
+        return lodash_1.isEqual(lodash_1.map(couponsA, 'code'), lodash_1.map(couponsB, 'code'));
+    };
+    CheckoutValidator.prototype._compareGiftCertificates = function (giftCertificatesA, giftCertificatesB) {
+        return lodash_1.isEqual(lodash_1.map(giftCertificatesA, 'code'), lodash_1.map(giftCertificatesB, 'code'));
+    };
+    return CheckoutValidator;
+}());
+exports.default = CheckoutValidator;
+
+
+/***/ }),
+/* 85 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var request_sender_1 = __webpack_require__(19);
+var billing_1 = __webpack_require__(21);
+var config_1 = __webpack_require__(29);
+var customer_1 = __webpack_require__(14);
+var geography_1 = __webpack_require__(30);
+var order_1 = __webpack_require__(10);
+var payment_1 = __webpack_require__(13);
+var shipping_1 = __webpack_require__(17);
 var checkout_client_1 = __webpack_require__(49);
 function createCheckoutClient(config) {
     if (config === void 0) { config = {}; }
     var requestSender = request_sender_1.createRequestSender();
     var billingAddressRequestSender = new billing_1.BillingAddressRequestSender(requestSender);
-    var cartRequestSender = new cart_1.CartRequestSender(requestSender);
     var configRequestSender = new config_1.ConfigRequestSender(requestSender);
     var consignmentRequestSender = new shipping_1.ConsignmentRequestSender(requestSender);
     var countryRequestSender = new geography_1.CountryRequestSender(requestSender, config);
     var customerRequestSender = new customer_1.CustomerRequestSender(requestSender);
     var orderRequestSender = new order_1.OrderRequestSender(requestSender);
     var paymentMethodRequestSender = new payment_1.PaymentMethodRequestSender(requestSender);
-    var quoteRequestSender = new quote_1.QuoteRequestSender(requestSender);
     var shippingCountryRequestSender = new shipping_1.ShippingCountryRequestSender(requestSender, config);
-    return new checkout_client_1.default(billingAddressRequestSender, cartRequestSender, configRequestSender, consignmentRequestSender, countryRequestSender, customerRequestSender, orderRequestSender, paymentMethodRequestSender, quoteRequestSender, shippingCountryRequestSender);
+    return new checkout_client_1.default(billingAddressRequestSender, configRequestSender, consignmentRequestSender, countryRequestSender, customerRequestSender, orderRequestSender, paymentMethodRequestSender, shippingCountryRequestSender);
 }
 exports.default = createCheckoutClient;
 
 
 /***/ }),
-/* 80 */
+/* 86 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -3426,7 +3485,7 @@ var ConfigActionType;
 
 
 /***/ }),
-/* 81 */
+/* 87 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -3435,209 +3494,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.LOAD_COUNTRIES_REQUESTED = 'LOAD_COUNTRIES_REQUESTED';
 exports.LOAD_COUNTRIES_SUCCEEDED = 'LOAD_COUNTRIES_SUCCEEDED';
 exports.LOAD_COUNTRIES_FAILED = 'LOAD_COUNTRIES_FAILED';
-
-
-/***/ }),
-/* 82 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var address_1 = __webpack_require__(23);
-function mapToInternalQuote(checkout) {
-    return {
-        orderComment: checkout.customerMessage,
-        shippingOption: checkout.consignments[0] ? checkout.consignments[0].selectedShippingOptionId : undefined,
-        billingAddress: checkout.billingAddress ? address_1.mapToInternalAddress(checkout.billingAddress) : {},
-        shippingAddress: checkout.consignments[0] ? address_1.mapToInternalAddress(checkout.consignments[0].shippingAddress, checkout.consignments[0].id) : undefined,
-    };
-}
-exports.default = mapToInternalQuote;
-
-
-/***/ }),
-/* 83 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var Observable_1 = __webpack_require__(5);
-var checkout_1 = __webpack_require__(6);
-var errors_1 = __webpack_require__(2);
-var consignment_actions_1 = __webpack_require__(21);
-var ConsignmentActionCreator = /** @class */ (function () {
-    function ConsignmentActionCreator(_checkoutClient, _checkoutRequestSender) {
-        this._checkoutClient = _checkoutClient;
-        this._checkoutRequestSender = _checkoutRequestSender;
-    }
-    ConsignmentActionCreator.prototype.selectShippingOption = function (id, options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var state = store.getState();
-            var checkout = state.checkout.getCheckout();
-            var address = state.shippingAddress.getShippingAddress();
-            if (!checkout || !checkout.id || !address || !address.id) {
-                throw new errors_1.MissingDataError('Unable to update shipping address: "checkout.id" or "shippingAddress.id" is missing.');
-            }
-            observer.next(data_store_1.createAction(consignment_actions_1.ConsignmentActionTypes.UpdateConsignmentRequested));
-            var consignmentUpdateBody = {
-                id: address.id,
-                shippingOptionId: id,
-            };
-            _this._checkoutClient.updateConsignment(checkout.id, consignmentUpdateBody, options)
-                .then(function (_a) {
-                var _b = _a.body, body = _b === void 0 ? {} : _b;
-                observer.next(data_store_1.createAction(consignment_actions_1.ConsignmentActionTypes.UpdateConsignmentSucceeded, body));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(consignment_actions_1.ConsignmentActionTypes.UpdateConsignmentFailed, response));
-            });
-        }); };
-    };
-    ConsignmentActionCreator.prototype.loadShippingOptions = function (options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var checkout = store.getState().checkout.getCheckout();
-            if (!checkout || !checkout.id) {
-                throw new errors_1.MissingDataError('Unable to load shipping options: "checkout.id" is missing.');
-            }
-            observer.next(data_store_1.createAction(checkout_1.CheckoutActionType.LoadCheckoutRequested));
-            _this._checkoutRequestSender.loadCheckout(checkout.id, tslib_1.__assign({}, options, { params: {
-                    include: ['consignments.availableShippingOptions'],
-                } }))
-                .then(function (_a) {
-                var body = _a.body;
-                observer.next(data_store_1.createAction(checkout_1.CheckoutActionType.LoadCheckoutSucceeded, body));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(checkout_1.CheckoutActionType.LoadCheckoutFailed, response));
-            });
-        }); };
-    };
-    ConsignmentActionCreator.prototype.updateAddress = function (address, options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var consignments = _this._getConsignmentsRequestBody(address, store);
-            var checkout = store.getState().checkout.getCheckout();
-            if (!consignments || !checkout || !checkout.id) {
-                throw new errors_1.MissingDataError('Unable to update shipping address: "checkout.id" or "cart.lineItems" are missing.');
-            }
-            observer.next(data_store_1.createAction(consignment_actions_1.ConsignmentActionTypes.CreateConsignmentsRequested));
-            _this._checkoutClient.createConsignments(checkout.id, consignments, options)
-                .then(function (_a) {
-                var _b = _a.body, body = _b === void 0 ? {} : _b;
-                observer.next(data_store_1.createAction(consignment_actions_1.ConsignmentActionTypes.CreateConsignmentsSucceeded, body));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(consignment_actions_1.ConsignmentActionTypes.CreateConsignmentsFailed, response));
-            });
-        }); };
-    };
-    ConsignmentActionCreator.prototype._getConsignmentsRequestBody = function (shippingAddress, store) {
-        var state = store.getState();
-        var cart = state.cart.getCart();
-        if (!cart || !cart.items) {
-            return;
-        }
-        return [{
-                shippingAddress: shippingAddress,
-                lineItems: cart.items
-                    .filter(function (item) { return item.type === 'ItemPhysicalEntity'; })
-                    .map(function (item) { return ({
-                    itemId: item.id,
-                    quantity: item.quantity,
-                }); }),
-            }];
-    };
-    return ConsignmentActionCreator;
-}());
-exports.default = ConsignmentActionCreator;
-
-
-/***/ }),
-/* 84 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.LOAD_SHIPPING_COUNTRIES_REQUESTED = 'LOAD_SHIPPING_COUNTRIES_REQUESTED';
-exports.LOAD_SHIPPING_COUNTRIES_SUCCEEDED = 'LOAD_SHIPPING_COUNTRIES_SUCCEEDED';
-exports.LOAD_SHIPPING_COUNTRIES_FAILED = 'LOAD_SHIPPING_COUNTRIES_FAILED';
-
-
-/***/ }),
-/* 85 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var map_to_internal_shipping_option_1 = __webpack_require__(86);
-function mapToInternalShippingOptions(consignments) {
-    return consignments.reduce(function (result, consignment) {
-        return (tslib_1.__assign({}, result, (_a = {}, _a[consignment.id] = (consignment.availableShippingOptions || []).map(function (option) {
-            return map_to_internal_shipping_option_1.default(option, option.id === consignment.selectedShippingOptionId);
-        }), _a)));
-        var _a;
-    }, {});
-}
-exports.default = mapToInternalShippingOptions;
-
-
-/***/ }),
-/* 86 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-function mapToInternalShippingOption(option, isSelected) {
-    return {
-        description: option.description,
-        module: option.type,
-        price: option.price,
-        id: option.id,
-        selected: isSelected,
-        isRecommended: option.isRecommended,
-        imageUrl: option.imageUrl,
-        transitTime: option.transitTime,
-    };
-}
-exports.default = mapToInternalShippingOption;
-
-
-/***/ }),
-/* 87 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var utility_1 = __webpack_require__(8);
-var console_logger_1 = __webpack_require__(235);
-var noop_logger_1 = __webpack_require__(236);
-var logger = createLogger(utility_1.getEnvironment() !== 'test');
-function createLogger(isEnabled) {
-    if (isEnabled === void 0) { isEnabled = true; }
-    if (!isEnabled) {
-        return new noop_logger_1.default();
-    }
-    return new console_logger_1.default(console);
-}
-exports.createLogger = createLogger;
-function getDefaultLogger() {
-    return logger;
-}
-exports.getDefaultLogger = getDefaultLogger;
 
 
 /***/ }),
@@ -3662,26 +3518,12 @@ exports.DELETE_INSTRUMENT_FAILED = 'DELETE_INSTRUMENT_FAILED';
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DEFAULT_STATE = {
-    data: [],
-    errors: {},
-    statuses: {},
-};
-
-
-/***/ }),
-/* 90 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var error_1 = __webpack_require__(244);
-var create_action_transformer_1 = __webpack_require__(246);
-var create_checkout_store_reducer_1 = __webpack_require__(249);
-var create_internal_checkout_selectors_1 = __webpack_require__(251);
+var data_store_1 = __webpack_require__(2);
+var error_1 = __webpack_require__(53);
+var create_action_transformer_1 = __webpack_require__(253);
+var create_checkout_store_reducer_1 = __webpack_require__(255);
+var create_internal_checkout_selectors_1 = __webpack_require__(90);
 function createCheckoutStore(initialState, options) {
     if (initialState === void 0) { initialState = {}; }
     var actionTransformer = create_action_transformer_1.default(error_1.createRequestErrorFactory());
@@ -3692,40 +3534,88 @@ exports.default = createCheckoutStore;
 
 
 /***/ }),
+/* 90 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var billing_1 = __webpack_require__(21);
+var cart_1 = __webpack_require__(9);
+var utility_1 = __webpack_require__(8);
+var config_1 = __webpack_require__(29);
+var coupon_1 = __webpack_require__(16);
+var customer_1 = __webpack_require__(14);
+var form_1 = __webpack_require__(257);
+var geography_1 = __webpack_require__(30);
+var order_1 = __webpack_require__(10);
+var payment_1 = __webpack_require__(13);
+var payment_2 = __webpack_require__(13);
+var instrument_1 = __webpack_require__(43);
+var remote_checkout_1 = __webpack_require__(25);
+var shipping_1 = __webpack_require__(17);
+var checkout_selector_1 = __webpack_require__(50);
+function createInternalCheckoutSelectors(state, options) {
+    if (options === void 0) { options = {}; }
+    var billingAddress = new billing_1.BillingAddressSelector(state.billingAddress);
+    var cart = new cart_1.CartSelector(state.cart);
+    var config = new config_1.ConfigSelector(state.config);
+    var consignments = new shipping_1.ConsignmentSelector(state.consignments);
+    var countries = new geography_1.CountrySelector(state.countries);
+    var coupons = new coupon_1.CouponSelector(state.coupons);
+    var customer = new customer_1.CustomerSelector(state.customer);
+    var customerStrategies = new customer_1.CustomerStrategySelector(state.customerStrategies);
+    var form = new form_1.FormSelector(state.config);
+    var giftCertificates = new coupon_1.GiftCertificateSelector(state.giftCertificates);
+    var instruments = new instrument_1.InstrumentSelector(state.instruments);
+    var paymentMethods = new payment_1.PaymentMethodSelector(state.paymentMethods);
+    var paymentStrategies = new payment_1.PaymentStrategySelector(state.paymentStrategies);
+    var shippingAddress = new shipping_1.ShippingAddressSelector(state.consignments, state.config);
+    var remoteCheckout = new remote_checkout_1.RemoteCheckoutSelector(state.remoteCheckout);
+    var shippingCountries = new shipping_1.ShippingCountrySelector(state.shippingCountries);
+    var shippingOptions = new shipping_1.ShippingOptionSelector(state.consignments);
+    var shippingStrategies = new shipping_1.ShippingStrategySelector(state.shippingStrategies);
+    // Compose selectors
+    var checkout = new checkout_selector_1.default(state.checkout, billingAddress, cart, consignments, coupons, customer, giftCertificates);
+    var order = new order_1.OrderSelector(state.order, billingAddress, coupons);
+    var payment = new payment_2.PaymentSelector(checkout, order);
+    var selectors = {
+        billingAddress: billingAddress,
+        cart: cart,
+        checkout: checkout,
+        config: config,
+        consignments: consignments,
+        countries: countries,
+        coupons: coupons,
+        customer: customer,
+        customerStrategies: customerStrategies,
+        form: form,
+        giftCertificates: giftCertificates,
+        instruments: instruments,
+        order: order,
+        payment: payment,
+        paymentMethods: paymentMethods,
+        paymentStrategies: paymentStrategies,
+        remoteCheckout: remoteCheckout,
+        shippingAddress: shippingAddress,
+        shippingCountries: shippingCountries,
+        shippingOptions: shippingOptions,
+        shippingStrategies: shippingStrategies,
+    };
+    return options.shouldWarnMutation ? utility_1.createFreezeProxies(selectors) : selectors;
+}
+exports.default = createInternalCheckoutSelectors;
+
+
+/***/ }),
 /* 91 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var lodash_1 = __webpack_require__(4);
-var errors_1 = __webpack_require__(2);
-var RequestErrorFactory = /** @class */ (function () {
-    function RequestErrorFactory() {
-        this._factoryMethods = {};
-        this.register('default', function (response, message) { return new errors_1.RequestError(response, message); });
-        this.register('timeout', function (response) { return new errors_1.TimeoutError(response); });
-    }
-    RequestErrorFactory.prototype.register = function (type, factoryMethod) {
-        this._factoryMethods[type] = factoryMethod;
-    };
-    RequestErrorFactory.prototype.createError = function (response, message) {
-        var factoryMethod = this._factoryMethods[this._getType(response)] || this._factoryMethods.default;
-        return factoryMethod(response, message);
-    };
-    RequestErrorFactory.prototype._getType = function (response) {
-        if (response.status === 0) {
-            return 'timeout';
-        }
-        if (response.body && typeof response.body.type === 'string') {
-            return lodash_1.last(response.body.type.split('/')) || 'default';
-        }
-        var error = lodash_1.last(response.body && response.body.errors);
-        return error && error.code ? error.code : 'default';
-    };
-    return RequestErrorFactory;
-}());
-exports.default = RequestErrorFactory;
+var map_to_internal_quote_1 = __webpack_require__(231);
+exports.mapToInternalQuote = map_to_internal_quote_1.default;
 
 
 /***/ }),
@@ -3735,150 +3625,22 @@ exports.default = RequestErrorFactory;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-/// <reference path="./messageformat.d.ts" />
-var lodash_1 = __webpack_require__(4);
-var MessageFormat = __webpack_require__(257);
-var DEFAULT_LOCALE = 'en';
-var KEY_PREFIX = 'optimized_checkout';
-/**
- * Responsible for getting language strings.
- *
- * This object can be used to retrieve language strings that are most
- * appropriate for a given locale.
- *
- * The language strings provided to the object should follow [ICU
- * MessageFormat](http://userguide.icu-project.org/formatparse/messages) syntax.
- */
-var LanguageService = /** @class */ (function () {
-    /**
-     * @internal
-     */
-    function LanguageService(config, _logger) {
-        this._logger = _logger;
-        var _a = this._transformConfig(config), locale = _a.locale, locales = _a.locales, translations = _a.translations;
-        this._locale = locale;
-        this._locales = locales;
-        this._translations = translations;
-        this._formatters = {};
+var utility_1 = __webpack_require__(8);
+var console_logger_1 = __webpack_require__(244);
+var noop_logger_1 = __webpack_require__(245);
+var logger = createLogger(utility_1.getEnvironment() !== 'test');
+function createLogger(isEnabled) {
+    if (isEnabled === void 0) { isEnabled = true; }
+    if (!isEnabled) {
+        return new noop_logger_1.default();
     }
-    /**
-     * Remaps a set of language strings with a different set of keys.
-     *
-     * ```js
-     * service.mapKeys({
-     *     'new_key': 'existing_key',
-     * });
-     *
-     * console.log(service.translate('new_key'));
-     * ```
-     *
-     * @param maps - The set of language strings.
-     */
-    LanguageService.prototype.mapKeys = function (maps) {
-        var _this = this;
-        Object.keys(maps).forEach(function (key) {
-            var translationKey = KEY_PREFIX + "." + maps[key];
-            _this._translations[KEY_PREFIX + "." + key] = _this._translations[translationKey];
-        });
-    };
-    /**
-     * Gets the preferred locale of the current customer.
-     *
-     * @returns The preferred locale code.
-     */
-    LanguageService.prototype.getLocale = function () {
-        return this._hasTranslations() ? this._locale : DEFAULT_LOCALE;
-    };
-    /**
-     * Gets a language string by a key.
-     *
-     * ```js
-     * service.translate('language_key');
-     * ```
-     *
-     * If the language string contains a placeholder, you can replace it by
-     * providing a second argument.
-     *
-     * ```js
-     * service.translate('language_key', { placeholder: 'Hello' });
-     * ```
-     *
-     * @param key - The language key.
-     * @param data - Data for replacing placeholders in the language string.
-     * @returns The translated language string.
-     */
-    LanguageService.prototype.translate = function (key, data) {
-        if (data === void 0) { data = {}; }
-        var prefixedKey = KEY_PREFIX + "." + key;
-        if (typeof this._translations[prefixedKey] !== 'string') {
-            this._logger.warn("Translation key \"" + prefixedKey + "\" is missing");
-            return prefixedKey;
-        }
-        if (!this._formatters[prefixedKey]) {
-            var messageFormat = new MessageFormat(this._locales[prefixedKey]);
-            this._formatters[prefixedKey] = messageFormat.compile(this._translations[prefixedKey] || '');
-        }
-        return this._formatters[prefixedKey](this._transformData(data));
-    };
-    LanguageService.prototype._transformConfig = function (config) {
-        if (config === void 0) { config = {}; }
-        var output = {
-            defaultTranslations: {},
-            translations: {},
-            locales: {},
-            locale: config.locale || DEFAULT_LOCALE,
-        };
-        var locales = config.locales || {};
-        var translations = this._flattenObject(config.translations || {});
-        var defaultTranslations = this._flattenObject(config.defaultTranslations || {});
-        var translationKeys = lodash_1.union(Object.keys(defaultTranslations), Object.keys(translations));
-        translationKeys.forEach(function (key) {
-            if (translations && translations[key]) {
-                output.translations[key] = translations[key];
-                output.locales[key] = locales[key] || output.locale;
-            }
-            else {
-                output.translations[key] = defaultTranslations[key];
-                output.locales[key] = DEFAULT_LOCALE;
-            }
-        });
-        return output;
-    };
-    LanguageService.prototype._flattenObject = function (object, result, parentKey) {
-        var _this = this;
-        if (result === void 0) { result = {}; }
-        if (parentKey === void 0) { parentKey = ''; }
-        try {
-            Object.keys(object).forEach(function (key) {
-                var value = object[key];
-                var resultKey = parentKey ? parentKey + "." + key : key;
-                if (lodash_1.isObject(value)) {
-                    return _this._flattenObject(value, result, resultKey);
-                }
-                result[resultKey] = value;
-            });
-        }
-        catch (err) {
-            this._logger.warn("Unable to parse object: " + err);
-        }
-        return result;
-    };
-    LanguageService.prototype._transformData = function (data) {
-        return Object.keys(data).reduce(function (result, key) {
-            var value = data[key];
-            result[key] = value === null || value === undefined ? '' : value;
-            return result;
-        }, {});
-    };
-    LanguageService.prototype._hasTranslations = function () {
-        var _this = this;
-        return Object.keys(this._locales).map(function (key) { return _this._locales[key]; })
-            .filter(function (code) { return code.split('-')[0] === _this._locale.split('-')[0]; })
-            .length > 0;
-    };
-    return LanguageService;
-}());
-exports.default = LanguageService;
+    return new console_logger_1.default(console);
+}
+exports.createLogger = createLogger;
+function getDefaultLogger() {
+    return logger;
+}
+exports.getDefaultLogger = getDefaultLogger;
 
 
 /***/ }),
@@ -3888,23 +3650,8 @@ exports.default = LanguageService;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var request_sender_1 = __webpack_require__(13);
-exports.createTimeout = request_sender_1.createTimeout;
-var checkout_1 = __webpack_require__(6);
-exports.createCheckoutService = checkout_1.createCheckoutService;
-var locale_1 = __webpack_require__(255);
-exports.createLanguageService = locale_1.createLanguageService;
-
-
-/***/ }),
-/* 94 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var standard_error_1 = __webpack_require__(14);
+var standard_error_1 = __webpack_require__(18);
 var InvalidArgumentError = /** @class */ (function (_super) {
     tslib_1.__extends(InvalidArgumentError, _super);
     function InvalidArgumentError(message) {
@@ -3918,7 +3665,7 @@ exports.default = InvalidArgumentError;
 
 
 /***/ }),
-/* 95 */
+/* 94 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -3978,13 +3725,13 @@ exports.bindMethodDecorator = bindMethodDecorator;
 
 
 /***/ }),
-/* 96 */
+/* 95 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
+var data_store_1 = __webpack_require__(2);
 function createFreezeProxy(target) {
     return createProxy(target, function (target, name) {
         return function () {
@@ -4029,7 +3776,7 @@ function traversePrototypeOf(target, iteratee) {
 
 
 /***/ }),
-/* 97 */
+/* 96 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -4049,7 +3796,7 @@ exports.default = CancellablePromise;
 
 
 /***/ }),
-/* 98 */
+/* 97 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -4064,6 +3811,77 @@ function getEnvironment() {
     }
 }
 exports.default = getEnvironment;
+
+
+/***/ }),
+/* 98 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+function isEqual(objectA, objectB, options) {
+    if (objectA === objectB) {
+        return true;
+    }
+    if (objectA && objectB && typeof objectA === 'object' && typeof objectB === 'object') {
+        if (Array.isArray(objectA) && Array.isArray(objectB)) {
+            return isArrayEqual(objectA, objectB);
+        }
+        if (Array.isArray(objectA) || Array.isArray(objectB)) {
+            return false;
+        }
+        if ((objectA instanceof Date) && (objectB instanceof Date)) {
+            return isDateEqual(objectA, objectB);
+        }
+        if ((objectA instanceof Date) || (objectB instanceof Date)) {
+            return false;
+        }
+        if ((objectA instanceof RegExp) && (objectB instanceof RegExp)) {
+            return isRegExpEqual(objectA, objectB);
+        }
+        if ((objectA instanceof RegExp) || (objectB instanceof RegExp)) {
+            return false;
+        }
+        return isObjectEqual(objectA, objectB, options && options.keyFilter);
+    }
+    return objectA === objectB;
+}
+exports.default = isEqual;
+function isRegExpEqual(objectA, objectB) {
+    return objectA.toString() === objectB.toString();
+}
+function isDateEqual(objectA, objectB) {
+    return objectA.getTime() === objectB.getTime();
+}
+function isArrayEqual(objectA, objectB) {
+    if (objectA.length !== objectB.length) {
+        return false;
+    }
+    for (var index = 0, length_1 = objectA.length; index < length_1; index++) {
+        if (!isEqual(objectA[index], objectB[index])) {
+            return false;
+        }
+    }
+    return true;
+}
+function isObjectEqual(objectA, objectB, filter) {
+    var keysA = filter ? Object.keys(objectA).filter(filter) : Object.keys(objectA);
+    var keysB = filter ? Object.keys(objectB).filter(filter) : Object.keys(objectB);
+    if (keysA.length !== keysB.length) {
+        return false;
+    }
+    for (var index = 0, length_2 = keysA.length; index < length_2; index++) {
+        var key = keysA[index];
+        if (!objectB.hasOwnProperty(key)) {
+            return false;
+        }
+        if (!isEqual(objectA[key], objectB[key])) {
+            return false;
+        }
+    }
+    return true;
+}
 
 
 /***/ }),
@@ -4099,11 +3917,10 @@ exports.default = mergeOrPush;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
+var is_private_1 = __webpack_require__(47);
 var omit_deep_1 = __webpack_require__(48);
 function omitPrivate(object) {
-    return omit_deep_1.default(object, function (value, key) {
-        return ("" + key).indexOf('$$') === 0 || ("" + key).indexOf('_') === 0;
-    });
+    return omit_deep_1.default(object, function (value, key) { return is_private_1.default(key); });
 }
 exports.default = omitPrivate;
 
@@ -4134,18 +3951,13 @@ exports.default = setPrototypeOf;
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var standard_error_1 = __webpack_require__(14);
-var MissingDataError = /** @class */ (function (_super) {
-    tslib_1.__extends(MissingDataError, _super);
-    function MissingDataError(message) {
-        var _this = _super.call(this, message || 'Unable to proceed because required data is missing.') || this;
-        _this.type = 'missing_data';
-        return _this;
-    }
-    return MissingDataError;
-}(standard_error_1.default));
-exports.default = MissingDataError;
+function toSingleLine(input) {
+    return input.split(/(?:\r\n|\n|\r)/)
+        .map(function (line) { return line.replace(/^\s+/gm, ''); })
+        .join(' ')
+        .trim();
+}
+exports.default = toSingleLine;
 
 
 /***/ }),
@@ -4156,7 +3968,64 @@ exports.default = MissingDataError;
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var standard_error_1 = __webpack_require__(14);
+var standard_error_1 = __webpack_require__(18);
+var MissingDataErrorType;
+(function (MissingDataErrorType) {
+    MissingDataErrorType[MissingDataErrorType["MissingBillingAddress"] = 0] = "MissingBillingAddress";
+    MissingDataErrorType[MissingDataErrorType["MissingCart"] = 1] = "MissingCart";
+    MissingDataErrorType[MissingDataErrorType["MissingCheckout"] = 2] = "MissingCheckout";
+    MissingDataErrorType[MissingDataErrorType["MissingCheckoutConfig"] = 3] = "MissingCheckoutConfig";
+    MissingDataErrorType[MissingDataErrorType["MissingOrder"] = 4] = "MissingOrder";
+    MissingDataErrorType[MissingDataErrorType["MissingOrderConfig"] = 5] = "MissingOrderConfig";
+    MissingDataErrorType[MissingDataErrorType["MissingOrderId"] = 6] = "MissingOrderId";
+    MissingDataErrorType[MissingDataErrorType["MissingPaymentMethod"] = 7] = "MissingPaymentMethod";
+    MissingDataErrorType[MissingDataErrorType["MissingShippingAddress"] = 8] = "MissingShippingAddress";
+})(MissingDataErrorType = exports.MissingDataErrorType || (exports.MissingDataErrorType = {}));
+var MissingDataError = /** @class */ (function (_super) {
+    tslib_1.__extends(MissingDataError, _super);
+    function MissingDataError(subtype) {
+        var _this = _super.call(this, getErrorMessage(subtype)) || this;
+        _this.subtype = subtype;
+        _this.type = 'missing_data';
+        return _this;
+    }
+    return MissingDataError;
+}(standard_error_1.default));
+exports.default = MissingDataError;
+function getErrorMessage(type) {
+    switch (type) {
+        case MissingDataErrorType.MissingBillingAddress:
+            return 'Unable to proceed because billing address data is unavailable or not provided.';
+        case MissingDataErrorType.MissingCart:
+            return 'Unable to proceed because cart data is unavailable.';
+        case MissingDataErrorType.MissingCheckout:
+            return 'Unable to proceed because checkout data is unavailable.';
+        case MissingDataErrorType.MissingCheckoutConfig:
+        case MissingDataErrorType.MissingOrderConfig:
+            return 'Unable to proceed because configuration data is unavailable.';
+        case MissingDataErrorType.MissingOrder:
+            return 'Unable to proceed because order data is unavailable.';
+        case MissingDataErrorType.MissingOrderId:
+            return 'Unable to proceed because order ID is unavailable or not generated yet.';
+        case MissingDataErrorType.MissingPaymentMethod:
+            return 'Unable to proceed because payment method data is unavailable or not properly configured.';
+        case MissingDataErrorType.MissingShippingAddress:
+            return 'Unable to proceed because shipping address data is unavailable or not provided.';
+        default:
+            return 'Unable to proceed because the required data is unavailable.';
+    }
+}
+
+
+/***/ }),
+/* 104 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var standard_error_1 = __webpack_require__(18);
 var NotImplementedError = /** @class */ (function (_super) {
     tslib_1.__extends(NotImplementedError, _super);
     function NotImplementedError(message) {
@@ -4170,27 +4039,6 @@ exports.default = NotImplementedError;
 
 
 /***/ }),
-/* 104 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var standard_error_1 = __webpack_require__(14);
-var NotInitializedError = /** @class */ (function (_super) {
-    tslib_1.__extends(NotInitializedError, _super);
-    function NotInitializedError(message) {
-        var _this = _super.call(this, message || 'Unable to proceed because the required component has not been initialized.') || this;
-        _this.type = 'not_initialized';
-        return _this;
-    }
-    return NotInitializedError;
-}(standard_error_1.default));
-exports.default = NotInitializedError;
-
-
-/***/ }),
 /* 105 */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -4198,7 +4046,47 @@ exports.default = NotInitializedError;
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var request_error_1 = __webpack_require__(29);
+var standard_error_1 = __webpack_require__(18);
+var NotInitializedErrorType;
+(function (NotInitializedErrorType) {
+    NotInitializedErrorType[NotInitializedErrorType["CustomerNotInitialized"] = 0] = "CustomerNotInitialized";
+    NotInitializedErrorType[NotInitializedErrorType["PaymentNotInitialized"] = 1] = "PaymentNotInitialized";
+    NotInitializedErrorType[NotInitializedErrorType["ShippingNotInitialized"] = 2] = "ShippingNotInitialized";
+})(NotInitializedErrorType = exports.NotInitializedErrorType || (exports.NotInitializedErrorType = {}));
+var NotInitializedError = /** @class */ (function (_super) {
+    tslib_1.__extends(NotInitializedError, _super);
+    function NotInitializedError(subtype) {
+        var _this = _super.call(this, getErrorMessage(subtype)) || this;
+        _this.subtype = subtype;
+        _this.type = 'not_initialized';
+        return _this;
+    }
+    return NotInitializedError;
+}(standard_error_1.default));
+exports.default = NotInitializedError;
+function getErrorMessage(type) {
+    switch (type) {
+        case NotInitializedErrorType.CustomerNotInitialized:
+            return 'Unable to proceed because the customer step of checkout has not been initialized.';
+        case NotInitializedErrorType.PaymentNotInitialized:
+            return 'Unable to proceed because the payment step of checkout has not been initialized.';
+        case NotInitializedErrorType.ShippingNotInitialized:
+            return 'Unable to proceed because the shipping step of checkout has not been initialized.';
+        default:
+            return 'Unable to proceed because the required component has not been initialized.';
+    }
+}
+
+
+/***/ }),
+/* 106 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var request_error_1 = __webpack_require__(32);
 /**
  * @todo Convert this file into TypeScript properly
  */
@@ -4215,14 +4103,14 @@ exports.default = TimeoutError;
 
 
 /***/ }),
-/* 106 */
+/* 107 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var request_error_1 = __webpack_require__(29);
+var request_error_1 = __webpack_require__(32);
 var UnrecoverableError = /** @class */ (function (_super) {
     tslib_1.__extends(UnrecoverableError, _super);
     function UnrecoverableError(response, message) {
@@ -4236,14 +4124,14 @@ exports.default = UnrecoverableError;
 
 
 /***/ }),
-/* 107 */
+/* 108 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var standard_error_1 = __webpack_require__(14);
+var standard_error_1 = __webpack_require__(18);
 var UnsupportedBrowserError = /** @class */ (function (_super) {
     tslib_1.__extends(UnsupportedBrowserError, _super);
     function UnsupportedBrowserError(message) {
@@ -4257,7 +4145,7 @@ exports.default = UnsupportedBrowserError;
 
 
 /***/ }),
-/* 108 */
+/* 109 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -4272,19 +4160,124 @@ exports.default = ContentType;
 
 
 /***/ }),
-/* 109 */
+/* 110 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var checkout_1 = __webpack_require__(6);
+function toFormUrlEncoded(data) {
+    return Object.keys(data)
+        .filter(function (key) { return data[key] !== undefined; })
+        .map(function (key) {
+        var value = data[key];
+        if (typeof value === 'string') {
+            return key + "=" + encodeURIComponent(value);
+        }
+        return key + "=" + encodeURIComponent(JSON.stringify(value) || '');
+    })
+        .join('&');
+}
+exports.default = toFormUrlEncoded;
+
+
+/***/ }),
+/* 111 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var CacheKeyResolver = /** @class */ (function () {
+    function CacheKeyResolver() {
+        this._lastId = 0;
+        this._maps = [];
+    }
+    CacheKeyResolver.prototype.getKey = function () {
+        var args = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            args[_i] = arguments[_i];
+        }
+        var _a = this._resolveMap.apply(this, args), index = _a.index, map = _a.map, parentMaps = _a.parentMaps;
+        if (map && map.cacheKey) {
+            map.usedCount++;
+            return map.cacheKey;
+        }
+        return this._generateKey(parentMaps, args.slice(index));
+    };
+    CacheKeyResolver.prototype.getUsedCount = function () {
+        var args = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            args[_i] = arguments[_i];
+        }
+        var map = this._resolveMap.apply(this, args).map;
+        return map ? map.usedCount : 0;
+    };
+    CacheKeyResolver.prototype._resolveMap = function () {
+        var args = [];
+        for (var _i = 0; _i < arguments.length; _i++) {
+            args[_i] = arguments[_i];
+        }
+        var index = 0;
+        var parentMaps = this._maps;
+        while (parentMaps.length) {
+            var isMatched = false;
+            for (var _a = 0, parentMaps_1 = parentMaps; _a < parentMaps_1.length; _a++) {
+                var map = parentMaps_1[_a];
+                if (map.value !== args[index]) {
+                    continue;
+                }
+                if ((args.length === 0 || index === args.length - 1) && map.cacheKey) {
+                    return { index: index, map: map, parentMaps: parentMaps };
+                }
+                isMatched = true;
+                parentMaps = map.maps;
+                index++;
+                break;
+            }
+            if (!isMatched) {
+                break;
+            }
+        }
+        return { index: index, parentMaps: parentMaps };
+    };
+    CacheKeyResolver.prototype._generateKey = function (maps, args) {
+        var index = 0;
+        var parentMaps = maps;
+        var map;
+        do {
+            map = {
+                usedCount: 1,
+                value: args[index],
+                maps: [],
+            };
+            parentMaps.push(map);
+            parentMaps = map.maps;
+            index++;
+        } while (index < args.length);
+        map.cacheKey = "" + ++this._lastId;
+        return map.cacheKey;
+    };
+    return CacheKeyResolver;
+}());
+exports.default = CacheKeyResolver;
+
+
+/***/ }),
+/* 112 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var checkout_1 = __webpack_require__(7);
 function createCheckoutSelectors(selectors) {
-    var checkout = new checkout_1.CheckoutStoreSelector(selectors);
+    var data = new checkout_1.CheckoutStoreSelector(selectors);
     var errors = new checkout_1.CheckoutStoreErrorSelector(selectors);
     var statuses = new checkout_1.CheckoutStoreStatusSelector(selectors);
     return {
-        checkout: checkout,
+        checkout: data,
+        data: data,
         errors: errors,
         statuses: statuses,
     };
@@ -4293,7 +4286,180 @@ exports.default = createCheckoutSelectors;
 
 
 /***/ }),
-/* 110 */
+/* 113 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var error_1 = __webpack_require__(53);
+var errors_1 = __webpack_require__(1);
+var utility_1 = __webpack_require__(8);
+function createCheckoutServiceErrorTransformer(isDevelopment) {
+    if (isDevelopment === void 0) { isDevelopment = utility_1.getEnvironment() === 'development'; }
+    return new error_1.ErrorMessageTransformer(function (error) {
+        if (!isDevelopment || !isCheckoutServiceError(error)) {
+            return error.message;
+        }
+        switch (error.subtype || error.type) {
+            case errors_1.MissingDataErrorType.MissingBillingAddress:
+            case errors_1.MissingDataErrorType.MissingShippingAddress:
+                return "\n                " + error.message + "\n                The data could be unavailable because it has not loaded from the server, or\n                provided by the customer yet. To fix the former issue, you can try calling\n                `CheckoutService#loadCheckout` before performing the same action again.\n            ";
+            case errors_1.MissingDataErrorType.MissingCart:
+            case errors_1.MissingDataErrorType.MissingCheckout:
+                return "\n                " + error.message + "\n                The data could be unavailable because it has not loaded from the server yet.\n                To fix this issue, you can try calling `CheckoutService#loadCheckout`\n                before performing the same action again.\n            ";
+            case errors_1.MissingDataErrorType.MissingCheckoutConfig:
+                return "\n                " + error.message + "\n                The data could be unavailable because it has not loaded from the server yet.\n                To fix this issue, you need to make sure `CheckoutService` is initialized\n                properly by calling `CheckoutService#loadCheckout` before performing any\n                other actions.\n            ";
+            case errors_1.MissingDataErrorType.MissingOrder:
+                return "\n                " + error.message + "\n                The data could be unavailable because it has not loaded from the server yet.\n                To fix this issue, you can try calling `CheckoutService#loadOrder`\n                before performing the same action again.\n            ";
+            case errors_1.MissingDataErrorType.MissingOrderId:
+                return "\n                " + error.message + "\n                The data could be unavailable because no order has been created yet. You have\n                to first create the order before you can perform the action.\n            ";
+            case errors_1.MissingDataErrorType.MissingPaymentMethod:
+                return "\n                " + error.message + "\n                The data could be unavailable because it has not loaded from the server, or\n                configured by the merchant yet. To fix the former issue, you can try calling\n                `CheckoutService#loadPaymentMethods` before performing the same action again.\n            ";
+            case errors_1.NotInitializedErrorType.CustomerNotInitialized:
+                return "\n                In order to initialize the customer step of checkout, you need to call\n                `CheckoutService#initializeCustomer`. Afterwards, you should be able to\n                submit customer details.\n            ";
+            case errors_1.NotInitializedErrorType.PaymentNotInitialized:
+                return "\n                " + error.message + "\n                In order to initialize the payment step of checkout, you need to call\n                `CheckoutService#initializePayment`. Afterwards, you should be able to\n                submit payment details.\n            ";
+            case errors_1.NotInitializedErrorType.ShippingNotInitialized:
+                return "\n                " + error.message + "\n                In order to initialize the shipping step of checkout, you need to call\n                `CheckoutService#initializeShipping`. Afterwards, you should be able to\n                submit shipping details.\n            ";
+            default:
+                return error.message;
+        }
+    });
+}
+exports.default = createCheckoutServiceErrorTransformer;
+function isCheckoutServiceError(error) {
+    return !!(error.subtype || error.type);
+}
+
+
+/***/ }),
+/* 114 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var errors_1 = __webpack_require__(12);
+var errors_2 = __webpack_require__(1);
+var request_error_factory_1 = __webpack_require__(54);
+function createRequestErrorFactory() {
+    var factory = new request_error_factory_1.default();
+    var unrecoverableErrorTypes = [
+        'catalog_only',
+        'empty_cart',
+        'invalid_order_id',
+        'invalid_order_token',
+        'missing_order_token',
+        'missing_provider_token',
+        'missing_shipping_method',
+        'order_completion_error',
+        'order_could_not_be_finalized_error',
+        'order_create_failed',
+        'provider_fatal_error',
+        'provider_setup_error',
+        'stock_too_low',
+    ];
+    unrecoverableErrorTypes.forEach(function (type) {
+        factory.register(type, function (response, message) { return new errors_2.UnrecoverableError(response, message); });
+    });
+    factory.register('invalid_payment_provider', function (response) { return new errors_1.PaymentMethodInvalidError(response); });
+    factory.register('payment_config_not_found', function (response) { return new errors_1.PaymentMethodInvalidError(response); });
+    return factory;
+}
+exports.default = createRequestErrorFactory;
+
+
+/***/ }),
+/* 115 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var PaymentArgumentInvalidError = /** @class */ (function (_super) {
+    tslib_1.__extends(PaymentArgumentInvalidError, _super);
+    function PaymentArgumentInvalidError(invalidFields) {
+        var _this = this;
+        var message = 'Unable to submit payment for the order because the payload is invalid.';
+        if (invalidFields) {
+            message = message + " Make sure the following fields are provided correctly: " + invalidFields.join(', ') + ".";
+        }
+        _this = _super.call(this, message) || this;
+        return _this;
+    }
+    return PaymentArgumentInvalidError;
+}(errors_1.InvalidArgumentError));
+exports.default = PaymentArgumentInvalidError;
+
+
+/***/ }),
+/* 116 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var PaymentMethodInvalidError = /** @class */ (function (_super) {
+    tslib_1.__extends(PaymentMethodInvalidError, _super);
+    function PaymentMethodInvalidError(response) {
+        var _this = _super.call(this, response, 'There is a problem processing your payment. Please try again later.') || this;
+        _this.type = 'payment_method_invalid';
+        return _this;
+    }
+    return PaymentMethodInvalidError;
+}(errors_1.RequestError));
+exports.default = PaymentMethodInvalidError;
+
+
+/***/ }),
+/* 117 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var PaymentMethodCancelledError = /** @class */ (function (_super) {
+    tslib_1.__extends(PaymentMethodCancelledError, _super);
+    function PaymentMethodCancelledError() {
+        var _this = _super.call(this, 'Payment process was cancelled.') || this;
+        _this.type = 'payment_cancelled';
+        return _this;
+    }
+    return PaymentMethodCancelledError;
+}(errors_1.StandardError));
+exports.default = PaymentMethodCancelledError;
+
+
+/***/ }),
+/* 118 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var utility_1 = __webpack_require__(8);
+var ErrorMessageTransformer = /** @class */ (function () {
+    function ErrorMessageTransformer(_messageCustomizer) {
+        this._messageCustomizer = _messageCustomizer;
+    }
+    ErrorMessageTransformer.prototype.transform = function (error) {
+        error.message = utility_1.toSingleLine(this._messageCustomizer(error));
+        return error;
+    };
+    return ErrorMessageTransformer;
+}());
+exports.default = ErrorMessageTransformer;
+
+
+/***/ }),
+/* 119 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -4326,7 +4492,6 @@ var CheckoutStoreErrorSelector = /** @class */ (function () {
         this._order = selectors.order;
         this._paymentMethods = selectors.paymentMethods;
         this._paymentStrategies = selectors.paymentStrategies;
-        this._quote = selectors.quote;
         this._shippingCountries = selectors.shippingCountries;
         this._shippingOptions = selectors.shippingOptions;
         this._shippingStrategies = selectors.shippingStrategies;
@@ -4370,7 +4535,7 @@ var CheckoutStoreErrorSelector = /** @class */ (function () {
      * @returns The error object if unable to load, otherwise undefined.
      */
     CheckoutStoreErrorSelector.prototype.getLoadCheckoutError = function () {
-        return this._quote.getLoadError() || this._checkout.getLoadError();
+        return this._checkout.getLoadError();
     };
     /**
      * Returns an error if unable to submit the current order.
@@ -4580,96 +4745,21 @@ exports.default = CheckoutStoreErrorSelector;
 
 
 /***/ }),
-/* 111 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var CacheKeyResolver = /** @class */ (function () {
-    function CacheKeyResolver() {
-        this._lastId = 0;
-        this._maps = [];
-    }
-    CacheKeyResolver.prototype.getKey = function () {
-        var args = [];
-        for (var _i = 0; _i < arguments.length; _i++) {
-            args[_i] = arguments[_i];
-        }
-        var _a = this._resolveMap.apply(this, args), index = _a.index, map = _a.map, parentMaps = _a.parentMaps;
-        if (map && map.cacheKey) {
-            map.usedCount++;
-            return map.cacheKey;
-        }
-        return this._generateKey(parentMaps, args.slice(index));
-    };
-    CacheKeyResolver.prototype.getUsedCount = function () {
-        var args = [];
-        for (var _i = 0; _i < arguments.length; _i++) {
-            args[_i] = arguments[_i];
-        }
-        var map = this._resolveMap.apply(this, args).map;
-        return map ? map.usedCount : 0;
-    };
-    CacheKeyResolver.prototype._resolveMap = function () {
-        var args = [];
-        for (var _i = 0; _i < arguments.length; _i++) {
-            args[_i] = arguments[_i];
-        }
-        var index = 0;
-        var parentMaps = this._maps;
-        while (parentMaps.length) {
-            var isMatched = false;
-            for (var _a = 0, parentMaps_1 = parentMaps; _a < parentMaps_1.length; _a++) {
-                var map = parentMaps_1[_a];
-                if (map.value !== args[index]) {
-                    continue;
-                }
-                if ((args.length === 0 || index === args.length - 1) && map.cacheKey) {
-                    return { index: index, map: map, parentMaps: parentMaps };
-                }
-                isMatched = true;
-                parentMaps = map.maps;
-                index++;
-                break;
-            }
-            if (!isMatched) {
-                break;
-            }
-        }
-        return { index: index, parentMaps: parentMaps };
-    };
-    CacheKeyResolver.prototype._generateKey = function (maps, args) {
-        var index = 0;
-        var parentMaps = maps;
-        var map;
-        do {
-            map = {
-                usedCount: 1,
-                value: args[index],
-                maps: [],
-            };
-            parentMaps.push(map);
-            parentMaps = map.maps;
-            index++;
-        } while (index < args.length);
-        map.cacheKey = "" + ++this._lastId;
-        return map.cacheKey;
-    };
-    return CacheKeyResolver;
-}());
-exports.default = CacheKeyResolver;
-
-
-/***/ }),
-/* 112 */
+/* 120 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
+var address_1 = __webpack_require__(15);
+var cart_1 = __webpack_require__(9);
 var selector_1 = __webpack_require__(3);
+var coupon_1 = __webpack_require__(16);
+var customer_1 = __webpack_require__(14);
+var order_1 = __webpack_require__(10);
+var quote_1 = __webpack_require__(91);
+var shipping_1 = __webpack_require__(17);
 /**
  * Responsible for getting the state of the current checkout.
  *
@@ -4682,16 +4772,18 @@ var CheckoutStoreSelector = /** @class */ (function () {
      */
     function CheckoutStoreSelector(selectors) {
         this._billingAddress = selectors.billingAddress;
-        this._cart = selectors.cart;
         this._checkout = selectors.checkout;
         this._config = selectors.config;
+        this._consignments = selectors.consignments;
         this._countries = selectors.countries;
+        this._coupons = selectors.coupons;
         this._customer = selectors.customer;
         this._form = selectors.form;
+        this._giftCertificates = selectors.giftCertificates;
         this._instruments = selectors.instruments;
         this._order = selectors.order;
+        this._payment = selectors.payment;
         this._paymentMethods = selectors.paymentMethods;
-        this._quote = selectors.quote;
         this._shippingAddress = selectors.shippingAddress;
         this._shippingCountries = selectors.shippingCountries;
         this._shippingOptions = selectors.shippingOptions;
@@ -4711,7 +4803,9 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * @returns The current quote if it is loaded, otherwise undefined.
      */
     CheckoutStoreSelector.prototype.getQuote = function () {
-        return this._quote.getQuote();
+        var checkout = this._checkout.getCheckout();
+        var shippingAddress = this._shippingAddress.getShippingAddress();
+        return checkout && quote_1.mapToInternalQuote(checkout, shippingAddress);
     };
     /**
      * Gets the current order.
@@ -4719,7 +4813,8 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * @returns The current order if it is loaded, otherwise undefined.
      */
     CheckoutStoreSelector.prototype.getOrder = function () {
-        return this._order.getOrder();
+        var order = this._order.getOrder();
+        return order ? order_1.mapToInternalOrder(order) : undefined;
     };
     /**
      * Gets the checkout configuration of a store.
@@ -4739,7 +4834,8 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * undefined.
      */
     CheckoutStoreSelector.prototype.getShippingAddress = function () {
-        return this._shippingAddress.getShippingAddress();
+        var shippingAddress = this._shippingAddress.getShippingAddress();
+        return shippingAddress && address_1.mapToInternalAddress(shippingAddress);
     };
     /**
      * Gets a list of shipping options available for each shipping address.
@@ -4751,7 +4847,9 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * undefined.
      */
     CheckoutStoreSelector.prototype.getShippingOptions = function () {
-        return this._shippingOptions.getShippingOptions();
+        // @todo: once we remove the mappers, this should use the shippingOption selector
+        var consignments = this._consignments.getConsignments();
+        return consignments && shipping_1.mapToInternalShippingOptions(consignments);
     };
     /**
      * Gets the selected shipping option for the current checkout.
@@ -4760,7 +4858,8 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * otherwise undefined.
      */
     CheckoutStoreSelector.prototype.getSelectedShippingOption = function () {
-        return this._shippingOptions.getSelectedShippingOption();
+        var shippingOption = this._shippingOptions.getSelectedShippingOption();
+        return shippingOption && shipping_1.mapToInternalShippingOption(shippingOption, true);
     };
     /**
      * Gets a list of countries available for shipping.
@@ -4776,7 +4875,8 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * @returns The billing address object if it is loaded, otherwise undefined.
      */
     CheckoutStoreSelector.prototype.getBillingAddress = function () {
-        return this._billingAddress.getBillingAddress();
+        var billingAddress = this._billingAddress.getBillingAddress();
+        return billingAddress && address_1.mapToInternalAddress(billingAddress);
     };
     /**
      * Gets a list of countries available for billing.
@@ -4817,7 +4917,8 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * undefined if otherwise.
      */
     CheckoutStoreSelector.prototype.getSelectedPaymentMethod = function () {
-        return this._paymentMethods.getSelectedPaymentMethod();
+        var payment = this._payment.getPaymentId();
+        return payment && this._paymentMethods.getPaymentMethod(payment.providerId, payment.gatewayId);
     };
     /**
      * Gets the current cart.
@@ -4825,7 +4926,26 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * @returns The current cart object if it is loaded, otherwise undefined.
      */
     CheckoutStoreSelector.prototype.getCart = function () {
-        return this._cart.getCart();
+        var checkout = this._checkout.getCheckout();
+        return checkout ? cart_1.mapToInternalCart(checkout) : undefined;
+    };
+    /**
+     * Gets a list of coupons that are applied to the current checkout.
+     *
+     * @returns The list of applied coupons if there is any, otherwise undefined.
+     */
+    CheckoutStoreSelector.prototype.getCoupons = function () {
+        var coupons = this._coupons.getCoupons();
+        return coupons ? coupons.map(coupon_1.mapToInternalCoupon) : undefined;
+    };
+    /**
+     * Gets a list of gift certificates that are applied to the current checkout.
+     *
+     * @returns The list of applied gift certificates if there is any, otherwise undefined.
+     */
+    CheckoutStoreSelector.prototype.getGiftCertificates = function () {
+        var giftCertificates = this._giftCertificates.getGiftCertificates();
+        return giftCertificates ? giftCertificates.map(coupon_1.mapToInternalGiftCertificate) : undefined;
     };
     /**
      * Gets the current customer.
@@ -4834,7 +4954,14 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * undefined.
      */
     CheckoutStoreSelector.prototype.getCustomer = function () {
-        return this._customer.getCustomer();
+        var customer = this._customer.getCustomer();
+        var checkout = this._checkout.getCheckout();
+        var cart = checkout && checkout.cart;
+        var billingAddress = checkout && checkout.billingAddress;
+        if (!customer || !billingAddress || !cart) {
+            return;
+        }
+        return customer_1.mapToInternalCustomer(customer, cart, billingAddress);
     };
     /**
      * Checks if payment data is required or not.
@@ -4855,7 +4982,7 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * @returns True if payment data is required, otherwise false.
      */
     CheckoutStoreSelector.prototype.isPaymentDataRequired = function (useStoreCredit) {
-        return this._order.isPaymentDataRequired(useStoreCredit);
+        return this._payment.isPaymentDataRequired(useStoreCredit);
     };
     /**
      * Checks if payment data is submitted or not.
@@ -4869,7 +4996,7 @@ var CheckoutStoreSelector = /** @class */ (function () {
      * @returns True if payment data is submitted, otherwise false.
      */
     CheckoutStoreSelector.prototype.isPaymentDataSubmitted = function (methodId, gatewayId) {
-        return this._order.isPaymentDataSubmitted(this.getPaymentMethod(methodId, gatewayId));
+        return this._payment.isPaymentDataSubmitted(this.getPaymentMethod(methodId, gatewayId));
     };
     /**
      * Gets a list of payment instruments associated with the current customer.
@@ -4910,7 +5037,5666 @@ exports.default = CheckoutStoreSelector;
 
 
 /***/ }),
-/* 113 */
+/* 121 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var lodash_1 = __webpack_require__(4);
+var utility_1 = __webpack_require__(8);
+function isAddressEqual(addressA, addressB) {
+    return lodash_1.isEqual(normalize(addressA), normalize(addressB));
+}
+exports.default = isAddressEqual;
+function normalize(address) {
+    var ignoredKeys = ['id', 'provinceCode'];
+    return Object.keys(utility_1.omitPrivate(address) || {})
+        .reduce(function (result, key) {
+        return ignoredKeys.indexOf(key) === -1 && address[key] ? tslib_1.__assign({}, result, (_a = {}, _a[key] = address[key], _a)) :
+            result;
+        var _a;
+    }, {});
+}
+
+
+/***/ }),
+/* 122 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+function mapFromInternalAddress(address) {
+    return {
+        id: address.id,
+        firstName: address.firstName,
+        lastName: address.lastName,
+        company: address.company,
+        address1: address.addressLine1,
+        address2: address.addressLine2,
+        city: address.city,
+        stateOrProvince: address.province,
+        stateOrProvinceCode: address.provinceCode,
+        postalCode: address.postCode,
+        country: address.country,
+        countryCode: address.countryCode,
+        phone: address.phone,
+        customFields: address.customFields,
+    };
+}
+exports.default = mapFromInternalAddress;
+
+
+/***/ }),
+/* 123 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+function mapToInternalAddress(address, id) {
+    return {
+        id: id ? id : address.id,
+        firstName: address.firstName,
+        lastName: address.lastName,
+        company: address.company,
+        addressLine1: address.address1,
+        addressLine2: address.address2,
+        city: address.city,
+        province: address.stateOrProvince,
+        provinceCode: address.stateOrProvinceCode,
+        postCode: address.postalCode,
+        country: address.country,
+        countryCode: address.countryCode,
+        phone: address.phone,
+        customFields: address.customFields,
+    };
+}
+exports.default = mapToInternalAddress;
+
+
+/***/ }),
+/* 124 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var AmountTransformer = /** @class */ (function () {
+    function AmountTransformer(_dp) {
+        this._dp = _dp;
+    }
+    AmountTransformer.prototype.toInteger = function (amount) {
+        return Math.floor(amount * Math.pow(10, this._dp));
+    };
+    return AmountTransformer;
+}());
+exports.default = AmountTransformer;
+
+
+/***/ }),
+/* 125 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var lodash_1 = __webpack_require__(4);
+var utility_1 = __webpack_require__(8);
+var CartComparator = /** @class */ (function () {
+    function CartComparator() {
+    }
+    CartComparator.prototype.isEqual = function (cartA, cartB) {
+        return lodash_1.isEqual(this._normalize(cartA), this._normalize(cartB));
+    };
+    CartComparator.prototype._normalize = function (cart) {
+        var lineItems = Object.keys(cart.lineItems)
+            .reduce(function (result, key) {
+            return (tslib_1.__assign({}, result, (_a = {}, _a[key] = cart.lineItems[key]
+                .map(function (item) { return lodash_1.omit(item, ['id', 'imageUrl']); }), _a)));
+            var _a;
+        }, {});
+        return utility_1.omitPrivate(lodash_1.omit(tslib_1.__assign({}, cart, { lineItems: lineItems }), ['updatedTime']));
+    };
+    return CartComparator;
+}());
+exports.default = CartComparator;
+
+
+/***/ }),
+/* 126 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var billing_address_actions_1 = __webpack_require__(22);
+var checkout_1 = __webpack_require__(7);
+var coupon_actions_1 = __webpack_require__(23);
+var gift_certificate_actions_1 = __webpack_require__(27);
+var consignment_actions_1 = __webpack_require__(24);
+var DEFAULT_STATE = {
+    errors: {},
+    statuses: {},
+};
+function cartReducer(state, action) {
+    if (state === void 0) { state = DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        data: dataReducer,
+        errors: errorsReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = cartReducer;
+function dataReducer(data, action) {
+    switch (action.type) {
+        case billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressSucceeded:
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+        case consignment_actions_1.ConsignmentActionType.CreateConsignmentsSucceeded:
+        case consignment_actions_1.ConsignmentActionType.UpdateConsignmentSucceeded:
+        case coupon_actions_1.CouponActionType.ApplyCouponSucceeded:
+        case coupon_actions_1.CouponActionType.RemoveCouponSucceeded:
+        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateSucceeded:
+        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateSucceeded:
+            return action.payload ? tslib_1.__assign({}, data, action.payload.cart) : data;
+        default:
+            return data;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
+    switch (action.type) {
+        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
+            return tslib_1.__assign({}, statuses, { isLoading: true });
+        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+            return tslib_1.__assign({}, statuses, { isLoading: false });
+        default:
+            return statuses;
+    }
+}
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
+    switch (action.type) {
+        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+            return tslib_1.__assign({}, errors, { loadError: undefined });
+        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
+            return tslib_1.__assign({}, errors, { loadError: action.payload });
+        default:
+            return errors;
+    }
+}
+
+
+/***/ }),
+/* 127 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+/**
+ * @todo Convert this file into TypeScript properly
+ */
+var CartRequestSender = /** @class */ (function () {
+    function CartRequestSender(_requestSender) {
+        this._requestSender = _requestSender;
+    }
+    CartRequestSender.prototype.loadCart = function (_a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = '/internalapi/v1/checkout/cart';
+        return this._requestSender.get(url, { timeout: timeout });
+    };
+    return CartRequestSender;
+}());
+exports.default = CartRequestSender;
+
+
+/***/ }),
+/* 128 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var CartSelector = /** @class */ (function () {
+    function CartSelector(_cart) {
+        this._cart = _cart;
+    }
+    CartSelector.prototype.getCart = function () {
+        return this._cart.data;
+    };
+    CartSelector.prototype.getLoadError = function () {
+        return this._cart.errors.loadError;
+    };
+    CartSelector.prototype.isLoading = function () {
+        return !!this._cart.statuses.isLoading;
+    };
+    CartSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], CartSelector);
+    return CartSelector;
+}());
+exports.default = CartSelector;
+
+
+/***/ }),
+/* 129 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var data_store_1 = __webpack_require__(2);
+var Observable_1 = __webpack_require__(5);
+var errors_1 = __webpack_require__(1);
+var coupon_actions_1 = __webpack_require__(23);
+var CouponActionCreator = /** @class */ (function () {
+    function CouponActionCreator(_couponRequestSender) {
+        this._couponRequestSender = _couponRequestSender;
+    }
+    CouponActionCreator.prototype.applyCoupon = function (code, options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var state = store.getState();
+            var checkout = state.checkout.getCheckout();
+            if (!checkout) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+            }
+            observer.next(data_store_1.createAction(coupon_actions_1.CouponActionType.ApplyCouponRequested));
+            _this._couponRequestSender.applyCoupon(checkout.id, code, options)
+                .then(function (_a) {
+                var body = _a.body;
+                observer.next(data_store_1.createAction(coupon_actions_1.CouponActionType.ApplyCouponSucceeded, body));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(coupon_actions_1.CouponActionType.ApplyCouponFailed, response));
+            });
+        }); };
+    };
+    CouponActionCreator.prototype.removeCoupon = function (code, options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var state = store.getState();
+            var checkout = state.checkout.getCheckout();
+            if (!checkout) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+            }
+            observer.next(data_store_1.createAction(coupon_actions_1.CouponActionType.RemoveCouponRequested));
+            _this._couponRequestSender.removeCoupon(checkout.id, code, options)
+                .then(function (_a) {
+                var body = _a.body;
+                observer.next(data_store_1.createAction(coupon_actions_1.CouponActionType.RemoveCouponSucceeded, body));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(coupon_actions_1.CouponActionType.RemoveCouponFailed, response));
+            });
+        }); };
+    };
+    return CouponActionCreator;
+}());
+exports.default = CouponActionCreator;
+
+
+/***/ }),
+/* 130 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var checkout_1 = __webpack_require__(7);
+var http_request_1 = __webpack_require__(11);
+var CouponRequestSender = /** @class */ (function () {
+    function CouponRequestSender(_requestSender) {
+        this._requestSender = _requestSender;
+    }
+    CouponRequestSender.prototype.applyCoupon = function (checkoutId, couponCode, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/api/storefront/checkouts/" + checkoutId + "/coupons";
+        var headers = { Accept: http_request_1.ContentType.JsonV1 };
+        return this._requestSender.post(url, {
+            headers: headers,
+            timeout: timeout,
+            params: {
+                include: checkout_1.CheckoutDefaultIncludes.join(','),
+            },
+            body: { couponCode: couponCode },
+        });
+    };
+    CouponRequestSender.prototype.removeCoupon = function (checkoutId, couponCode, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/api/storefront/checkouts/" + checkoutId + "/coupons/" + couponCode;
+        var headers = { Accept: http_request_1.ContentType.JsonV1 };
+        return this._requestSender.delete(url, {
+            headers: headers,
+            timeout: timeout,
+            params: {
+                include: checkout_1.CheckoutDefaultIncludes.join(','),
+            },
+        });
+    };
+    return CouponRequestSender;
+}());
+exports.default = CouponRequestSender;
+
+
+/***/ }),
+/* 131 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var CouponSelector = /** @class */ (function () {
+    function CouponSelector(_coupon) {
+        this._coupon = _coupon;
+    }
+    CouponSelector.prototype.getCoupons = function () {
+        return this._coupon.data;
+    };
+    CouponSelector.prototype.getRemoveError = function () {
+        return this._coupon.errors.removeCouponError;
+    };
+    CouponSelector.prototype.getApplyError = function () {
+        return this._coupon.errors.applyCouponError;
+    };
+    CouponSelector.prototype.isApplying = function () {
+        return !!this._coupon.statuses.isApplyingCoupon;
+    };
+    CouponSelector.prototype.isRemoving = function () {
+        return !!this._coupon.statuses.isRemovingCoupon;
+    };
+    CouponSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], CouponSelector);
+    return CouponSelector;
+}());
+exports.default = CouponSelector;
+
+
+/***/ }),
+/* 132 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var checkout_1 = __webpack_require__(7);
+var order_1 = __webpack_require__(10);
+var coupon_actions_1 = __webpack_require__(23);
+var DEFAULT_STATE = {
+    errors: {},
+    statuses: {},
+};
+function couponReducer(state, action) {
+    if (state === void 0) { state = DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        data: dataReducer,
+        errors: errorsReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = couponReducer;
+function dataReducer(data, action) {
+    switch (action.type) {
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+        case coupon_actions_1.CouponActionType.ApplyCouponSucceeded:
+        case coupon_actions_1.CouponActionType.RemoveCouponSucceeded:
+        case order_1.OrderActionType.LoadOrderSucceeded:
+            return action.payload ? action.payload.coupons : data;
+        default:
+            return data;
+    }
+}
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = {}; }
+    switch (action.type) {
+        case coupon_actions_1.CouponActionType.ApplyCouponRequested:
+        case coupon_actions_1.CouponActionType.ApplyCouponSucceeded:
+            return tslib_1.__assign({}, errors, { applyCouponError: undefined });
+        case coupon_actions_1.CouponActionType.ApplyCouponFailed:
+            return tslib_1.__assign({}, errors, { applyCouponError: action.payload });
+        case coupon_actions_1.CouponActionType.RemoveCouponRequested:
+        case coupon_actions_1.CouponActionType.RemoveCouponSucceeded:
+            return tslib_1.__assign({}, errors, { removeCouponError: undefined });
+        case coupon_actions_1.CouponActionType.RemoveCouponFailed:
+            return tslib_1.__assign({}, errors, { removeCouponError: action.payload });
+        default:
+            return errors;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = {}; }
+    switch (action.type) {
+        case coupon_actions_1.CouponActionType.ApplyCouponRequested:
+            return tslib_1.__assign({}, statuses, { isApplyingCoupon: true });
+        case coupon_actions_1.CouponActionType.ApplyCouponSucceeded:
+        case coupon_actions_1.CouponActionType.ApplyCouponFailed:
+            return tslib_1.__assign({}, statuses, { isApplyingCoupon: false });
+        case coupon_actions_1.CouponActionType.RemoveCouponRequested:
+            return tslib_1.__assign({}, statuses, { isRemovingCoupon: true });
+        case coupon_actions_1.CouponActionType.RemoveCouponSucceeded:
+        case coupon_actions_1.CouponActionType.RemoveCouponFailed:
+            return tslib_1.__assign({}, statuses, { isRemovingCoupon: false });
+        default:
+            return statuses;
+    }
+}
+
+
+/***/ }),
+/* 133 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var concat_1 = __webpack_require__(28);
+var defer_1 = __webpack_require__(46);
+var Observable_1 = __webpack_require__(5);
+var errors_1 = __webpack_require__(1);
+var order_actions_1 = __webpack_require__(34);
+var OrderActionCreator = /** @class */ (function () {
+    function OrderActionCreator(_checkoutClient, _checkoutValidator) {
+        this._checkoutClient = _checkoutClient;
+        this._checkoutValidator = _checkoutValidator;
+    }
+    OrderActionCreator.prototype.loadOrder = function (orderId, options) {
+        var _this = this;
+        return new Observable_1.Observable(function (observer) {
+            observer.next(data_store_1.createAction(order_actions_1.OrderActionType.LoadOrderRequested));
+            _this._checkoutClient.loadOrder(orderId, options)
+                .then(function (response) {
+                observer.next(data_store_1.createAction(order_actions_1.OrderActionType.LoadOrderSucceeded, response.body));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(order_actions_1.OrderActionType.LoadOrderFailed, response));
+            });
+        });
+    };
+    OrderActionCreator.prototype.loadCurrentOrder = function (options) {
+        var _this = this;
+        return function (store) { return defer_1.defer(function () {
+            var state = store.getState();
+            var order = state.order.getOrder();
+            var checkout = state.checkout.getCheckout();
+            var orderId = (order && order.orderId) || (checkout && checkout.orderId);
+            if (!orderId) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingOrderId);
+            }
+            return _this.loadOrder(orderId, options);
+        }); };
+    };
+    OrderActionCreator.prototype.submitOrder = function (payload, options) {
+        var _this = this;
+        return function (store) { return concat_1.concat(new Observable_1.Observable(function (observer) {
+            observer.next(data_store_1.createAction(order_actions_1.OrderActionType.SubmitOrderRequested));
+            var state = store.getState();
+            var checkout = state.checkout.getCheckout();
+            _this._checkoutValidator.validate(checkout, options)
+                .then(function () { return _this._checkoutClient.submitOrder(_this._mapToOrderRequestBody(payload), options); })
+                .then(function (response) {
+                observer.next(data_store_1.createAction(order_actions_1.OrderActionType.SubmitOrderSucceeded, response.body.data, tslib_1.__assign({}, response.body.meta, { token: response.headers.token })));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(order_actions_1.OrderActionType.SubmitOrderFailed, response));
+            });
+        }), 
+        // TODO: Remove once we can submit orders using storefront API
+        _this.loadCurrentOrder(options)(store)); };
+    };
+    OrderActionCreator.prototype.finalizeOrder = function (orderId, options) {
+        var _this = this;
+        return concat_1.concat(new Observable_1.Observable(function (observer) {
+            observer.next(data_store_1.createAction(order_actions_1.OrderActionType.FinalizeOrderRequested));
+            _this._checkoutClient.finalizeOrder(orderId, options)
+                .then(function (response) {
+                observer.next(data_store_1.createAction(order_actions_1.OrderActionType.FinalizeOrderSucceeded, response.body.data));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(order_actions_1.OrderActionType.FinalizeOrderFailed, response));
+            });
+        }), 
+        // TODO: Remove once we can submit orders using storefront API
+        this.loadOrder(orderId, options));
+    };
+    OrderActionCreator.prototype._mapToOrderRequestBody = function (payload) {
+        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
+        if (!payment) {
+            return order;
+        }
+        return tslib_1.__assign({}, payload, { payment: {
+                paymentData: payment.paymentData,
+                name: payment.methodId,
+                gateway: payment.gatewayId,
+            } });
+    };
+    return OrderActionCreator;
+}());
+exports.default = OrderActionCreator;
+
+
+/***/ }),
+/* 134 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var lodash_1 = __webpack_require__(4);
+var order_actions_1 = __webpack_require__(34);
+var DEFAULT_STATE = {
+    errors: {},
+    meta: {},
+    statuses: {},
+};
+function orderReducer(state, action) {
+    if (state === void 0) { state = DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        data: dataReducer,
+        errors: errorsReducer,
+        meta: metaReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = orderReducer;
+function dataReducer(data, action) {
+    switch (action.type) {
+        case order_actions_1.OrderActionType.LoadOrderSucceeded:
+            return action.payload
+                ? lodash_1.omit(tslib_1.__assign({}, data, action.payload), ['billingAddress', 'coupons'])
+                : data;
+        default:
+            return data;
+    }
+}
+function metaReducer(meta, action) {
+    switch (action.type) {
+        case order_actions_1.OrderActionType.FinalizeOrderSucceeded:
+        case order_actions_1.OrderActionType.SubmitOrderSucceeded:
+            return action.payload ? tslib_1.__assign({}, meta, action.meta, { payment: action.payload.order && action.payload.order.payment }) : meta;
+        default:
+            return meta;
+    }
+}
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
+    switch (action.type) {
+        case order_actions_1.OrderActionType.LoadOrderRequested:
+        case order_actions_1.OrderActionType.LoadOrderSucceeded:
+            return tslib_1.__assign({}, errors, { loadError: undefined });
+        case order_actions_1.OrderActionType.LoadOrderFailed:
+            return tslib_1.__assign({}, errors, { loadError: action.payload });
+        default:
+            return errors;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
+    switch (action.type) {
+        case order_actions_1.OrderActionType.LoadOrderRequested:
+            return tslib_1.__assign({}, statuses, { isLoading: true });
+        case order_actions_1.OrderActionType.LoadOrderSucceeded:
+        case order_actions_1.OrderActionType.LoadOrderFailed:
+            return tslib_1.__assign({}, statuses, { isLoading: false });
+        default:
+            return statuses;
+    }
+}
+
+
+/***/ }),
+/* 135 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var http_request_1 = __webpack_require__(11);
+var DEFAULT_PARAMS = {
+    include: [
+        'payments',
+        'lineItems.physicalItems.socialMedia',
+        'lineItems.digitalItems.socialMedia',
+    ].join(','),
+};
+var OrderRequestSender = /** @class */ (function () {
+    function OrderRequestSender(_requestSender) {
+        this._requestSender = _requestSender;
+    }
+    OrderRequestSender.prototype.loadOrder = function (orderId, _a) {
+        var _b = _a === void 0 ? {} : _a, timeout = _b.timeout, params = _b.params;
+        var url = "/api/storefront/orders/" + orderId;
+        var headers = { Accept: http_request_1.ContentType.JsonV1 };
+        return this._requestSender.get(url, {
+            params: DEFAULT_PARAMS,
+            headers: headers,
+            timeout: timeout,
+        });
+    };
+    OrderRequestSender.prototype.submitOrder = function (body, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = '/internalapi/v1/checkout/order';
+        return this._requestSender.post(url, { body: body, timeout: timeout });
+    };
+    OrderRequestSender.prototype.finalizeOrder = function (orderId, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/internalapi/v1/checkout/order/" + orderId;
+        return this._requestSender.post(url, { timeout: timeout });
+    };
+    return OrderRequestSender;
+}());
+exports.default = OrderRequestSender;
+
+
+/***/ }),
+/* 136 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var OrderSelector = /** @class */ (function () {
+    function OrderSelector(_order, _billingAddress, _coupons) {
+        this._order = _order;
+        this._billingAddress = _billingAddress;
+        this._coupons = _coupons;
+    }
+    OrderSelector.prototype.getOrder = function () {
+        var data = this._order.data;
+        var billingAddress = this._billingAddress.getBillingAddress();
+        var coupons = this._coupons.getCoupons() || [];
+        if (!data || !billingAddress) {
+            return;
+        }
+        return tslib_1.__assign({}, data, { billingAddress: billingAddress,
+            coupons: coupons });
+    };
+    OrderSelector.prototype.getOrderMeta = function () {
+        return this._order.meta;
+    };
+    OrderSelector.prototype.getLoadError = function () {
+        return this._order.errors.loadError;
+    };
+    OrderSelector.prototype.isLoading = function () {
+        return !!this._order.statuses.isLoading;
+    };
+    OrderSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], OrderSelector);
+    return OrderSelector;
+}());
+exports.default = OrderSelector;
+
+
+/***/ }),
+/* 137 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var lodash_1 = __webpack_require__(4);
+var cart_1 = __webpack_require__(9);
+var cart_2 = __webpack_require__(9);
+var coupon_1 = __webpack_require__(16);
+var payment_1 = __webpack_require__(13);
+function mapToInternalOrder(order) {
+    var decimalPlaces = order.currency.decimalPlaces;
+    var amountTransformer = new cart_1.AmountTransformer(decimalPlaces);
+    return {
+        id: order.orderId,
+        items: cart_2.mapToInternalLineItems(order.lineItems, order.currency.decimalPlaces, 'productId'),
+        orderId: order.orderId,
+        currency: order.currency.code,
+        customerCanBeCreated: order.customerCanBeCreated,
+        payment: mapToInteralOrderPayment(order.payments),
+        subtotal: {
+            amount: order.baseAmount,
+            integerAmount: amountTransformer.toInteger(order.baseAmount),
+        },
+        coupon: {
+            discountedAmount: lodash_1.reduce(order.coupons, function (sum, coupon) {
+                return sum + coupon.discountedAmount;
+            }, 0),
+            coupons: order.coupons.map(coupon_1.mapToInternalCoupon),
+        },
+        discount: {
+            amount: order.discountAmount,
+            integerAmount: amountTransformer.toInteger(order.discountAmount),
+        },
+        discountNotifications: [],
+        giftCertificate: mapToGiftCertificates(order.payments),
+        socialData: mapToInternalSocialDataList(order),
+        status: order.status,
+        hasDigitalItems: order.hasDigitalItems,
+        isDownloadable: order.isDownloadable,
+        isComplete: order.isComplete,
+        shipping: {
+            amount: order.shippingCostTotal,
+            integerAmount: amountTransformer.toInteger(order.shippingCostTotal),
+            amountBeforeDiscount: order.shippingCostBeforeDiscount,
+            integerAmountBeforeDiscount: amountTransformer.toInteger(order.shippingCostBeforeDiscount),
+        },
+        storeCredit: {
+            amount: mapToStoreCredit(order.payments),
+        },
+        taxes: order.taxes,
+        handling: {
+            amount: order.handlingCostTotal,
+            integerAmount: amountTransformer.toInteger(order.handlingCostTotal),
+        },
+        grandTotal: {
+            amount: order.orderAmount,
+            integerAmount: order.orderAmountAsInteger,
+        },
+    };
+}
+exports.default = mapToInternalOrder;
+function mapToInternalIncompleteOrder(checkout) {
+    var payment = lodash_1.find(checkout.payments, { providerType: payment_1.HOSTED });
+    return {
+        orderId: null,
+        isComplete: false,
+        payment: !payment ? {} : {
+            id: payment.providerId,
+            gateway: payment.gatewayId,
+            status: mapToInternalPaymentStatus(payment.detail.step),
+        },
+    };
+}
+exports.mapToInternalIncompleteOrder = mapToInternalIncompleteOrder;
+function mapToInternalPaymentStatus(status) {
+    return "PAYMENT_STATUS_" + status;
+}
+function mapToStoreCredit(payments) {
+    var item = lodash_1.find(payments, { providerId: 'storecredit' });
+    return item ? item.amount : 0;
+}
+function mapToGiftCertificates(payments) {
+    var items = lodash_1.filter(payments, { providerId: 'giftcertificate' });
+    return {
+        totalDiscountedAmount: lodash_1.reduce(items, function (sum, item) { return item.amount + sum; }, 0),
+        appliedGiftCertificates: lodash_1.keyBy(items.map(function (item) { return ({
+            code: item.detail.code,
+            discountedAmount: item.amount,
+            remainingBalance: item.detail.remaining,
+            giftCertificate: {
+                balance: item.amount + item.detail.remaining,
+                code: item.detail.code,
+                purchaseDate: '',
+            },
+        }); }), 'code'),
+    };
+}
+function mapToInteralOrderPayment(payments) {
+    var item = lodash_1.find(payments, isDefaultOrderPayment);
+    if (!item) {
+        return {};
+    }
+    return {
+        id: item.providerId,
+        status: mapToInternalPaymentStatus(item.detail.step),
+        helpText: item.detail.instructions,
+    };
+}
+function isDefaultOrderPayment(payment) {
+    return payment.providerId !== 'giftcertificate' && payment.providerId !== 'storecredit';
+}
+function mapToInternalSocialDataList(order) {
+    var socialDataObject = {};
+    var items = order.lineItems.physicalItems.concat(order.lineItems.digitalItems);
+    items.forEach(function (item) {
+        socialDataObject[item.id] = mapToInternalSocialData(item);
+    });
+    return socialDataObject;
+}
+function mapToInternalSocialData(lineItem) {
+    var codes = ['fb', 'tw', 'gp'];
+    return codes.reduce(function (socialData, code) {
+        var item = lineItem.socialMedia && lineItem.socialMedia.find(function (item) { return item.code === code; });
+        if (!item) {
+            return socialData;
+        }
+        socialData[code] = {
+            name: lineItem.name,
+            description: lineItem.name,
+            image: lineItem.imageUrl,
+            url: item.link,
+            shareText: item.text,
+            sharingLink: item.link,
+            channelName: item.channel,
+            channelCode: item.code,
+        };
+        return socialData;
+    }, {});
+}
+
+
+/***/ }),
+/* 138 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+/// <reference path="../payment/bigpay-client.d.ts" />
+var bigpay_client_1 = __webpack_require__(139);
+function createPaymentClient(store) {
+    var paymentClient = bigpay_client_1.createClient();
+    store.subscribe(function (state) {
+        var config = state.config.getStoreConfig();
+        if (config) {
+            paymentClient.setHost(config.paymentSettings.bigpayBaseUrl);
+        }
+    }, function (state) { return state.config.getStoreConfig(); });
+    return paymentClient;
+}
+exports.default = createPaymentClient;
+
+
+/***/ }),
+/* 139 */
+/***/ (function(module, exports) {
+
+module.exports = require("@bigcommerce/bigpay-client");
+
+/***/ }),
+/* 140 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var form_poster_1 = __webpack_require__(56);
+var request_sender_1 = __webpack_require__(19);
+var script_loader_1 = __webpack_require__(36);
+var billing_1 = __webpack_require__(21);
+var checkout_1 = __webpack_require__(7);
+var order_1 = __webpack_require__(10);
+var remote_checkout_1 = __webpack_require__(25);
+var afterpay_1 = __webpack_require__(149);
+var amazon_pay_1 = __webpack_require__(37);
+var klarna_1 = __webpack_require__(152);
+var wepay_1 = __webpack_require__(154);
+var _1 = __webpack_require__(13);
+var payment_action_creator_1 = __webpack_require__(58);
+var payment_method_action_creator_1 = __webpack_require__(72);
+var payment_request_sender_1 = __webpack_require__(74);
+var payment_strategy_registry_1 = __webpack_require__(75);
+var strategies_1 = __webpack_require__(200);
+var braintree_1 = __webpack_require__(39);
+var square_1 = __webpack_require__(77);
+function createPaymentStrategyRegistry(store, client, paymentClient) {
+    var registry = new payment_strategy_registry_1.default(store, { defaultToken: 'creditcard' });
+    var scriptLoader = script_loader_1.getScriptLoader();
+    var braintreePaymentProcessor = braintree_1.createBraintreePaymentProcessor(scriptLoader);
+    var requestSender = request_sender_1.createRequestSender();
+    var checkoutRequestSender = new checkout_1.CheckoutRequestSender(requestSender);
+    var checkoutValidator = new checkout_1.CheckoutValidator(checkoutRequestSender);
+    var orderActionCreator = new order_1.OrderActionCreator(client, checkoutValidator);
+    var paymentActionCreator = new payment_action_creator_1.default(new payment_request_sender_1.default(paymentClient), orderActionCreator);
+    var paymentMethodActionCreator = new payment_method_action_creator_1.default(client);
+    var remoteCheckoutActionCreator = new remote_checkout_1.RemoteCheckoutActionCreator(new remote_checkout_1.RemoteCheckoutRequestSender(request_sender_1.createRequestSender()));
+    registry.register('afterpay', function () {
+        return new strategies_1.AfterpayPaymentStrategy(store, checkoutValidator, orderActionCreator, paymentActionCreator, paymentMethodActionCreator, remoteCheckoutActionCreator, new afterpay_1.AfterpayScriptLoader(scriptLoader));
+    });
+    registry.register('amazon', function () {
+        return new strategies_1.AmazonPayPaymentStrategy(store, orderActionCreator, new billing_1.BillingAddressActionCreator(client), remoteCheckoutActionCreator, new amazon_pay_1.AmazonPayScriptLoader(scriptLoader));
+    });
+    registry.register('creditcard', function () {
+        return new strategies_1.CreditCardPaymentStrategy(store, orderActionCreator, paymentActionCreator);
+    });
+    registry.register('klarna', function () {
+        return new strategies_1.KlarnaPaymentStrategy(store, orderActionCreator, paymentMethodActionCreator, remoteCheckoutActionCreator, new klarna_1.KlarnaScriptLoader(scriptLoader));
+    });
+    registry.register('legacy', function () {
+        return new strategies_1.LegacyPaymentStrategy(store, orderActionCreator);
+    });
+    registry.register('offline', function () {
+        return new strategies_1.OfflinePaymentStrategy(store, orderActionCreator);
+    });
+    registry.register('offsite', function () {
+        return new strategies_1.OffsitePaymentStrategy(store, orderActionCreator, paymentActionCreator);
+    });
+    registry.register('paypal', function () {
+        return new strategies_1.PaypalProPaymentStrategy(store, orderActionCreator, paymentActionCreator);
+    });
+    registry.register('paypalexpress', function () {
+        return new strategies_1.PaypalExpressPaymentStrategy(store, orderActionCreator, scriptLoader);
+    });
+    registry.register('paypalexpresscredit', function () {
+        return new strategies_1.PaypalExpressPaymentStrategy(store, orderActionCreator, scriptLoader);
+    });
+    registry.register('sagepay', function () {
+        return new strategies_1.SagePayPaymentStrategy(store, orderActionCreator, paymentActionCreator, form_poster_1.createFormPoster());
+    });
+    registry.register('squarev2', function () {
+        return new strategies_1.SquarePaymentStrategy(store, orderActionCreator, paymentActionCreator, new square_1.SquareScriptLoader(scriptLoader));
+    });
+    registry.register('nopaymentdatarequired', function () {
+        return new strategies_1.NoPaymentDataRequiredPaymentStrategy(store, orderActionCreator);
+    });
+    registry.register('braintree', function () {
+        return new strategies_1.BraintreeCreditCardPaymentStrategy(store, orderActionCreator, paymentActionCreator, paymentMethodActionCreator, braintreePaymentProcessor);
+    });
+    registry.register('braintreepaypal', function () {
+        return new strategies_1.BraintreePaypalPaymentStrategy(store, orderActionCreator, paymentActionCreator, paymentMethodActionCreator, braintreePaymentProcessor);
+    });
+    registry.register('braintreepaypalcredit', function () {
+        return new strategies_1.BraintreePaypalPaymentStrategy(store, orderActionCreator, paymentActionCreator, paymentMethodActionCreator, braintreePaymentProcessor, true);
+    });
+    registry.register('braintreevisacheckout', function () {
+        return new braintree_1.BraintreeVisaCheckoutPaymentStrategy(store, new checkout_1.CheckoutActionCreator(checkoutRequestSender), paymentMethodActionCreator, new _1.PaymentStrategyActionCreator(registry, orderActionCreator), paymentActionCreator, orderActionCreator, braintree_1.createBraintreeVisaCheckoutPaymentProcessor(scriptLoader), new braintree_1.VisaCheckoutScriptLoader(scriptLoader));
+    });
+    registry.register('wepay', function () {
+        return new strategies_1.WepayPaymentStrategy(store, orderActionCreator, paymentActionCreator, new wepay_1.WepayRiskClient(scriptLoader));
+    });
+    return registry;
+}
+exports.default = createPaymentStrategyRegistry;
+
+
+/***/ }),
+/* 141 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var BillingAddressSelector = /** @class */ (function () {
+    function BillingAddressSelector(_billingAddress) {
+        this._billingAddress = _billingAddress;
+    }
+    BillingAddressSelector.prototype.getBillingAddress = function () {
+        return this._billingAddress.data;
+    };
+    BillingAddressSelector.prototype.getUpdateError = function () {
+        return this._billingAddress.errors.updateError;
+    };
+    BillingAddressSelector.prototype.getLoadError = function () {
+        return this._billingAddress.errors.loadError;
+    };
+    BillingAddressSelector.prototype.isUpdating = function () {
+        return !!this._billingAddress.statuses.isUpdating;
+    };
+    BillingAddressSelector.prototype.isLoading = function () {
+        return !!this._billingAddress.statuses.isLoading;
+    };
+    BillingAddressSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], BillingAddressSelector);
+    return BillingAddressSelector;
+}());
+exports.default = BillingAddressSelector;
+
+
+/***/ }),
+/* 142 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var Observable_1 = __webpack_require__(5);
+var errors_1 = __webpack_require__(1);
+var billing_address_actions_1 = __webpack_require__(22);
+var BillingAddressActionCreator = /** @class */ (function () {
+    function BillingAddressActionCreator(_checkoutClient) {
+        this._checkoutClient = _checkoutClient;
+    }
+    BillingAddressActionCreator.prototype.updateAddress = function (address, options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            observer.next(data_store_1.createAction(billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressRequested));
+            _this._requestBillingAddressUpdate(store, address, options)
+                .then(function (_a) {
+                var body = _a.body;
+                observer.next(data_store_1.createAction(billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressSucceeded, body));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressFailed, response));
+            });
+        }); };
+    };
+    BillingAddressActionCreator.prototype._requestBillingAddressUpdate = function (store, address, options) {
+        var state = store.getState();
+        var checkout = state.checkout.getCheckout();
+        if (!checkout) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+        }
+        var billingAddress = state.billingAddress.getBillingAddress();
+        if (!billingAddress || !billingAddress.id) {
+            return this._checkoutClient.createBillingAddress(checkout.id, address, options);
+        }
+        var updatedBillingAddress = tslib_1.__assign({}, address, { email: typeof address.email === 'undefined' ? billingAddress.email : address.email, id: billingAddress.id });
+        return this._checkoutClient.updateBillingAddress(checkout.id, updatedBillingAddress, options);
+    };
+    return BillingAddressActionCreator;
+}());
+exports.default = BillingAddressActionCreator;
+
+
+/***/ }),
+/* 143 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var http_request_1 = __webpack_require__(11);
+var DEFAULT_PARAMS = {
+    include: [
+        'cart.lineItems.physicalItems.options',
+        'cart.lineItems.digitalItems.options',
+        'customer',
+        'promotions.banners',
+    ].join(','),
+};
+var BillingAddressRequestSender = /** @class */ (function () {
+    function BillingAddressRequestSender(_requestSender) {
+        this._requestSender = _requestSender;
+    }
+    BillingAddressRequestSender.prototype.createAddress = function (checkoutId, address, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/api/storefront/checkouts/" + checkoutId + "/billing-address";
+        var headers = { Accept: http_request_1.ContentType.JsonV1 };
+        return this._requestSender.post(url, { body: address, params: DEFAULT_PARAMS, headers: headers, timeout: timeout });
+    };
+    BillingAddressRequestSender.prototype.updateAddress = function (checkoutId, address, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var id = address.id, body = tslib_1.__rest(address, ["id"]);
+        var url = "/api/storefront/checkouts/" + checkoutId + "/billing-address/" + id;
+        var headers = { Accept: http_request_1.ContentType.JsonV1 };
+        return this._requestSender.put(url, { params: DEFAULT_PARAMS, body: body, headers: headers, timeout: timeout });
+    };
+    return BillingAddressRequestSender;
+}());
+exports.default = BillingAddressRequestSender;
+
+
+/***/ }),
+/* 144 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var checkout_1 = __webpack_require__(7);
+var order_1 = __webpack_require__(10);
+var billing_address_actions_1 = __webpack_require__(22);
+var DEFAULT_STATE = {
+    errors: {},
+    statuses: {},
+};
+function billingAddressReducer(state, action) {
+    if (state === void 0) { state = DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        data: dataReducer,
+        errors: errorsReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = billingAddressReducer;
+function dataReducer(data, action) {
+    switch (action.type) {
+        case billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressSucceeded:
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+        case order_1.OrderActionType.LoadOrderSucceeded:
+            return action.payload ? action.payload.billingAddress : data;
+        default:
+            return data;
+    }
+}
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
+    switch (action.type) {
+        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+            return tslib_1.__assign({}, errors, { loadError: undefined });
+        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
+            return tslib_1.__assign({}, errors, { loadError: action.payload });
+        case billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressRequested:
+        case billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressSucceeded:
+            return tslib_1.__assign({}, errors, { updateError: undefined });
+        case billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressFailed:
+            return tslib_1.__assign({}, errors, { updateError: action.payload });
+        default:
+            return errors;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
+    switch (action.type) {
+        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
+            return tslib_1.__assign({}, statuses, { isLoading: true });
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
+            return tslib_1.__assign({}, statuses, { isLoading: false });
+        case billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressRequested:
+            return tslib_1.__assign({}, statuses, { isUpdating: true });
+        case billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressFailed:
+        case billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressSucceeded:
+            return tslib_1.__assign({}, statuses, { isUpdating: false });
+        default:
+            return statuses;
+    }
+}
+
+
+/***/ }),
+/* 145 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var data_store_1 = __webpack_require__(2);
+var Observable_1 = __webpack_require__(5);
+var actionTypes = __webpack_require__(57);
+/**
+ * @todo Convert this file into TypeScript properly
+ * i.e.: Action<T>
+ */
+var RemoteCheckoutActionCreator = /** @class */ (function () {
+    function RemoteCheckoutActionCreator(_remoteCheckoutRequestSender) {
+        this._remoteCheckoutRequestSender = _remoteCheckoutRequestSender;
+    }
+    RemoteCheckoutActionCreator.prototype.initializeBilling = function (methodId, params, options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_BILLING_REQUESTED, undefined, { methodId: methodId }));
+            _this._remoteCheckoutRequestSender.initializeBilling(methodId, params, options)
+                .then(function (_a) {
+                var _b = _a.body, body = _b === void 0 ? {} : _b;
+                observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_BILLING_SUCCEEDED, body, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(actionTypes.INITIALIZE_REMOTE_BILLING_FAILED, response, { methodId: methodId }));
+            });
+        });
+    };
+    RemoteCheckoutActionCreator.prototype.initializeShipping = function (methodId, params, options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_SHIPPING_REQUESTED, undefined, { methodId: methodId }));
+            _this._remoteCheckoutRequestSender.initializeShipping(methodId, params, options)
+                .then(function (_a) {
+                var _b = _a.body, body = _b === void 0 ? {} : _b;
+                observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_SHIPPING_SUCCEEDED, body, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(actionTypes.INITIALIZE_REMOTE_SHIPPING_FAILED, response, { methodId: methodId }));
+            });
+        });
+    };
+    RemoteCheckoutActionCreator.prototype.initializePayment = function (methodId, params, options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_PAYMENT_REQUESTED, undefined, { methodId: methodId }));
+            _this._remoteCheckoutRequestSender.initializePayment(methodId, params, options)
+                .then(function (_a) {
+                var _b = _a.body, body = _b === void 0 ? {} : _b;
+                observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_PAYMENT_SUCCEEDED, body, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(actionTypes.INITIALIZE_REMOTE_PAYMENT_FAILED, response, { methodId: methodId }));
+            });
+        });
+    };
+    RemoteCheckoutActionCreator.prototype.loadSettings = function (methodId, options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            observer.next(data_store_1.createAction(actionTypes.LOAD_REMOTE_SETTINGS_REQUESTED, undefined, { methodId: methodId }));
+            _this._remoteCheckoutRequestSender.loadSettings(methodId, options)
+                .then(function (_a) {
+                var body = _a.body;
+                observer.next(data_store_1.createAction(actionTypes.LOAD_REMOTE_SETTINGS_SUCCEEDED, body, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(actionTypes.LOAD_REMOTE_SETTINGS_FAILED, response, { methodId: methodId }));
+            });
+        });
+    };
+    RemoteCheckoutActionCreator.prototype.signOut = function (methodId, options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            observer.next(data_store_1.createAction(actionTypes.SIGN_OUT_REMOTE_CUSTOMER_REQUESTED, undefined, { methodId: methodId }));
+            _this._remoteCheckoutRequestSender.signOut(methodId, options)
+                .then(function () {
+                observer.next(data_store_1.createAction(actionTypes.SIGN_OUT_REMOTE_CUSTOMER_SUCCEEDED, undefined, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(actionTypes.SIGN_OUT_REMOTE_CUSTOMER_FAILED, response, { methodId: methodId }));
+            });
+        });
+    };
+    RemoteCheckoutActionCreator.prototype.updateCheckout = function (methodId, data) {
+        return data_store_1.createAction(actionTypes.UPDATE_REMOTE_CHECKOUT, data, { methodId: methodId });
+    };
+    return RemoteCheckoutActionCreator;
+}());
+exports.default = RemoteCheckoutActionCreator;
+
+
+/***/ }),
+/* 146 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+/**
+ * @todo Convert this file into TypeScript properly
+ */
+var RemoteCheckoutRequestSender = /** @class */ (function () {
+    function RemoteCheckoutRequestSender(_requestSender) {
+        this._requestSender = _requestSender;
+    }
+    RemoteCheckoutRequestSender.prototype.initializeBilling = function (methodName, params, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/remote-checkout/" + methodName + "/billing";
+        return this._requestSender.get(url, { params: params, timeout: timeout });
+    };
+    RemoteCheckoutRequestSender.prototype.initializeShipping = function (methodName, params, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/remote-checkout/" + methodName + "/shipping";
+        return this._requestSender.get(url, { params: params, timeout: timeout });
+    };
+    RemoteCheckoutRequestSender.prototype.initializePayment = function (methodName, params, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/remote-checkout/" + methodName + "/payment";
+        return this._requestSender.get(url, { params: params, timeout: timeout });
+    };
+    RemoteCheckoutRequestSender.prototype.loadSettings = function (methodName, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/remote-checkout/" + methodName + "/settings";
+        return this._requestSender.get(url, { timeout: timeout });
+    };
+    RemoteCheckoutRequestSender.prototype.signOut = function (methodName, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/remote-checkout/" + methodName + "/signout";
+        return this._requestSender.get(url, { timeout: timeout });
+    };
+    RemoteCheckoutRequestSender.prototype.generateToken = function (_a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = '/remote-checkout-token';
+        return this._requestSender.get(url, { timeout: timeout });
+    };
+    RemoteCheckoutRequestSender.prototype.trackAuthorizationEvent = function (_a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = '/remote-checkout/events/shopper-checkout-service-provider-authorization-requested';
+        return this._requestSender.post(url, { timeout: timeout });
+    };
+    return RemoteCheckoutRequestSender;
+}());
+exports.default = RemoteCheckoutRequestSender;
+
+
+/***/ }),
+/* 147 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var RemoteCheckoutSelector = /** @class */ (function () {
+    function RemoteCheckoutSelector(_remoteCheckout) {
+        this._remoteCheckout = _remoteCheckout;
+    }
+    RemoteCheckoutSelector.prototype.getCheckout = function (methodId) {
+        return this._remoteCheckout.data[methodId];
+    };
+    RemoteCheckoutSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], RemoteCheckoutSelector);
+    return RemoteCheckoutSelector;
+}());
+exports.default = RemoteCheckoutSelector;
+
+
+/***/ }),
+/* 148 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var actionTypes = __webpack_require__(57);
+var DEFAULT_STATE = {
+    data: {},
+};
+function remoteCheckoutReducer(state, action) {
+    if (state === void 0) { state = DEFAULT_STATE; }
+    if (!action.meta || !action.meta.methodId) {
+        return state;
+    }
+    var reducer = data_store_1.combineReducers({
+        data: data_store_1.combineReducers((_a = {},
+            _a[action.meta.methodId] = dataReducer,
+            _a)),
+    });
+    return reducer(state, action);
+    var _a;
+}
+exports.default = remoteCheckoutReducer;
+function dataReducer(data, action) {
+    if (data === void 0) { data = {}; }
+    switch (action.type) {
+        case actionTypes.INITIALIZE_REMOTE_BILLING_SUCCEEDED:
+            return tslib_1.__assign({}, data, { billing: action.payload.billing });
+        case actionTypes.INITIALIZE_REMOTE_SHIPPING_SUCCEEDED:
+            return tslib_1.__assign({}, data, { shipping: action.payload.shipping });
+        case actionTypes.LOAD_REMOTE_SETTINGS_SUCCEEDED:
+            return tslib_1.__assign({}, data, { settings: action.payload });
+        case actionTypes.UPDATE_REMOTE_CHECKOUT:
+            return tslib_1.__assign({}, data, action.payload);
+        default:
+            return data;
+    }
+}
+
+
+/***/ }),
+/* 149 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var afterpay_script_loader_1 = __webpack_require__(150);
+exports.AfterpayScriptLoader = afterpay_script_loader_1.default;
+
+
+/***/ }),
+/* 150 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var SCRIPTS_DEFAULT = {
+    PROD: '//portal.afterpay.com/afterpay-async.js',
+    SANDBOX: '//portal-sandbox.afterpay.com/afterpay-async.js',
+};
+var SCRIPTS_US = {
+    PROD: '//portal.afterpay.com/afterpay-async.js',
+    SANDBOX: '//portal.us-sandbox.afterpay.com/afterpay-async.js',
+};
+/** Class responsible for loading the Afterpay SDK */
+var AfterpayScriptLoader = /** @class */ (function () {
+    function AfterpayScriptLoader(_scriptLoader) {
+        this._scriptLoader = _scriptLoader;
+    }
+    /**
+     * Loads the appropriate Afterpay SDK depending on the payment method data.
+     * @param method the payment method data
+     */
+    AfterpayScriptLoader.prototype.load = function (method, countryCode) {
+        var testMode = method.config.testMode || false;
+        var scriptURI = this._getScriptURI(countryCode, testMode);
+        return this._scriptLoader.loadScript(scriptURI)
+            .then(function () { return window.AfterPay; });
+    };
+    AfterpayScriptLoader.prototype._getScriptURI = function (countryCode, testMode) {
+        if (countryCode === 'US') {
+            return testMode ? SCRIPTS_US.SANDBOX : SCRIPTS_US.PROD;
+        }
+        return testMode ? SCRIPTS_DEFAULT.SANDBOX : SCRIPTS_DEFAULT.PROD;
+    };
+    return AfterpayScriptLoader;
+}());
+exports.default = AfterpayScriptLoader;
+
+
+/***/ }),
+/* 151 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var AmazonPayScriptLoader = /** @class */ (function () {
+    function AmazonPayScriptLoader(_scriptLoader) {
+        this._scriptLoader = _scriptLoader;
+        this._window = window;
+    }
+    AmazonPayScriptLoader.prototype.loadWidget = function (method, onPaymentReady) {
+        var _a = method.config, merchantId = _a.merchantId, testMode = _a.testMode, _b = method.initializationData, _c = (_b === void 0 ? {} : _b).region, region = _c === void 0 ? 'us' : _c;
+        var url = 'https://' +
+            (region.toLowerCase() !== 'us' ? 'static-eu.' : 'static-na.') +
+            'payments-amazon.com/OffAmazonPayments/' +
+            (region.toLowerCase() + "/") +
+            (testMode ? 'sandbox/' : '') +
+            (region.toLowerCase() !== 'us' ? 'lpa/' : '') +
+            ("js/Widgets.js?sellerId=" + merchantId);
+        this._configureWidget(method, onPaymentReady);
+        return this._scriptLoader.loadScript(url);
+    };
+    AmazonPayScriptLoader.prototype._configureWidget = function (method, onPaymentReady) {
+        var _this = this;
+        var onLoginReady = function () {
+            if (!_this._window.amazon) {
+                return;
+            }
+            _this._window.amazon.Login.setClientId(method.initializationData.clientId);
+            _this._window.amazon.Login.setUseCookie(true);
+        };
+        if (this._window.amazon && this._window.amazon.Login) {
+            onLoginReady();
+        }
+        else {
+            this._window.onAmazonLoginReady = onLoginReady;
+        }
+        if (this._window.OffAmazonPayments && onPaymentReady) {
+            onPaymentReady();
+        }
+        else {
+            this._window.onAmazonPaymentsReady = onPaymentReady;
+        }
+    };
+    return AmazonPayScriptLoader;
+}());
+exports.default = AmazonPayScriptLoader;
+
+
+/***/ }),
+/* 152 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var klarna_script_loader_1 = __webpack_require__(153);
+exports.KlarnaScriptLoader = klarna_script_loader_1.default;
+
+
+/***/ }),
+/* 153 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var SDK_URL = '//credit.klarnacdn.net/lib/v1/api.js';
+var KlarnaScriptLoader = /** @class */ (function () {
+    function KlarnaScriptLoader(_scriptLoader) {
+        this._scriptLoader = _scriptLoader;
+    }
+    KlarnaScriptLoader.prototype.load = function () {
+        return this._scriptLoader.loadScript(SDK_URL)
+            .then(function () { return window.Klarna.Credit; });
+    };
+    return KlarnaScriptLoader;
+}());
+exports.default = KlarnaScriptLoader;
+
+
+/***/ }),
+/* 154 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var wepay_risk_client_1 = __webpack_require__(155);
+exports.WepayRiskClient = wepay_risk_client_1.default;
+
+
+/***/ }),
+/* 155 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var errors_1 = __webpack_require__(1);
+var SCRIPT_SRC = '//static.wepay.com/min/js/risk.1.latest.js';
+var WepayRiskClient = /** @class */ (function () {
+    function WepayRiskClient(_scriptLoader) {
+        this._scriptLoader = _scriptLoader;
+    }
+    WepayRiskClient.prototype.initialize = function () {
+        var _this = this;
+        return this._scriptLoader
+            .loadScript(SCRIPT_SRC)
+            .then(function () { return _this._riskClient = window.WePay.risk; })
+            .then(function () { return _this; });
+    };
+    WepayRiskClient.prototype.getRiskToken = function () {
+        if (!this._riskClient) {
+            throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+        }
+        this._riskClient.generate_risk_token();
+        return this._riskClient.get_risk_token();
+    };
+    return WepayRiskClient;
+}());
+exports.default = WepayRiskClient;
+
+
+/***/ }),
+/* 156 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var form_poster_1 = __webpack_require__(56);
+var request_sender_1 = __webpack_require__(19);
+var script_loader_1 = __webpack_require__(36);
+var checkout_1 = __webpack_require__(7);
+var registry_1 = __webpack_require__(38);
+var payment_1 = __webpack_require__(13);
+var braintree_1 = __webpack_require__(39);
+var chasepay_1 = __webpack_require__(166);
+var remote_checkout_1 = __webpack_require__(25);
+var amazon_pay_1 = __webpack_require__(37);
+var _1 = __webpack_require__(14);
+var customer_action_creator_1 = __webpack_require__(64);
+var strategies_1 = __webpack_require__(168);
+function createCustomerStrategyRegistry(store, client) {
+    var registry = new registry_1.Registry();
+    var requestSender = request_sender_1.createRequestSender();
+    var remoteCheckoutRequestSender = new remote_checkout_1.RemoteCheckoutRequestSender(requestSender);
+    var checkoutActionCreator = new checkout_1.CheckoutActionCreator(new checkout_1.CheckoutRequestSender(requestSender));
+    registry.register('amazon', function () {
+        return new strategies_1.AmazonPayCustomerStrategy(store, new payment_1.PaymentMethodActionCreator(client), new remote_checkout_1.RemoteCheckoutActionCreator(remoteCheckoutRequestSender), remoteCheckoutRequestSender, new amazon_pay_1.AmazonPayScriptLoader(script_loader_1.getScriptLoader()));
+    });
+    registry.register('braintreevisacheckout', function () {
+        return new strategies_1.BraintreeVisaCheckoutCustomerStrategy(store, checkoutActionCreator, new payment_1.PaymentMethodActionCreator(client), new _1.CustomerStrategyActionCreator(registry), new remote_checkout_1.RemoteCheckoutActionCreator(remoteCheckoutRequestSender), braintree_1.createBraintreeVisaCheckoutPaymentProcessor(script_loader_1.getScriptLoader()), new braintree_1.VisaCheckoutScriptLoader(script_loader_1.getScriptLoader()));
+    });
+    registry.register('chasepay', function () {
+        return new strategies_1.ChasePayCustomerStrategy(store, new payment_1.PaymentMethodActionCreator(client), new remote_checkout_1.RemoteCheckoutActionCreator(remoteCheckoutRequestSender), new chasepay_1.ChasePayScriptLoader(script_loader_1.getScriptLoader()), requestSender, form_poster_1.createFormPoster());
+    });
+    registry.register('default', function () {
+        return new strategies_1.DefaultCustomerStrategy(store, new customer_action_creator_1.default(new _1.CustomerRequestSender(requestSender), checkoutActionCreator));
+    });
+    return registry;
+}
+exports.default = createCustomerStrategyRegistry;
+
+
+/***/ }),
+/* 157 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var Registry = /** @class */ (function () {
+    function Registry(options) {
+        this._factories = {};
+        this._instances = {};
+        this._options = tslib_1.__assign({ defaultToken: 'default' }, options);
+    }
+    Registry.prototype.get = function (token, cacheToken) {
+        if (token === void 0) { token = this._options.defaultToken; }
+        if (cacheToken === void 0) { cacheToken = token; }
+        try {
+            return this._getInstance(token, cacheToken);
+        }
+        catch (error) {
+            return this._getInstance(this._options.defaultToken, cacheToken);
+        }
+    };
+    Registry.prototype.register = function (token, factory) {
+        if (this.hasFactory(token)) {
+            throw new errors_1.InvalidArgumentError("'" + token + "' is already registered.");
+        }
+        this._factories[token] = factory;
+    };
+    Registry.prototype.hasFactory = function (token) {
+        return !!this._factories[token];
+    };
+    Registry.prototype.hasInstance = function (token) {
+        return !!this._instances[token];
+    };
+    Registry.prototype._getInstance = function (token, cacheToken) {
+        if (!this.hasInstance(cacheToken)) {
+            var factory = this._factories[token];
+            if (!factory) {
+                throw new errors_1.InvalidArgumentError("'" + token + "' is not registered.");
+            }
+            this._instances[cacheToken] = factory();
+        }
+        return this._instances[cacheToken];
+    };
+    return Registry;
+}());
+exports.default = Registry;
+
+
+/***/ }),
+/* 158 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var errors_2 = __webpack_require__(12);
+var is_credit_card_like_1 = __webpack_require__(159);
+var is_vaulted_instrument_1 = __webpack_require__(40);
+var payment_strategy_1 = __webpack_require__(6);
+var BraintreeCreditCardPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(BraintreeCreditCardPaymentStrategy, _super);
+    function BraintreeCreditCardPaymentStrategy(store, _orderActionCreator, _paymentActionCreator, _paymentMethodActionCreator, _braintreePaymentProcessor) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._paymentActionCreator = _paymentActionCreator;
+        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
+        _this._braintreePaymentProcessor = _braintreePaymentProcessor;
+        return _this;
+    }
+    BraintreeCreditCardPaymentStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(options.methodId))
+            .then(function (state) {
+            var paymentMethod = state.paymentMethods.getPaymentMethod(options.methodId);
+            if (!paymentMethod || !paymentMethod.clientToken) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+            }
+            _this._braintreePaymentProcessor.initialize(paymentMethod.clientToken, options.braintree);
+            _this._is3dsEnabled = paymentMethod.config.is3dsEnabled;
+            return _super.prototype.initialize.call(_this, options);
+        })
+            .catch(function (error) { return _this._handleError(error); });
+    };
+    BraintreeCreditCardPaymentStrategy.prototype.execute = function (orderRequest, options) {
+        var _this = this;
+        var payment = orderRequest.payment, order = tslib_1.__rest(orderRequest, ["payment"]);
+        if (!payment) {
+            throw new errors_2.PaymentArgumentInvalidError(['payment']);
+        }
+        return this._store.dispatch(this._orderActionCreator.submitOrder(order, options))
+            .then(function (state) {
+            return state.payment.isPaymentDataRequired(order.useStoreCredit) && payment ?
+                _this._preparePaymentData(payment) :
+                Promise.resolve(payment);
+        })
+            .then(function (payment) {
+            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(payment));
+        })
+            .catch(function (error) { return _this._handleError(error); });
+    };
+    BraintreeCreditCardPaymentStrategy.prototype.deinitialize = function (options) {
+        var _this = this;
+        return this._braintreePaymentProcessor.deinitialize()
+            .then(function () { return _super.prototype.deinitialize.call(_this, options); });
+    };
+    BraintreeCreditCardPaymentStrategy.prototype._handleError = function (error) {
+        if (error.name === 'BraintreeError') {
+            throw new errors_1.StandardError(error.message);
+        }
+        throw error;
+    };
+    BraintreeCreditCardPaymentStrategy.prototype._isUsingVaulting = function (paymentData) {
+        if (is_credit_card_like_1.default(paymentData)) {
+            return Boolean(paymentData.shouldSaveInstrument);
+        }
+        return is_vaulted_instrument_1.default(paymentData);
+    };
+    BraintreeCreditCardPaymentStrategy.prototype._preparePaymentData = function (payment) {
+        var paymentData = payment.paymentData;
+        var state = this._store.getState();
+        if (paymentData && this._isUsingVaulting(paymentData)) {
+            return Promise.resolve(payment);
+        }
+        var checkout = state.checkout.getCheckout();
+        var billingAddress = state.billingAddress.getBillingAddress();
+        if (!checkout) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+        }
+        if (!billingAddress) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+        }
+        var tokenizedCard = this._is3dsEnabled ?
+            this._braintreePaymentProcessor.verifyCard(payment, billingAddress, checkout.grandTotal) :
+            this._braintreePaymentProcessor.tokenizeCard(payment, billingAddress);
+        return this._braintreePaymentProcessor.appendSessionId(tokenizedCard)
+            .then(function (paymentData) { return (tslib_1.__assign({}, payment, { paymentData: paymentData })); });
+    };
+    return BraintreeCreditCardPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = BraintreeCreditCardPaymentStrategy;
+
+
+/***/ }),
+/* 159 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var is_vaulted_instrument_1 = __webpack_require__(40);
+function isCreditCardLike(instrument) {
+    var card = instrument;
+    return !is_vaulted_instrument_1.default(card) &&
+        typeof card.ccName === 'string' &&
+        typeof card.ccNumber === 'string' &&
+        typeof card.ccType === 'string' &&
+        typeof card.ccExpiry === 'object' &&
+        typeof card.ccExpiry.month === 'string' &&
+        typeof card.ccExpiry.year === 'string';
+}
+exports.default = isCreditCardLike;
+
+
+/***/ }),
+/* 160 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var OrderFinalizationNotRequiredError = /** @class */ (function (_super) {
+    tslib_1.__extends(OrderFinalizationNotRequiredError, _super);
+    function OrderFinalizationNotRequiredError() {
+        var _this = _super.call(this, 'The current order does not need to be finalized at this stage.') || this;
+        _this.type = 'order_finalization_not_required';
+        return _this;
+    }
+    return OrderFinalizationNotRequiredError;
+}(errors_1.StandardError));
+exports.default = OrderFinalizationNotRequiredError;
+
+
+/***/ }),
+/* 161 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var errors_2 = __webpack_require__(12);
+var payment_strategy_1 = __webpack_require__(6);
+var BraintreePaypalPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(BraintreePaypalPaymentStrategy, _super);
+    function BraintreePaypalPaymentStrategy(store, _orderActionCreator, _paymentActionCreator, _paymentMethodActionCreator, _braintreePaymentProcessor, _credit) {
+        if (_credit === void 0) { _credit = false; }
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._paymentActionCreator = _paymentActionCreator;
+        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
+        _this._braintreePaymentProcessor = _braintreePaymentProcessor;
+        _this._credit = _credit;
+        return _this;
+    }
+    BraintreePaypalPaymentStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        var braintreeOptions = options.braintree, methodId = options.methodId;
+        this._paymentMethod = this._store.getState().paymentMethods.getPaymentMethod(methodId);
+        if (this._paymentMethod && this._paymentMethod.nonce) {
+            return _super.prototype.initialize.call(this, options);
+        }
+        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
+            .then(function (state) {
+            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
+            if (!_this._paymentMethod || !_this._paymentMethod.clientToken) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+            }
+            _this._braintreePaymentProcessor.initialize(_this._paymentMethod.clientToken, braintreeOptions);
+            return _this._braintreePaymentProcessor.preloadPaypal();
+        })
+            .then(function () { return _super.prototype.initialize.call(_this, options); })
+            .catch(function (error) { return _this._handleError(error); });
+    };
+    BraintreePaypalPaymentStrategy.prototype.execute = function (orderRequest, options) {
+        var _this = this;
+        var payment = orderRequest.payment, order = tslib_1.__rest(orderRequest, ["payment"]);
+        if (!payment) {
+            throw new errors_2.PaymentArgumentInvalidError(['payment']);
+        }
+        return Promise.all([
+            payment ? this._preparePaymentData(payment) : Promise.resolve(payment),
+            this._store.dispatch(this._orderActionCreator.submitOrder(order, options)),
+        ])
+            .then(function (_a) {
+            var payment = _a[0];
+            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(payment));
+        })
+            .catch(function (error) { return _this._handleError(error); });
+    };
+    BraintreePaypalPaymentStrategy.prototype.deinitialize = function (options) {
+        var _this = this;
+        return this._braintreePaymentProcessor.deinitialize()
+            .then(function () { return _super.prototype.deinitialize.call(_this, options); });
+    };
+    BraintreePaypalPaymentStrategy.prototype._handleError = function (error) {
+        if (error.name === 'BraintreeError') {
+            throw new errors_1.StandardError(error.message);
+        }
+        throw error;
+    };
+    BraintreePaypalPaymentStrategy.prototype._preparePaymentData = function (payment) {
+        var state = this._store.getState();
+        var checkout = state.checkout.getCheckout();
+        var config = state.config.getStoreConfig();
+        if (!checkout) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+        }
+        if (!config) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckoutConfig);
+        }
+        if (!this._paymentMethod) {
+            throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+        }
+        var currency = config.currency, storeLanguage = config.storeProfile.storeLanguage;
+        var _a = this._paymentMethod, method = _a.method, nonce = _a.nonce;
+        if (nonce) {
+            return Promise.resolve(tslib_1.__assign({}, payment, { paymentData: { nonce: nonce, method: method } }));
+        }
+        var tokenizedCard = this._braintreePaymentProcessor
+            .paypal(checkout.grandTotal, storeLanguage, currency.code, this._credit);
+        return this._braintreePaymentProcessor.appendSessionId(tokenizedCard)
+            .then(function (paymentData) { return (tslib_1.__assign({}, payment, { paymentData: tslib_1.__assign({}, paymentData, { method: method }) })); });
+    };
+    return BraintreePaypalPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = BraintreePaypalPaymentStrategy;
+
+
+/***/ }),
+/* 162 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var braintree_payment_processor_1 = __webpack_require__(60);
+var braintree_script_loader_1 = __webpack_require__(62);
+var braintree_sdk_creator_1 = __webpack_require__(63);
+function createBraintreePaymentProcessor(scriptLoader) {
+    var braintreeScriptLoader = new braintree_script_loader_1.default(scriptLoader);
+    var braintreeSDKCreator = new braintree_sdk_creator_1.default(braintreeScriptLoader);
+    return new braintree_payment_processor_1.default(braintreeSDKCreator);
+}
+exports.default = createBraintreePaymentProcessor;
+
+
+/***/ }),
+/* 163 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var request_sender_1 = __webpack_require__(19);
+var braintree_script_loader_1 = __webpack_require__(62);
+var braintree_sdk_creator_1 = __webpack_require__(63);
+var braintree_visacheckout_payment_processor_1 = __webpack_require__(61);
+function createBraintreeVisaCheckoutPaymentProcessor(scriptLoader) {
+    var braintreeScriptLoader = new braintree_script_loader_1.default(scriptLoader);
+    var braintreeSDKCreator = new braintree_sdk_creator_1.default(braintreeScriptLoader);
+    var requestSender = request_sender_1.createRequestSender();
+    return new braintree_visacheckout_payment_processor_1.default(braintreeSDKCreator, requestSender);
+}
+exports.default = createBraintreeVisaCheckoutPaymentProcessor;
+
+
+/***/ }),
+/* 164 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var errors_1 = __webpack_require__(1);
+var VisaCheckoutScriptLoader = /** @class */ (function () {
+    function VisaCheckoutScriptLoader(_scriptLoader, _window) {
+        if (_window === void 0) { _window = window; }
+        this._scriptLoader = _scriptLoader;
+        this._window = _window;
+    }
+    VisaCheckoutScriptLoader.prototype.load = function (testMode) {
+        var _this = this;
+        return this._scriptLoader
+            .loadScript("//" + (testMode ? 'sandbox-' : '') + "assets.secure.checkout.visa.com/checkout-widget/resources/js/integration/v1/sdk.js")
+            .then(function () {
+            if (!_this._window.V) {
+                throw new errors_1.StandardError();
+            }
+            return _this._window.V;
+        });
+    };
+    return VisaCheckoutScriptLoader;
+}());
+exports.default = VisaCheckoutScriptLoader;
+
+
+/***/ }),
+/* 165 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var payment_strategy_1 = __webpack_require__(6);
+var BraintreeVisaCheckoutPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(BraintreeVisaCheckoutPaymentStrategy, _super);
+    function BraintreeVisaCheckoutPaymentStrategy(store, _checkoutActionCreator, _paymentMethodActionCreator, _paymentStrategyActionCreator, _paymentActionCreator, _orderActionCreator, _braintreeVisaCheckoutPaymentProcessor, _visaCheckoutScriptLoader) {
+        var _this = _super.call(this, store) || this;
+        _this._checkoutActionCreator = _checkoutActionCreator;
+        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
+        _this._paymentStrategyActionCreator = _paymentStrategyActionCreator;
+        _this._paymentActionCreator = _paymentActionCreator;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._braintreeVisaCheckoutPaymentProcessor = _braintreeVisaCheckoutPaymentProcessor;
+        _this._visaCheckoutScriptLoader = _visaCheckoutScriptLoader;
+        return _this;
+    }
+    BraintreeVisaCheckoutPaymentStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        var visaCheckoutOptions = options.braintreevisacheckout, methodId = options.methodId;
+        if (!visaCheckoutOptions) {
+            throw new errors_1.InvalidArgumentError('Unable to initialize payment because "options.braintreevisacheckout" argument is not provided.');
+        }
+        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
+            .then(function (state) {
+            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
+            var checkout = state.checkout.getCheckout();
+            var storeConfig = state.config.getStoreConfig();
+            if (!checkout) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+            }
+            if (!storeConfig) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckoutConfig);
+            }
+            if (!_this._paymentMethod || !_this._paymentMethod.clientToken) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+            }
+            var _a = visaCheckoutOptions.onError, onError = _a === void 0 ? function () { } : _a, _b = visaCheckoutOptions.onPaymentSelect, onPaymentSelect = _b === void 0 ? function () { } : _b;
+            var initOptions = {
+                locale: storeConfig.storeProfile.storeLanguage,
+                collectShipping: false,
+                subtotal: checkout.subtotal,
+                currencyCode: storeConfig.currency.code,
+            };
+            return Promise.all([
+                _this._visaCheckoutScriptLoader.load(_this._paymentMethod.config.testMode),
+                _this._braintreeVisaCheckoutPaymentProcessor.initialize(_this._paymentMethod.clientToken, initOptions),
+            ])
+                .then(function (_a) {
+                var visaCheckout = _a[0], visaInitOptions = _a[1];
+                visaCheckout.init(visaInitOptions);
+                visaCheckout.on('payment.success', function (paymentSuccessPayload) {
+                    return _this._paymentInstrumentSelected(paymentSuccessPayload)
+                        .then(function () { return onPaymentSelect(); })
+                        .catch(function (error) { return onError(error); });
+                });
+                visaCheckout.on('payment.error', function (payment, error) { return onError(error); });
+            });
+        })
+            .then(function () { return _super.prototype.initialize.call(_this, options); });
+    };
+    BraintreeVisaCheckoutPaymentStrategy.prototype.execute = function (orderRequest, options) {
+        var _this = this;
+        var payment = orderRequest.payment, order = tslib_1.__rest(orderRequest, ["payment"]);
+        if (!payment) {
+            throw new errors_1.InvalidArgumentError('Unable to submit payment because "payload.payment" argument is not provided.');
+        }
+        if (!this._paymentMethod || !this._paymentMethod.initializationData || !this._paymentMethod.initializationData.nonce) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+        }
+        var nonce = this._paymentMethod.initializationData.nonce;
+        return this._store.dispatch(this._orderActionCreator.submitOrder(order, options))
+            .then(function () {
+            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(tslib_1.__assign({}, payment, { paymentData: { nonce: nonce } })));
+        })
+            .catch(function (error) { return _this._handleError(error); });
+    };
+    BraintreeVisaCheckoutPaymentStrategy.prototype.deinitialize = function (options) {
+        var _this = this;
+        return this._braintreeVisaCheckoutPaymentProcessor.deinitialize()
+            .then(function () { return _super.prototype.deinitialize.call(_this, options); });
+    };
+    BraintreeVisaCheckoutPaymentStrategy.prototype._paymentInstrumentSelected = function (paymentSuccessPayload) {
+        var _this = this;
+        var state = this._store.getState();
+        if (!this._paymentMethod) {
+            throw new Error('Payment method not initialized');
+        }
+        var methodId = this._paymentMethod.id;
+        return this._store.dispatch(this._paymentStrategyActionCreator.widgetInteraction(function () {
+            return _this._braintreeVisaCheckoutPaymentProcessor.handleSuccess(paymentSuccessPayload, state.shippingAddress.getShippingAddress(), state.billingAddress.getBillingAddress())
+                .then(function () { return Promise.all([
+                _this._store.dispatch(_this._checkoutActionCreator.loadCurrentCheckout()),
+                _this._store.dispatch(_this._paymentMethodActionCreator.loadPaymentMethod(methodId)),
+            ]); });
+        }, { methodId: methodId }), { queueId: 'widgetInteraction' });
+    };
+    BraintreeVisaCheckoutPaymentStrategy.prototype._handleError = function (error) {
+        if (error.name === 'BraintreeError') {
+            throw new errors_1.StandardError(error.message);
+        }
+        throw error;
+    };
+    return BraintreeVisaCheckoutPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = BraintreeVisaCheckoutPaymentStrategy;
+
+
+/***/ }),
+/* 166 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var chasepay_script_loader_1 = __webpack_require__(167);
+exports.ChasePayScriptLoader = chasepay_script_loader_1.default;
+
+
+/***/ }),
+/* 167 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var errors_1 = __webpack_require__(1);
+var ChasePayScriptLoader = /** @class */ (function () {
+    function ChasePayScriptLoader(_scriptLoader, _window) {
+        if (_window === void 0) { _window = window; }
+        this._scriptLoader = _scriptLoader;
+        this._window = _window;
+    }
+    ChasePayScriptLoader.prototype.load = function (testMode) {
+        var _this = this;
+        return this._scriptLoader
+            .loadScript("//pwc" + (testMode ? 'psb' : '') + ".chase.com/pwc/checkout/js/v20170521/list.action?type=raw&applId=PWC&channelId=CWC&version=1")
+            .then(function () {
+            if (!_this._window.JPMC) {
+                throw new errors_1.StandardError();
+            }
+            return _this._window.JPMC;
+        });
+    };
+    return ChasePayScriptLoader;
+}());
+exports.default = ChasePayScriptLoader;
+
+
+/***/ }),
+/* 168 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var amazon_pay_customer_strategy_1 = __webpack_require__(169);
+exports.AmazonPayCustomerStrategy = amazon_pay_customer_strategy_1.default;
+var customer_strategy_1 = __webpack_require__(26);
+exports.CustomerStrategy = customer_strategy_1.default;
+var default_customer_strategy_1 = __webpack_require__(170);
+exports.DefaultCustomerStrategy = default_customer_strategy_1.default;
+var braintree_visacheckout_customer_strategy_1 = __webpack_require__(171);
+exports.BraintreeVisaCheckoutCustomerStrategy = braintree_visacheckout_customer_strategy_1.default;
+var chasepay_customer_strategy_1 = __webpack_require__(172);
+exports.ChasePayCustomerStrategy = chasepay_customer_strategy_1.default;
+
+
+/***/ }),
+/* 169 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var customer_strategy_1 = __webpack_require__(26);
+var AmazonPayCustomerStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(AmazonPayCustomerStrategy, _super);
+    function AmazonPayCustomerStrategy(store, _paymentMethodActionCreator, _remoteCheckoutActionCreator, _remoteCheckoutRequestSender, _scriptLoader) {
+        var _this = _super.call(this, store) || this;
+        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
+        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
+        _this._remoteCheckoutRequestSender = _remoteCheckoutRequestSender;
+        _this._scriptLoader = _scriptLoader;
+        _this._window = window;
+        return _this;
+    }
+    AmazonPayCustomerStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        if (this._isInitialized) {
+            return _super.prototype.initialize.call(this, options);
+        }
+        var amazonOptions = options.amazon, methodId = options.methodId;
+        if (!amazonOptions || !methodId) {
+            throw new errors_1.InvalidArgumentError('Unable to proceed because "options.amazon" argument is not provided.');
+        }
+        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
+            .then(function (state) { return new Promise(function (resolve, reject) {
+            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
+            if (!_this._paymentMethod) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+            }
+            var _a = amazonOptions.onError, onError = _a === void 0 ? function () { } : _a;
+            var onReady = function () {
+                _this._createSignInButton(tslib_1.__assign({}, amazonOptions, { onError: function (error) {
+                        reject(error);
+                        onError(error);
+                    } }));
+                resolve();
+            };
+            _this._scriptLoader.loadWidget(_this._paymentMethod, onReady)
+                .catch(reject);
+        }); })
+            .then(function () { return _super.prototype.initialize.call(_this, options); });
+    };
+    AmazonPayCustomerStrategy.prototype.deinitialize = function (options) {
+        if (!this._isInitialized) {
+            return _super.prototype.deinitialize.call(this, options);
+        }
+        this._paymentMethod = undefined;
+        return _super.prototype.deinitialize.call(this, options);
+    };
+    AmazonPayCustomerStrategy.prototype.signIn = function (credentials, options) {
+        throw new errors_1.NotImplementedError('In order to sign in via AmazonPay, the shopper must click on "Login with Amazon" button.');
+    };
+    AmazonPayCustomerStrategy.prototype.signOut = function (options) {
+        var state = this._store.getState();
+        var payment = state.payment.getPaymentId();
+        if (!payment) {
+            return Promise.resolve(this._store.getState());
+        }
+        return this._store.dispatch(this._remoteCheckoutActionCreator.signOut(payment.providerId, options));
+    };
+    AmazonPayCustomerStrategy.prototype._createSignInButton = function (options) {
+        var _this = this;
+        if (!this._paymentMethod || !this._window.OffAmazonPayments) {
+            throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.CustomerNotInitialized);
+        }
+        if (!this._paymentMethod.config.merchantId) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+        }
+        var initializationData = this._paymentMethod.initializationData;
+        return new this._window.OffAmazonPayments.Button(options.container, this._paymentMethod.config.merchantId, {
+            color: options.color || 'Gold',
+            size: options.size || 'small',
+            type: 'PwA',
+            useAmazonAddressBook: true,
+            onError: options.onError,
+            authorization: function () {
+                _this._handleAuthorization(initializationData);
+            },
+        });
+    };
+    AmazonPayCustomerStrategy.prototype._handleAuthorization = function (options) {
+        var _this = this;
+        this._remoteCheckoutRequestSender.generateToken()
+            .then(function (_a) {
+            var body = _a.body;
+            if (!_this._window.amazon) {
+                throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.ShippingNotInitialized);
+            }
+            _this._window.amazon.Login.authorize({
+                popup: false,
+                scope: 'payments:shipping_address payments:billing_address payments:widget profile',
+                state: "" + options.tokenPrefix + body.token,
+            }, options.redirectUrl);
+            _this._remoteCheckoutRequestSender.trackAuthorizationEvent();
+        });
+    };
+    return AmazonPayCustomerStrategy;
+}(customer_strategy_1.default));
+exports.default = AmazonPayCustomerStrategy;
+
+
+/***/ }),
+/* 170 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var customer_strategy_1 = __webpack_require__(26);
+var DefaultCustomerStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(DefaultCustomerStrategy, _super);
+    function DefaultCustomerStrategy(store, _customerActionCreator) {
+        var _this = _super.call(this, store) || this;
+        _this._customerActionCreator = _customerActionCreator;
+        return _this;
+    }
+    DefaultCustomerStrategy.prototype.signIn = function (credentials, options) {
+        return this._store.dispatch(this._customerActionCreator.signInCustomer(credentials, options));
+    };
+    DefaultCustomerStrategy.prototype.signOut = function (options) {
+        return this._store.dispatch(this._customerActionCreator.signOutCustomer(options));
+    };
+    return DefaultCustomerStrategy;
+}(customer_strategy_1.default));
+exports.default = DefaultCustomerStrategy;
+
+
+/***/ }),
+/* 171 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var customer_strategy_1 = __webpack_require__(26);
+var BraintreeVisaCheckoutCustomerStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(BraintreeVisaCheckoutCustomerStrategy, _super);
+    function BraintreeVisaCheckoutCustomerStrategy(store, _checkoutActionCreator, _paymentMethodActionCreator, _customerStrategyActionCreator, _remoteCheckoutActionCreator, _braintreeVisaCheckoutPaymentProcessor, _visaCheckoutScriptLoader) {
+        var _this = _super.call(this, store) || this;
+        _this._checkoutActionCreator = _checkoutActionCreator;
+        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
+        _this._customerStrategyActionCreator = _customerStrategyActionCreator;
+        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
+        _this._braintreeVisaCheckoutPaymentProcessor = _braintreeVisaCheckoutPaymentProcessor;
+        _this._visaCheckoutScriptLoader = _visaCheckoutScriptLoader;
+        _this._buttonClassName = 'visa-checkout-wrapper';
+        return _this;
+    }
+    BraintreeVisaCheckoutCustomerStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        var visaCheckoutOptions = options.braintreevisacheckout, methodId = options.methodId;
+        if (!visaCheckoutOptions || !methodId) {
+            throw new errors_1.InvalidArgumentError('Unable to proceed because "options.braintreevisacheckout" argument is not provided.');
+        }
+        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
+            .then(function (state) {
+            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
+            var checkout = state.checkout.getCheckout();
+            var storeConfig = state.config.getStoreConfig();
+            if (!checkout) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+            }
+            if (!storeConfig) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckoutConfig);
+            }
+            if (!_this._paymentMethod || !_this._paymentMethod.clientToken) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+            }
+            var container = visaCheckoutOptions.container, _a = visaCheckoutOptions.onError, onError = _a === void 0 ? function () { } : _a;
+            var initOptions = {
+                locale: storeConfig.storeProfile.storeLanguage,
+                collectShipping: true,
+                subtotal: checkout.subtotal,
+                currencyCode: storeConfig.currency.code,
+            };
+            return Promise.all([
+                _this._visaCheckoutScriptLoader.load(_this._paymentMethod.config.testMode),
+                _this._braintreeVisaCheckoutPaymentProcessor.initialize(_this._paymentMethod.clientToken, initOptions),
+            ])
+                .then(function (_a) {
+                var visaCheckout = _a[0], initOptions = _a[1];
+                var signInButton = _this._createSignInButton(container, _this._buttonClassName);
+                visaCheckout.init(initOptions);
+                visaCheckout.on('payment.success', function (paymentSuccessPayload) {
+                    return _this._paymentInstrumentSelected(paymentSuccessPayload)
+                        .catch(function (error) { return onError(error); });
+                });
+                visaCheckout.on('payment.error', function (payment, error) { return onError(error); });
+                return signInButton;
+            })
+                .then(function (signInButton) { signInButton.style.visibility = 'visible'; });
+        })
+            .then(function () { return _super.prototype.initialize.call(_this, options); });
+    };
+    BraintreeVisaCheckoutCustomerStrategy.prototype.signIn = function (credentials, options) {
+        throw new errors_1.NotImplementedError('In order to sign in via VisaCheckout, the shopper must click on "Visa Checkout" button.');
+    };
+    BraintreeVisaCheckoutCustomerStrategy.prototype.signOut = function (options) {
+        return this._store.dispatch(this._remoteCheckoutActionCreator.signOut('braintreevisacheckout', options));
+    };
+    BraintreeVisaCheckoutCustomerStrategy.prototype.deinitialize = function (options) {
+        var _this = this;
+        if (!this._isInitialized) {
+            return _super.prototype.deinitialize.call(this, options);
+        }
+        this._paymentMethod = undefined;
+        return this._braintreeVisaCheckoutPaymentProcessor.deinitialize()
+            .then(function () { return _super.prototype.deinitialize.call(_this, options); });
+    };
+    BraintreeVisaCheckoutCustomerStrategy.prototype._paymentInstrumentSelected = function (paymentSuccessPayload) {
+        var _this = this;
+        var state = this._store.getState();
+        if (!this._paymentMethod) {
+            throw new Error('Payment method not initialized');
+        }
+        var methodId = this._paymentMethod.id;
+        return this._store.dispatch(this._customerStrategyActionCreator.widgetInteraction(function () {
+            return _this._braintreeVisaCheckoutPaymentProcessor.handleSuccess(paymentSuccessPayload, state.shippingAddress.getShippingAddress(), state.billingAddress.getBillingAddress())
+                .then(function () { return _this._store.dispatch(_this._checkoutActionCreator.loadCurrentCheckout()); });
+        }, { methodId: methodId }), { queueId: 'widgetInteraction' });
+    };
+    BraintreeVisaCheckoutCustomerStrategy.prototype._createSignInButton = function (containerId, buttonClass) {
+        var container = document.querySelector("#" + containerId);
+        if (!container) {
+            throw new Error('Need a container to place the button');
+        }
+        return container.querySelector('.' + buttonClass) ||
+            this._insertVisaCheckoutButton(container, buttonClass);
+    };
+    BraintreeVisaCheckoutCustomerStrategy.prototype._insertVisaCheckoutButton = function (container, buttonClass) {
+        var buttonSource = 'https://secure.checkout.visa.com/wallet-services-web/xo/button.png?acceptCanadianVisaDebit=false&cobrand=true&size=154';
+        var buttonTemplate = "\n            <img\n                alt=\"Visa Checkout\"\n                class=\"v-button\"\n                role=\"button\"\n                src=\"" + buttonSource + "\"\n                />\n            <a class=\"v-learn v-learn-default\" style=\"text-align: right; display: block; font-size: 10px; color: #003366;\" href=\"#\" data-locale=\"en_US\">Tell Me More</a>";
+        var visaCheckoutButton = document.createElement('div');
+        visaCheckoutButton.style.visibility = 'hidden';
+        visaCheckoutButton.className = buttonClass;
+        visaCheckoutButton.innerHTML = buttonTemplate;
+        container.appendChild(visaCheckoutButton);
+        return visaCheckoutButton;
+    };
+    return BraintreeVisaCheckoutCustomerStrategy;
+}(customer_strategy_1.default));
+exports.default = BraintreeVisaCheckoutCustomerStrategy;
+
+
+/***/ }),
+/* 172 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var http_request_1 = __webpack_require__(11);
+var customer_strategy_1 = __webpack_require__(26);
+var ChasePayCustomerStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(ChasePayCustomerStrategy, _super);
+    function ChasePayCustomerStrategy(store, _paymentMethodActionCreator, _remoteCheckoutActionCreator, _chasePayScriptLoader, _requestSender, _formPoster) {
+        var _this = _super.call(this, store) || this;
+        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
+        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
+        _this._chasePayScriptLoader = _chasePayScriptLoader;
+        _this._requestSender = _requestSender;
+        _this._formPoster = _formPoster;
+        return _this;
+    }
+    ChasePayCustomerStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        var chasePayOptions = options.chasepay, methodId = options.methodId;
+        if (!chasePayOptions || !methodId) {
+            throw new errors_1.InvalidArgumentError('Unable to proceed because "options.chasepay" argument is not provided.');
+        }
+        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
+            .then(function (state) {
+            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
+            var cart = state.cart.getCart();
+            var storeConfig = state.config.getStoreConfig();
+            if (!cart) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCart);
+            }
+            if (!storeConfig) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckoutConfig);
+            }
+            if (!_this._paymentMethod || !_this._paymentMethod.initializationData.digitalSessionId) {
+                throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+            }
+            var container = chasePayOptions.container;
+            return _this._chasePayScriptLoader.load(_this._paymentMethod.config.testMode)
+                .then(function (JPMC) {
+                var ChasePay = JPMC.ChasePay;
+                if (ChasePay.isChasePayUp) {
+                    ChasePay.insertButtons({
+                        containers: [container],
+                    });
+                }
+                ChasePay.on(ChasePay.EventType.START_CHECKOUT, function () {
+                    _this._store.dispatch(_this._paymentMethodActionCreator.loadPaymentMethod(methodId))
+                        .then(function () {
+                        var state = _this._store.getState();
+                        var method = state.paymentMethods.getPaymentMethod(methodId);
+                        var sessionId = method && method.initializationData && method.initializationData.digitalSessionId;
+                        if (sessionId) {
+                            ChasePay.startCheckout(sessionId);
+                        }
+                    });
+                });
+                ChasePay.on(ChasePay.EventType.COMPLETE_CHECKOUT, function (payload) {
+                    var state = _this._store.getState();
+                    var method = state.paymentMethods.getPaymentMethod(methodId);
+                    var requestId = method && method.initializationData && method.initializationData.merchantRequestId;
+                    if (requestId) {
+                        _this._setExternalCheckoutData(payload, requestId)
+                            .then(function () {
+                            _this._reloadPage();
+                        });
+                    }
+                });
+            });
+        })
+            .then(function () { return _super.prototype.initialize.call(_this, options); });
+    };
+    ChasePayCustomerStrategy.prototype.signIn = function (credentials, options) {
+        throw new errors_1.NotImplementedError('In order to sign in via Chase Pay, the shopper must click on "Visa Checkout" button.');
+    };
+    ChasePayCustomerStrategy.prototype.signOut = function (options) {
+        var state = this._store.getState();
+        var payment = state.payment.getPaymentId();
+        if (!payment) {
+            return Promise.resolve(this._store.getState());
+        }
+        return this._store.dispatch(this._remoteCheckoutActionCreator.signOut(payment.providerId, options));
+    };
+    ChasePayCustomerStrategy.prototype._setExternalCheckoutData = function (payload, requestId) {
+        var url = "checkout.php?provider=chasepay&action=set_external_checkout";
+        var options = {
+            headers: {
+                Accept: 'text/html',
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+            },
+            body: http_request_1.toFormUrlEncoded({
+                sessionToken: payload.sessionToken,
+                merchantRequestId: requestId,
+            }),
+            method: 'post',
+        };
+        return this._requestSender.sendRequest(url, options);
+    };
+    ChasePayCustomerStrategy.prototype._reloadPage = function () {
+        this._formPoster.postForm('/checkout.php', {
+            headers: {
+                Accept: 'text/html',
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            params: {
+                fromChasePay: true,
+            },
+        });
+    };
+    return ChasePayCustomerStrategy;
+}(customer_strategy_1.default));
+exports.default = ChasePayCustomerStrategy;
+
+
+/***/ }),
+/* 173 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var billing_address_actions_1 = __webpack_require__(22);
+var checkout_1 = __webpack_require__(7);
+var DEFAULT_STATE = {};
+function customerReducer(state, action) {
+    if (state === void 0) { state = DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        data: dataReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = customerReducer;
+function dataReducer(data, action) {
+    switch (action.type) {
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+            return action.payload ? tslib_1.__assign({}, data, action.payload.customer) : data;
+        case billing_address_actions_1.BillingAddressActionType.UpdateBillingAddressSucceeded:
+            return action.payload && action.payload.billingAddress ? tslib_1.__assign({}, data, { email: action.payload.billingAddress.email }) : data;
+        default:
+            return data;
+    }
+}
+
+
+/***/ }),
+/* 174 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var CustomerRequestSender = /** @class */ (function () {
+    function CustomerRequestSender(_requestSender) {
+        this._requestSender = _requestSender;
+    }
+    CustomerRequestSender.prototype.signInCustomer = function (credentials, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = '/internalapi/v1/checkout/customer';
+        var params = {
+            includes: ['quote', 'shippingOptions'].join(','),
+        };
+        return this._requestSender.post(url, { params: params, timeout: timeout, body: credentials });
+    };
+    CustomerRequestSender.prototype.signOutCustomer = function (_a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = '/internalapi/v1/checkout/customer';
+        var params = {
+            includes: ['quote', 'shippingOptions'].join(','),
+        };
+        return this._requestSender.delete(url, { params: params, timeout: timeout });
+    };
+    return CustomerRequestSender;
+}());
+exports.default = CustomerRequestSender;
+
+
+/***/ }),
+/* 175 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var CustomerSelector = /** @class */ (function () {
+    function CustomerSelector(_customer) {
+        this._customer = _customer;
+    }
+    CustomerSelector.prototype.getCustomer = function () {
+        return this._customer.data;
+    };
+    CustomerSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], CustomerSelector);
+    return CustomerSelector;
+}());
+exports.default = CustomerSelector;
+
+
+/***/ }),
+/* 176 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var data_store_1 = __webpack_require__(2);
+var Observable_1 = __webpack_require__(5);
+var customer_strategy_actions_1 = __webpack_require__(66);
+var CustomerStrategyActionCreator = /** @class */ (function () {
+    function CustomerStrategyActionCreator(_strategyRegistry) {
+        this._strategyRegistry = _strategyRegistry;
+    }
+    CustomerStrategyActionCreator.prototype.signIn = function (credentials, options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            var methodId = options && options.methodId;
+            var meta = { methodId: methodId };
+            observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.SignInRequested, undefined, meta));
+            _this._strategyRegistry.get(methodId)
+                .signIn(credentials, options)
+                .then(function () {
+                observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.SignInSucceeded, undefined, meta));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(customer_strategy_actions_1.CustomerStrategyActionType.SignInFailed, error, meta));
+            });
+        });
+    };
+    CustomerStrategyActionCreator.prototype.signOut = function (options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            var methodId = options && options.methodId;
+            var meta = { methodId: methodId };
+            observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.SignOutRequested, undefined, meta));
+            _this._strategyRegistry.get(methodId)
+                .signOut(options)
+                .then(function () {
+                observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.SignOutSucceeded, undefined, meta));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(customer_strategy_actions_1.CustomerStrategyActionType.SignOutFailed, error, meta));
+            });
+        });
+    };
+    CustomerStrategyActionCreator.prototype.initialize = function (options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            var methodId = options && options.methodId;
+            var meta = { methodId: methodId };
+            observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.InitializeRequested, undefined, meta));
+            _this._strategyRegistry.get(methodId)
+                .initialize(options)
+                .then(function () {
+                observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.InitializeSucceeded, undefined, meta));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(customer_strategy_actions_1.CustomerStrategyActionType.InitializeFailed, error, meta));
+            });
+        });
+    };
+    CustomerStrategyActionCreator.prototype.deinitialize = function (options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            var methodId = options && options.methodId;
+            var meta = { methodId: methodId };
+            observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeRequested, undefined, meta));
+            _this._strategyRegistry.get(methodId)
+                .deinitialize(options)
+                .then(function () {
+                observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeSucceeded, undefined, meta));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeFailed, error, meta));
+            });
+        });
+    };
+    CustomerStrategyActionCreator.prototype.widgetInteraction = function (method, options) {
+        return Observable_1.Observable.create(function (observer) {
+            var methodId = options && options.methodId;
+            var meta = { methodId: methodId };
+            observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionStarted, undefined, meta));
+            method().then(function () {
+                observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFinished, undefined, meta));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFailed, error, meta));
+            });
+        });
+    };
+    return CustomerStrategyActionCreator;
+}());
+exports.default = CustomerStrategyActionCreator;
+
+
+/***/ }),
+/* 177 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var CustomerStrategySelector = /** @class */ (function () {
+    function CustomerStrategySelector(_customerStrategies) {
+        this._customerStrategies = _customerStrategies;
+    }
+    CustomerStrategySelector.prototype.getSignInError = function (methodId) {
+        if (methodId && this._customerStrategies.errors.signInMethodId !== methodId) {
+            return;
+        }
+        return this._customerStrategies.errors.signInError;
+    };
+    CustomerStrategySelector.prototype.getSignOutError = function (methodId) {
+        if (methodId && this._customerStrategies.errors.signOutMethodId !== methodId) {
+            return;
+        }
+        return this._customerStrategies.errors.signOutError;
+    };
+    CustomerStrategySelector.prototype.getInitializeError = function (methodId) {
+        if (methodId && this._customerStrategies.errors.initializeMethodId !== methodId) {
+            return;
+        }
+        return this._customerStrategies.errors.initializeError;
+    };
+    CustomerStrategySelector.prototype.getWidgetInteractionError = function (methodId) {
+        if (methodId && this._customerStrategies.errors.widgetInteractionMethodId !== methodId) {
+            return;
+        }
+        return this._customerStrategies.errors.widgetInteractionError;
+    };
+    CustomerStrategySelector.prototype.isSigningIn = function (methodId) {
+        if (methodId && this._customerStrategies.statuses.signInMethodId !== methodId) {
+            return false;
+        }
+        return !!this._customerStrategies.statuses.isSigningIn;
+    };
+    CustomerStrategySelector.prototype.isSigningOut = function (methodId) {
+        if (methodId && this._customerStrategies.statuses.signOutMethodId !== methodId) {
+            return false;
+        }
+        return !!this._customerStrategies.statuses.isSigningOut;
+    };
+    CustomerStrategySelector.prototype.isInitializing = function (methodId) {
+        if (methodId && this._customerStrategies.statuses.initializeMethodId !== methodId) {
+            return false;
+        }
+        return !!this._customerStrategies.statuses.isInitializing;
+    };
+    CustomerStrategySelector.prototype.isWidgetInteracting = function (methodId) {
+        if (methodId && this._customerStrategies.statuses.widgetInteractionMethodId !== methodId) {
+            return false;
+        }
+        return !!this._customerStrategies.statuses.isWidgetInteracting;
+    };
+    return CustomerStrategySelector;
+}());
+exports.default = CustomerStrategySelector;
+
+
+/***/ }),
+/* 178 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var customer_strategy_actions_1 = __webpack_require__(66);
+var customer_strategy_state_1 = __webpack_require__(179);
+function customerStrategyReducer(state, action) {
+    if (state === void 0) { state = customer_strategy_state_1.DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        errors: errorsReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = customerStrategyReducer;
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = customer_strategy_state_1.DEFAULT_STATE.errors; }
+    switch (action.type) {
+        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeRequested:
+        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeSucceeded:
+            return tslib_1.__assign({}, errors, { initializeError: undefined, initializeMethodId: undefined });
+        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeFailed:
+            return tslib_1.__assign({}, errors, { initializeError: action.payload, initializeMethodId: action.meta && action.meta.methodId });
+        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeRequested:
+        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeSucceeded:
+            return tslib_1.__assign({}, errors, { deinitializeError: undefined, deinitializeMethodId: undefined });
+        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeFailed:
+            return tslib_1.__assign({}, errors, { deinitializeError: action.payload, deinitializeMethodId: action.meta && action.meta.methodId });
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignInRequested:
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignInSucceeded:
+            return tslib_1.__assign({}, errors, { signInError: undefined, signInMethodId: undefined });
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignInFailed:
+            return tslib_1.__assign({}, errors, { signInError: action.payload, signInMethodId: action.meta && action.meta.methodId });
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutRequested:
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutSucceeded:
+            return tslib_1.__assign({}, errors, { signOutError: undefined, signOutMethodId: undefined });
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutFailed:
+            return tslib_1.__assign({}, errors, { signOutError: action.payload, signOutMethodId: action.meta && action.meta.methodId });
+        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionStarted:
+        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFinished:
+            return tslib_1.__assign({}, errors, { widgetInteractionError: undefined, widgetInteractionMethodId: undefined });
+        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFailed:
+            return tslib_1.__assign({}, errors, { widgetInteractionError: action.payload, widgetInteractionMethodId: action.meta.methodId });
+        default:
+            return errors;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = customer_strategy_state_1.DEFAULT_STATE.statuses; }
+    switch (action.type) {
+        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeRequested:
+            return tslib_1.__assign({}, statuses, { isInitializing: true, initializeMethodId: action.meta && action.meta.methodId });
+        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeFailed:
+        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeSucceeded:
+            return tslib_1.__assign({}, statuses, { isInitializing: false, initializeMethodId: undefined });
+        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeRequested:
+            return tslib_1.__assign({}, statuses, { isDeinitializing: true, deinitializeMethodId: action.meta && action.meta.methodId });
+        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeFailed:
+        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeSucceeded:
+            return tslib_1.__assign({}, statuses, { isDeinitializing: false, deinitializeMethodId: undefined });
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignInRequested:
+            return tslib_1.__assign({}, statuses, { isSigningIn: true, signInMethodId: action.meta && action.meta.methodId });
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignInFailed:
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignInSucceeded:
+            return tslib_1.__assign({}, statuses, { isSigningIn: false, signInMethodId: undefined });
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutRequested:
+            return tslib_1.__assign({}, statuses, { isSigningOut: true, signOutMethodId: action.meta && action.meta.methodId });
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutFailed:
+        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutSucceeded:
+            return tslib_1.__assign({}, statuses, { isSigningOut: false, signOutMethodId: undefined });
+        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionStarted:
+            return tslib_1.__assign({}, statuses, { isWidgetInteracting: true, widgetInteractionMethodId: action.meta.methodId });
+        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFinished:
+        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFailed:
+            return tslib_1.__assign({}, statuses, { isWidgetInteracting: false, widgetInteractionMethodId: undefined });
+        default:
+            return statuses;
+    }
+}
+
+
+/***/ }),
+/* 179 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.DEFAULT_STATE = {
+    errors: {},
+    statuses: {},
+};
+
+
+/***/ }),
+/* 180 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var address_1 = __webpack_require__(15);
+function mapToInternalCustomer(customer, cart, billingAddress) {
+    return {
+        addresses: (customer.addresses || []).map(function (address) { return address_1.mapToInternalAddress(address); }),
+        customerId: cart.customerId,
+        isGuest: customer.isGuest,
+        storeCredit: customer.storeCredit,
+        email: customer.email || billingAddress.email || '',
+        firstName: customer.firstName,
+        name: customer.fullName,
+    };
+}
+exports.default = mapToInternalCustomer;
+
+
+/***/ }),
+/* 181 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var request_sender_1 = __webpack_require__(19);
+var script_loader_1 = __webpack_require__(36);
+var checkout_request_sender_1 = __webpack_require__(33);
+var registry_1 = __webpack_require__(38);
+var payment_1 = __webpack_require__(13);
+var remote_checkout_1 = __webpack_require__(25);
+var amazon_pay_1 = __webpack_require__(37);
+var consignment_action_creator_1 = __webpack_require__(67);
+var strategies_1 = __webpack_require__(182);
+function createShippingStrategyRegistry(store, client) {
+    var requestSender = request_sender_1.createRequestSender();
+    var registry = new registry_1.Registry();
+    var checkoutRequestSender = new checkout_request_sender_1.default(requestSender);
+    registry.register('amazon', function () {
+        return new strategies_1.AmazonPayShippingStrategy(store, new consignment_action_creator_1.default(client, checkoutRequestSender), new payment_1.PaymentMethodActionCreator(client), new remote_checkout_1.RemoteCheckoutActionCreator(new remote_checkout_1.RemoteCheckoutRequestSender(requestSender)), new amazon_pay_1.AmazonPayScriptLoader(script_loader_1.getScriptLoader()));
+    });
+    registry.register('default', function () {
+        return new strategies_1.DefaultShippingStrategy(store, new consignment_action_creator_1.default(client, checkoutRequestSender));
+    });
+    return registry;
+}
+exports.default = createShippingStrategyRegistry;
+
+
+/***/ }),
+/* 182 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var amazon_pay_shipping_strategy_1 = __webpack_require__(183);
+exports.AmazonPayShippingStrategy = amazon_pay_shipping_strategy_1.default;
+var default_shipping_strategy_1 = __webpack_require__(185);
+exports.DefaultShippingStrategy = default_shipping_strategy_1.default;
+var shipping_strategy_1 = __webpack_require__(42);
+exports.ShippingStrategy = shipping_strategy_1.default;
+
+
+/***/ }),
+/* 183 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var address_1 = __webpack_require__(15);
+var errors_1 = __webpack_require__(1);
+var errors_2 = __webpack_require__(68);
+var shipping_strategy_actions_1 = __webpack_require__(41);
+var shipping_strategy_1 = __webpack_require__(42);
+var AmazonPayShippingStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(AmazonPayShippingStrategy, _super);
+    function AmazonPayShippingStrategy(store, _consignmentActionCreator, _paymentMethodActionCreator, _remoteCheckoutActionCreator, _scriptLoader) {
+        var _this = _super.call(this, store) || this;
+        _this._consignmentActionCreator = _consignmentActionCreator;
+        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
+        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
+        _this._scriptLoader = _scriptLoader;
+        _this._window = window;
+        return _this;
+    }
+    AmazonPayShippingStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        if (this._isInitialized) {
+            return _super.prototype.initialize.call(this, options);
+        }
+        var amazonOptions = options.amazon, methodId = options.methodId;
+        if (!amazonOptions || !methodId) {
+            throw new errors_1.InvalidArgumentError('Unable to proceed because "options.amazon" argument is not provided.');
+        }
+        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
+            .then(function (state) { return new Promise(function (resolve, reject) {
+            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
+            if (!_this._paymentMethod) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+            }
+            var onReady = function () {
+                _this._createAddressBook(amazonOptions)
+                    .then(resolve)
+                    .catch(reject);
+            };
+            _this._scriptLoader.loadWidget(_this._paymentMethod, onReady)
+                .catch(reject);
+        }); })
+            .then(function () { return _super.prototype.initialize.call(_this, options); });
+    };
+    AmazonPayShippingStrategy.prototype.deinitialize = function (options) {
+        if (!this._isInitialized) {
+            return _super.prototype.deinitialize.call(this, options);
+        }
+        this._paymentMethod = undefined;
+        return _super.prototype.deinitialize.call(this, options);
+    };
+    AmazonPayShippingStrategy.prototype.updateAddress = function (address, options) {
+        return Promise.resolve(this._store.getState());
+    };
+    AmazonPayShippingStrategy.prototype.selectOption = function (optionId, options) {
+        return this._store.dispatch(this._consignmentActionCreator.selectShippingOption(optionId, options));
+    };
+    AmazonPayShippingStrategy.prototype._createAddressBook = function (options) {
+        var _this = this;
+        return new Promise(function (resolve, reject) {
+            var container = options.container, _a = options.onAddressSelect, onAddressSelect = _a === void 0 ? function () { } : _a, _b = options.onError, onError = _b === void 0 ? function () { } : _b, _c = options.onReady, onReady = _c === void 0 ? function () { } : _c;
+            var merchantId = _this._paymentMethod && _this._paymentMethod.config.merchantId;
+            if (!document.getElementById(container)) {
+                return reject(new errors_1.InvalidArgumentError('Unable to create AmazonPay AddressBook widget without valid container ID.'));
+            }
+            if (!_this._window.OffAmazonPayments) {
+                return reject(new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.ShippingNotInitialized));
+            }
+            if (!merchantId) {
+                return reject(new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod));
+            }
+            var widget = new _this._window.OffAmazonPayments.Widgets.AddressBook({
+                design: {
+                    designMode: 'responsive',
+                },
+                scope: 'payments:billing_address payments:shipping_address payments:widget profile',
+                sellerId: merchantId,
+                onAddressSelect: function (orderReference) {
+                    _this._synchronizeShippingAddress()
+                        .then(function () { return onAddressSelect(orderReference); })
+                        .catch(onError);
+                },
+                onError: function (error) {
+                    reject(error);
+                    onError(error);
+                },
+                onOrderReferenceCreate: function (orderReference) {
+                    _this._handleOrderReferenceCreate(orderReference);
+                },
+                onReady: function () {
+                    resolve();
+                    onReady();
+                },
+            });
+            widget.bind(container);
+            return widget;
+        });
+    };
+    AmazonPayShippingStrategy.prototype._synchronizeShippingAddress = function () {
+        var _this = this;
+        var methodId = this._paymentMethod && this._paymentMethod.id;
+        var amazon = this._store.getState().remoteCheckout.getCheckout('amazon');
+        var referenceId = amazon ? amazon.referenceId : undefined;
+        if (!methodId || !referenceId) {
+            throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.ShippingNotInitialized);
+        }
+        return this._store.dispatch(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressRequested, undefined, { methodId: methodId }))
+            .then(function () { return _this._store.dispatch(_this._remoteCheckoutActionCreator.initializeShipping(methodId, { referenceId: referenceId })); })
+            .then(function (state) {
+            var amazon = state.remoteCheckout.getCheckout('amazon');
+            var remoteAddress = amazon && amazon.shipping && amazon.shipping.address;
+            var address = state.shippingAddress.getShippingAddress();
+            if (remoteAddress === false) {
+                throw new errors_2.RemoteCheckoutSynchronizationError();
+            }
+            if (!remoteAddress || address_1.isAddressEqual(remoteAddress, address || {})) {
+                return _this._store.getState();
+            }
+            return _this._store.dispatch(_this._consignmentActionCreator.updateAddress(address_1.mapFromInternalAddress(remoteAddress)));
+        })
+            .then(function () { return _this._store.dispatch(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressSucceeded, undefined, { methodId: methodId })); })
+            .catch(function (error) { return _this._store.dispatch(data_store_1.createErrorAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressFailed, error, { methodId: methodId })); });
+    };
+    AmazonPayShippingStrategy.prototype._handleOrderReferenceCreate = function (orderReference) {
+        if (!this._paymentMethod) {
+            throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.ShippingNotInitialized);
+        }
+        this._store.dispatch(this._remoteCheckoutActionCreator.updateCheckout(this._paymentMethod.id, {
+            referenceId: orderReference.getAmazonOrderReferenceId(),
+        }));
+    };
+    return AmazonPayShippingStrategy;
+}(shipping_strategy_1.default));
+exports.default = AmazonPayShippingStrategy;
+
+
+/***/ }),
+/* 184 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var RemoteCheckoutSynchronizationError = /** @class */ (function (_super) {
+    tslib_1.__extends(RemoteCheckoutSynchronizationError, _super);
+    function RemoteCheckoutSynchronizationError(error) {
+        var _this = _super.call(this, 'Unable to synchronize your checkout details with a third party provider. Please try again later.') || this;
+        _this.error = error;
+        _this.type = 'remote_checkout_synchronization';
+        return _this;
+    }
+    return RemoteCheckoutSynchronizationError;
+}(errors_1.StandardError));
+exports.default = RemoteCheckoutSynchronizationError;
+
+
+/***/ }),
+/* 185 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var shipping_strategy_1 = __webpack_require__(42);
+var DefaultShippingStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(DefaultShippingStrategy, _super);
+    function DefaultShippingStrategy(store, _consignmentActionCreator) {
+        var _this = _super.call(this, store) || this;
+        _this._consignmentActionCreator = _consignmentActionCreator;
+        return _this;
+    }
+    DefaultShippingStrategy.prototype.updateAddress = function (address, options) {
+        return this._store.dispatch(this._consignmentActionCreator.updateAddress(address, options));
+    };
+    DefaultShippingStrategy.prototype.selectOption = function (optionId, options) {
+        return this._store.dispatch(this._consignmentActionCreator.selectShippingOption(optionId, options));
+    };
+    return DefaultShippingStrategy;
+}(shipping_strategy_1.default));
+exports.default = DefaultShippingStrategy;
+
+
+/***/ }),
+/* 186 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var ConsignmentSelector = /** @class */ (function () {
+    function ConsignmentSelector(_consignments) {
+        this._consignments = _consignments;
+    }
+    ConsignmentSelector.prototype.getConsignments = function () {
+        return this._consignments.data;
+    };
+    ConsignmentSelector.prototype.getLoadError = function () {
+        return this._consignments.errors.loadError;
+    };
+    ConsignmentSelector.prototype.getCreateError = function () {
+        return this._consignments.errors.createError;
+    };
+    ConsignmentSelector.prototype.getUpdateError = function () {
+        return this._consignments.errors.updateError;
+    };
+    ConsignmentSelector.prototype.isLoading = function () {
+        return this._consignments.statuses.isLoading === true;
+    };
+    ConsignmentSelector.prototype.isCreating = function () {
+        return this._consignments.statuses.isCreating === true;
+    };
+    ConsignmentSelector.prototype.isUpdating = function () {
+        return this._consignments.statuses.isUpdating === true;
+    };
+    ConsignmentSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], ConsignmentSelector);
+    return ConsignmentSelector;
+}());
+exports.default = ConsignmentSelector;
+
+
+/***/ }),
+/* 187 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var checkout_1 = __webpack_require__(7);
+var customer_1 = __webpack_require__(14);
+var consignment_actions_1 = __webpack_require__(24);
+var DEFAULT_STATE = {
+    errors: {},
+    statuses: {},
+};
+function consignmentReducer(state, action) {
+    if (state === void 0) { state = DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        data: dataReducer,
+        errors: errorsReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = consignmentReducer;
+function dataReducer(data, action) {
+    switch (action.type) {
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+        case consignment_actions_1.ConsignmentActionType.CreateConsignmentsSucceeded:
+        case consignment_actions_1.ConsignmentActionType.UpdateConsignmentSucceeded:
+            return action.payload ? action.payload.consignments : data;
+        case customer_1.CustomerActionType.SignOutCustomerSucceeded:
+            return [];
+        default:
+            return data;
+    }
+}
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
+    switch (action.type) {
+        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+            return tslib_1.__assign({}, errors, { loadError: undefined });
+        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
+            return tslib_1.__assign({}, errors, { loadError: action.payload });
+        case consignment_actions_1.ConsignmentActionType.CreateConsignmentsRequested:
+        case consignment_actions_1.ConsignmentActionType.CreateConsignmentsSucceeded:
+            return tslib_1.__assign({}, errors, { createError: undefined });
+        case consignment_actions_1.ConsignmentActionType.CreateConsignmentsFailed:
+            return tslib_1.__assign({}, errors, { createError: action.payload });
+        case consignment_actions_1.ConsignmentActionType.UpdateConsignmentSucceeded:
+        case consignment_actions_1.ConsignmentActionType.UpdateConsignmentRequested:
+            return tslib_1.__assign({}, errors, { updateError: undefined });
+        case consignment_actions_1.ConsignmentActionType.UpdateConsignmentFailed:
+            return tslib_1.__assign({}, errors, { updateError: action.payload });
+        default:
+            return errors;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
+    switch (action.type) {
+        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
+            return tslib_1.__assign({}, statuses, { isLoading: true });
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
+            return tslib_1.__assign({}, statuses, { isLoading: false });
+        case consignment_actions_1.ConsignmentActionType.CreateConsignmentsRequested:
+            return tslib_1.__assign({}, statuses, { isCreating: true });
+        case consignment_actions_1.ConsignmentActionType.CreateConsignmentsSucceeded:
+        case consignment_actions_1.ConsignmentActionType.CreateConsignmentsFailed:
+            return tslib_1.__assign({}, statuses, { isCreating: false });
+        case consignment_actions_1.ConsignmentActionType.UpdateConsignmentRequested:
+            return tslib_1.__assign({}, statuses, { isUpdating: true });
+        case consignment_actions_1.ConsignmentActionType.UpdateConsignmentSucceeded:
+        case consignment_actions_1.ConsignmentActionType.UpdateConsignmentFailed:
+            return tslib_1.__assign({}, statuses, { isUpdating: false });
+        default:
+            return statuses;
+    }
+}
+
+
+/***/ }),
+/* 188 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var http_request_1 = __webpack_require__(11);
+var DEFAULT_PARAMS = {
+    include: [
+        'consignments.availableShippingOptions',
+        'cart.lineItems.physicalItems.options',
+        'cart.lineItems.digitalItems.options',
+        'customer',
+        'promotions.banners',
+    ].join(','),
+};
+var ConsignmentRequestSender = /** @class */ (function () {
+    function ConsignmentRequestSender(_requestSender) {
+        this._requestSender = _requestSender;
+    }
+    ConsignmentRequestSender.prototype.createConsignments = function (checkoutId, consignments, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/api/storefront/checkouts/" + checkoutId + "/consignments";
+        var headers = { Accept: http_request_1.ContentType.JsonV1 };
+        return this._requestSender.post(url, { body: consignments, params: DEFAULT_PARAMS, headers: headers, timeout: timeout });
+    };
+    ConsignmentRequestSender.prototype.updateConsignment = function (checkoutId, consignment, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var id = consignment.id, body = tslib_1.__rest(consignment, ["id"]);
+        var url = "/api/storefront/checkouts/" + checkoutId + "/consignments/" + id;
+        var headers = { Accept: http_request_1.ContentType.JsonV1 };
+        return this._requestSender.put(url, { params: DEFAULT_PARAMS, body: body, headers: headers, timeout: timeout });
+    };
+    return ConsignmentRequestSender;
+}());
+exports.default = ConsignmentRequestSender;
+
+
+/***/ }),
+/* 189 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var ShippingAddressSelector = /** @class */ (function () {
+    function ShippingAddressSelector(_consignments, _config) {
+        this._consignments = _consignments;
+        this._config = _config;
+    }
+    ShippingAddressSelector.prototype.getShippingAddress = function () {
+        var consignments = this._consignments.data;
+        var context = this._config.data && this._config.data.context;
+        if (!consignments || !consignments[0]) {
+            if (!context || !context.geoCountryCode) {
+                return;
+            }
+            return {
+                firstName: '',
+                lastName: '',
+                company: '',
+                address1: '',
+                address2: '',
+                city: '',
+                stateOrProvince: '',
+                stateOrProvinceCode: '',
+                postalCode: '',
+                country: '',
+                phone: '',
+                customFields: [],
+                countryCode: context.geoCountryCode,
+            };
+        }
+        return tslib_1.__assign({}, consignments[0].shippingAddress, { id: consignments[0].id });
+    };
+    ShippingAddressSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], ShippingAddressSelector);
+    return ShippingAddressSelector;
+}());
+exports.default = ShippingAddressSelector;
+
+
+/***/ }),
+/* 190 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var data_store_1 = __webpack_require__(2);
+var Observable_1 = __webpack_require__(5);
+var actionTypes = __webpack_require__(69);
+/**
+ * @todo Convert this file into TypeScript properly
+ * i.e.: Action<T>
+ */
+var ShippingCountryActionCreator = /** @class */ (function () {
+    function ShippingCountryActionCreator(_checkoutClient) {
+        this._checkoutClient = _checkoutClient;
+    }
+    ShippingCountryActionCreator.prototype.loadCountries = function (options) {
+        var _this = this;
+        return Observable_1.Observable.create(function (observer) {
+            observer.next(data_store_1.createAction(actionTypes.LOAD_SHIPPING_COUNTRIES_REQUESTED));
+            _this._checkoutClient.loadShippingCountries(options)
+                .then(function (response) {
+                observer.next(data_store_1.createAction(actionTypes.LOAD_SHIPPING_COUNTRIES_SUCCEEDED, response.body.data));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(actionTypes.LOAD_SHIPPING_COUNTRIES_FAILED, response));
+            });
+        });
+    };
+    return ShippingCountryActionCreator;
+}());
+exports.default = ShippingCountryActionCreator;
+
+
+/***/ }),
+/* 191 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var ShippingCountryRequestSender = /** @class */ (function () {
+    function ShippingCountryRequestSender(_requestSender, _config) {
+        this._requestSender = _requestSender;
+        this._config = _config;
+    }
+    ShippingCountryRequestSender.prototype.loadCountries = function (_a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = '/internalapi/v1/shipping/countries';
+        var headers = {
+            'Accept-Language': this._config.locale,
+        };
+        return this._requestSender.get(url, { headers: headers, timeout: timeout });
+    };
+    return ShippingCountryRequestSender;
+}());
+exports.default = ShippingCountryRequestSender;
+
+
+/***/ }),
+/* 192 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var ShippingCountrySelector = /** @class */ (function () {
+    function ShippingCountrySelector(_shippingCountries) {
+        this._shippingCountries = _shippingCountries;
+    }
+    ShippingCountrySelector.prototype.getShippingCountries = function () {
+        return this._shippingCountries.data;
+    };
+    ShippingCountrySelector.prototype.getLoadError = function () {
+        return this._shippingCountries.errors.loadError;
+    };
+    ShippingCountrySelector.prototype.isLoading = function () {
+        return !!this._shippingCountries.statuses.isLoading;
+    };
+    ShippingCountrySelector = tslib_1.__decorate([
+        selector_1.selector
+    ], ShippingCountrySelector);
+    return ShippingCountrySelector;
+}());
+exports.default = ShippingCountrySelector;
+
+
+/***/ }),
+/* 193 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var actionTypes = __webpack_require__(69);
+var DEFAULT_STATE = {
+    errors: {},
+    statuses: {},
+};
+/**
+ * @todo Convert this file into TypeScript properly
+ * i.e.: Action
+ */
+function shippingCountryReducer(state, action) {
+    if (state === void 0) { state = DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        errors: errorsReducer,
+        data: dataReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = shippingCountryReducer;
+function dataReducer(data, action) {
+    switch (action.type) {
+        case actionTypes.LOAD_SHIPPING_COUNTRIES_SUCCEEDED:
+            return action.payload || [];
+        default:
+            return data;
+    }
+}
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
+    switch (action.type) {
+        case actionTypes.LOAD_SHIPPING_COUNTRIES_REQUESTED:
+        case actionTypes.LOAD_SHIPPING_COUNTRIES_SUCCEEDED:
+            return tslib_1.__assign({}, errors, { loadError: undefined });
+        case actionTypes.LOAD_SHIPPING_COUNTRIES_FAILED:
+            return tslib_1.__assign({}, errors, { loadError: action.payload });
+        default:
+            return errors;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
+    switch (action.type) {
+        case actionTypes.LOAD_SHIPPING_COUNTRIES_REQUESTED:
+            return tslib_1.__assign({}, statuses, { isLoading: true });
+        case actionTypes.LOAD_SHIPPING_COUNTRIES_SUCCEEDED:
+        case actionTypes.LOAD_SHIPPING_COUNTRIES_FAILED:
+            return tslib_1.__assign({}, statuses, { isLoading: false });
+        default:
+            return statuses;
+    }
+}
+
+
+/***/ }),
+/* 194 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var ShippingOptionSelector = /** @class */ (function () {
+    function ShippingOptionSelector(_consignments) {
+        this._consignments = _consignments;
+    }
+    ShippingOptionSelector.prototype.getShippingOptions = function () {
+        var consignment = this._getConsignment();
+        return consignment && consignment.availableShippingOptions;
+    };
+    ShippingOptionSelector.prototype.getSelectedShippingOption = function () {
+        var consignment = this._getConsignment();
+        return consignment && consignment.selectedShippingOption;
+    };
+    ShippingOptionSelector.prototype.getLoadError = function () {
+        return this._consignments.errors.loadError;
+    };
+    ShippingOptionSelector.prototype.isLoading = function () {
+        return !!this._consignments.statuses.isLoading;
+    };
+    ShippingOptionSelector.prototype.getUpdateError = function () {
+        return this._consignments.errors.updateError;
+    };
+    ShippingOptionSelector.prototype.isUpdating = function () {
+        return !!this._consignments.statuses.isUpdating;
+    };
+    ShippingOptionSelector.prototype.getCreateError = function () {
+        return this._consignments.errors.createError;
+    };
+    ShippingOptionSelector.prototype.isCreating = function () {
+        return !!this._consignments.statuses.isCreating;
+    };
+    ShippingOptionSelector.prototype._getConsignment = function () {
+        if (!this._consignments.data) {
+            return;
+        }
+        return this._consignments.data[0];
+    };
+    ShippingOptionSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], ShippingOptionSelector);
+    return ShippingOptionSelector;
+}());
+exports.default = ShippingOptionSelector;
+
+
+/***/ }),
+/* 195 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var Observable_1 = __webpack_require__(5);
+var shipping_strategy_actions_1 = __webpack_require__(41);
+var ShippingStrategyActionCreator = /** @class */ (function () {
+    function ShippingStrategyActionCreator(_strategyRegistry) {
+        this._strategyRegistry = _strategyRegistry;
+    }
+    ShippingStrategyActionCreator.prototype.updateAddress = function (address, options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var payment = store.getState().payment.getPaymentId();
+            var methodId = options && options.methodId || payment && payment.providerId;
+            observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressRequested, undefined, { methodId: methodId }));
+            _this._strategyRegistry.get(methodId)
+                .updateAddress(address, tslib_1.__assign({}, options, { methodId: methodId }))
+                .then(function () {
+                observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressSucceeded, undefined, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressFailed, error, { methodId: methodId }));
+            });
+        }); };
+    };
+    ShippingStrategyActionCreator.prototype.selectOption = function (shippingOptionId, options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var payment = store.getState().payment.getPaymentId();
+            var methodId = options && options.methodId || payment && payment.providerId;
+            observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionRequested, undefined, { methodId: methodId }));
+            _this._strategyRegistry.get(methodId)
+                .selectOption(shippingOptionId, tslib_1.__assign({}, options, { methodId: methodId }))
+                .then(function () {
+                observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionSucceeded, undefined, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionFailed, error, { methodId: methodId }));
+            });
+        }); };
+    };
+    ShippingStrategyActionCreator.prototype.initialize = function (options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var payment = store.getState().payment.getPaymentId();
+            var methodId = options && options.methodId || payment && payment.providerId;
+            var mergedOptions = tslib_1.__assign({}, options, { methodId: methodId });
+            observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.InitializeRequested, undefined, { methodId: methodId }));
+            _this._strategyRegistry.get(methodId)
+                .initialize(mergedOptions)
+                .then(function () {
+                observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.InitializeSucceeded, undefined, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(shipping_strategy_actions_1.ShippingStrategyActionType.InitializeFailed, error, { methodId: methodId }));
+            });
+        }); };
+    };
+    ShippingStrategyActionCreator.prototype.deinitialize = function (options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var payment = store.getState().payment.getPaymentId();
+            var methodId = options && options.methodId || payment && payment.providerId;
+            observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeRequested, undefined, { methodId: methodId }));
+            _this._strategyRegistry.get(methodId)
+                .deinitialize(tslib_1.__assign({}, options, { methodId: methodId }))
+                .then(function () {
+                observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeSucceeded, undefined, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeFailed, error, { methodId: methodId }));
+            });
+        }); };
+    };
+    return ShippingStrategyActionCreator;
+}());
+exports.default = ShippingStrategyActionCreator;
+
+
+/***/ }),
+/* 196 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var ShippingStrategySelector = /** @class */ (function () {
+    function ShippingStrategySelector(_shippingStrategies) {
+        this._shippingStrategies = _shippingStrategies;
+    }
+    ShippingStrategySelector.prototype.getUpdateAddressError = function (methodId) {
+        if (methodId && this._shippingStrategies.errors.updateAddressMethodId !== methodId) {
+            return;
+        }
+        return this._shippingStrategies.errors.updateAddressError;
+    };
+    ShippingStrategySelector.prototype.getSelectOptionError = function (methodId) {
+        if (methodId && this._shippingStrategies.errors.selectOptionMethodId !== methodId) {
+            return;
+        }
+        return this._shippingStrategies.errors.selectOptionError;
+    };
+    ShippingStrategySelector.prototype.getInitializeError = function (methodId) {
+        if (methodId && this._shippingStrategies.errors.initializeMethodId !== methodId) {
+            return;
+        }
+        return this._shippingStrategies.errors.initializeError;
+    };
+    ShippingStrategySelector.prototype.isUpdatingAddress = function (methodId) {
+        if (methodId && this._shippingStrategies.statuses.updateAddressMethodId !== methodId) {
+            return false;
+        }
+        return !!this._shippingStrategies.statuses.isUpdatingAddress;
+    };
+    ShippingStrategySelector.prototype.isSelectingOption = function (methodId) {
+        if (methodId && this._shippingStrategies.statuses.selectOptionMethodId !== methodId) {
+            return false;
+        }
+        return !!this._shippingStrategies.statuses.isSelectingOption;
+    };
+    ShippingStrategySelector.prototype.isInitializing = function (methodId) {
+        if (methodId && this._shippingStrategies.statuses.initializeMethodId !== methodId) {
+            return false;
+        }
+        return !!this._shippingStrategies.statuses.isInitializing;
+    };
+    ShippingStrategySelector = tslib_1.__decorate([
+        selector_1.selector
+    ], ShippingStrategySelector);
+    return ShippingStrategySelector;
+}());
+exports.default = ShippingStrategySelector;
+
+
+/***/ }),
+/* 197 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var shipping_strategy_actions_1 = __webpack_require__(41);
+var shipping_strategy_state_1 = __webpack_require__(198);
+function shippingStrategyReducer(state, action) {
+    if (state === void 0) { state = shipping_strategy_state_1.DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        errors: errorsReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = shippingStrategyReducer;
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = shipping_strategy_state_1.DEFAULT_STATE.errors; }
+    switch (action.type) {
+        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeRequested:
+        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeSucceeded:
+            return tslib_1.__assign({}, errors, { initializeError: undefined, initializeMethodId: undefined });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeFailed:
+            return tslib_1.__assign({}, errors, { initializeError: action.payload, initializeMethodId: action.meta && action.meta.methodId });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeRequested:
+        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeSucceeded:
+            return tslib_1.__assign({}, errors, { deinitializeError: undefined, deinitializeMethodId: undefined });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeFailed:
+            return tslib_1.__assign({}, errors, { deinitializeError: action.payload, deinitializeMethodId: action.meta && action.meta.methodId });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressRequested:
+        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressSucceeded:
+            return tslib_1.__assign({}, errors, { updateAddressError: undefined, updateAddressMethodId: undefined });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressFailed:
+            return tslib_1.__assign({}, errors, { updateAddressError: action.payload, updateAddressMethodId: action.meta && action.meta.methodId });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionRequested:
+        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionSucceeded:
+            return tslib_1.__assign({}, errors, { selectOptionError: undefined, selectOptionMethodId: undefined });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionFailed:
+            return tslib_1.__assign({}, errors, { selectOptionError: action.payload, selectOptionMethodId: action.meta && action.meta.methodId });
+        default:
+            return errors;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = shipping_strategy_state_1.DEFAULT_STATE.statuses; }
+    switch (action.type) {
+        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeRequested:
+            return tslib_1.__assign({}, statuses, { isInitializing: true, initializeMethodId: action.meta && action.meta.methodId });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeFailed:
+        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeSucceeded:
+            return tslib_1.__assign({}, statuses, { isInitializing: false, initializeMethodId: undefined });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeRequested:
+            return tslib_1.__assign({}, statuses, { isDeinitializing: true, deinitializeMethodId: action.meta && action.meta.methodId });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeFailed:
+        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeSucceeded:
+            return tslib_1.__assign({}, statuses, { isDeinitializing: false, deinitializeMethodId: undefined });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressRequested:
+            return tslib_1.__assign({}, statuses, { isUpdatingAddress: true, updateAddressMethodId: action.meta && action.meta.methodId });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressFailed:
+        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressSucceeded:
+            return tslib_1.__assign({}, statuses, { isUpdatingAddress: false, updateAddressMethodId: undefined });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionRequested:
+            return tslib_1.__assign({}, statuses, { isSelectingOption: true, selectOptionMethodId: action.meta && action.meta.methodId });
+        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionFailed:
+        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionSucceeded:
+            return tslib_1.__assign({}, statuses, { isSelectingOption: false, selectOptionMethodId: undefined });
+        default:
+            return statuses;
+    }
+}
+
+
+/***/ }),
+/* 198 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.DEFAULT_STATE = {
+    errors: {},
+    statuses: {},
+};
+
+
+/***/ }),
+/* 199 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var map_to_internal_shipping_option_1 = __webpack_require__(70);
+function mapToInternalShippingOptions(consignments) {
+    return consignments.reduce(function (result, consignment) {
+        var shippingOptions;
+        if (consignment.availableShippingOptions && consignment.availableShippingOptions.length) {
+            shippingOptions = consignment.availableShippingOptions;
+        }
+        else if (consignment.selectedShippingOption) {
+            shippingOptions = [consignment.selectedShippingOption];
+        }
+        return tslib_1.__assign({}, result, (_a = {}, _a[consignment.id] = (shippingOptions || []).map(function (option) {
+            var selectedOptionId = consignment.selectedShippingOption && consignment.selectedShippingOption.id;
+            return map_to_internal_shipping_option_1.default(option, option.id === selectedOptionId);
+        }), _a));
+        var _a;
+    }, {});
+}
+exports.default = mapToInternalShippingOptions;
+
+
+/***/ }),
+/* 200 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var afterpay_payment_strategy_1 = __webpack_require__(201);
+exports.AfterpayPaymentStrategy = afterpay_payment_strategy_1.default;
+var amazon_pay_payment_strategy_1 = __webpack_require__(202);
+exports.AmazonPayPaymentStrategy = amazon_pay_payment_strategy_1.default;
+var credit_card_payment_strategy_1 = __webpack_require__(76);
+exports.CreditCardPaymentStrategy = credit_card_payment_strategy_1.default;
+var klarna_payment_strategy_1 = __webpack_require__(203);
+exports.KlarnaPaymentStrategy = klarna_payment_strategy_1.default;
+var legacy_payment_strategy_1 = __webpack_require__(204);
+exports.LegacyPaymentStrategy = legacy_payment_strategy_1.default;
+var no_payment_data_required_strategy_1 = __webpack_require__(205);
+exports.NoPaymentDataRequiredPaymentStrategy = no_payment_data_required_strategy_1.default;
+var offline_payment_strategy_1 = __webpack_require__(206);
+exports.OfflinePaymentStrategy = offline_payment_strategy_1.default;
+var offsite_payment_strategy_1 = __webpack_require__(207);
+exports.OffsitePaymentStrategy = offsite_payment_strategy_1.default;
+var payment_strategy_1 = __webpack_require__(6);
+exports.PaymentStrategy = payment_strategy_1.default;
+var paypal_express_payment_strategy_1 = __webpack_require__(208);
+exports.PaypalExpressPaymentStrategy = paypal_express_payment_strategy_1.default;
+var paypal_pro_payment_strategy_1 = __webpack_require__(209);
+exports.PaypalProPaymentStrategy = paypal_pro_payment_strategy_1.default;
+var sage_pay_payment_strategy_1 = __webpack_require__(210);
+exports.SagePayPaymentStrategy = sage_pay_payment_strategy_1.default;
+var wepay_payment_strategy_1 = __webpack_require__(211);
+exports.WepayPaymentStrategy = wepay_payment_strategy_1.default;
+var braintree_1 = __webpack_require__(39);
+exports.BraintreeCreditCardPaymentStrategy = braintree_1.BraintreeCreditCardPaymentStrategy;
+exports.BraintreePaypalPaymentStrategy = braintree_1.BraintreePaypalPaymentStrategy;
+exports.BraintreeVisaCheckoutPaymentStrategy = braintree_1.BraintreeVisaCheckoutPaymentStrategy;
+var square_1 = __webpack_require__(77);
+exports.SquarePaymentStrategy = square_1.SquarePaymentStrategy;
+
+
+/***/ }),
+/* 201 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var errors_2 = __webpack_require__(12);
+var payment_strategy_1 = __webpack_require__(6);
+var AfterpayPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(AfterpayPaymentStrategy, _super);
+    function AfterpayPaymentStrategy(store, _checkoutValidator, _orderActionCreator, _paymentActionCreator, _paymentMethodActionCreator, _remoteCheckoutActionCreator, _afterpayScriptLoader) {
+        var _this = _super.call(this, store) || this;
+        _this._checkoutValidator = _checkoutValidator;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._paymentActionCreator = _paymentActionCreator;
+        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
+        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
+        _this._afterpayScriptLoader = _afterpayScriptLoader;
+        return _this;
+    }
+    AfterpayPaymentStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        if (this._isInitialized) {
+            return _super.prototype.initialize.call(this, options);
+        }
+        var state = this._store.getState();
+        var paymentMethod = state.paymentMethods.getPaymentMethod(options.methodId, options.gatewayId);
+        var config = state.config.getStoreConfig();
+        var storeCountryName = config ? config.storeProfile.storeCountry : '';
+        if (!paymentMethod) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+        }
+        return this._afterpayScriptLoader.load(paymentMethod, this._mapCountryToISO2(storeCountryName))
+            .then(function (afterpaySdk) {
+            _this._afterpaySdk = afterpaySdk;
+        })
+            .then(function () { return _super.prototype.initialize.call(_this, options); });
+    };
+    AfterpayPaymentStrategy.prototype.deinitialize = function (options) {
+        if (!this._isInitialized) {
+            return _super.prototype.deinitialize.call(this, options);
+        }
+        if (this._afterpaySdk) {
+            this._afterpaySdk = undefined;
+        }
+        return _super.prototype.deinitialize.call(this, options);
+    };
+    AfterpayPaymentStrategy.prototype.execute = function (payload, options) {
+        var _this = this;
+        var paymentId = payload.payment && payload.payment.gatewayId;
+        if (!paymentId) {
+            throw new errors_2.PaymentArgumentInvalidError(['payment.gatewayId']);
+        }
+        var useStoreCredit = !!payload.useStoreCredit;
+        var customerMessage = payload.customerMessage ? payload.customerMessage : '';
+        var state = this._store.getState();
+        var config = state.config.getStoreConfig();
+        var storeCountryName = config ? config.storeProfile.storeCountry : '';
+        return this._store.dispatch(this._remoteCheckoutActionCreator.initializePayment(paymentId, { useStoreCredit: useStoreCredit, customerMessage: customerMessage }))
+            .then(function (state) { return _this._checkoutValidator.validate(state.checkout.getCheckout(), options); })
+            .then(function () { return _this._store.dispatch(_this._paymentMethodActionCreator.loadPaymentMethod(paymentId, options)); })
+            .then(function (state) { return _this._displayModal(storeCountryName, state.paymentMethods.getPaymentMethod(paymentId)); })
+            // Afterpay will handle the rest of the flow so return a promise that doesn't really resolve
+            .then(function () { return new Promise(function () { }); });
+    };
+    AfterpayPaymentStrategy.prototype.finalize = function (options) {
+        var _this = this;
+        return this._store.dispatch(this._remoteCheckoutActionCreator.loadSettings(options.methodId))
+            .then(function (state) {
+            var payment = state.payment.getPaymentId();
+            var config = state.config.getContextConfig();
+            var afterpay = state.remoteCheckout.getCheckout('afterpay');
+            if (!payment) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+            }
+            if (!config || !config.payment.token) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckoutConfig);
+            }
+            if (!afterpay || !afterpay.settings) {
+                throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+            }
+            var orderPayload = {
+                useStoreCredit: afterpay.settings.useStoreCredit,
+                customerMessage: afterpay.settings.customerMessage,
+            };
+            var paymentPayload = {
+                methodId: payment.providerId,
+                paymentData: { nonce: config.payment.token },
+            };
+            return _this._store.dispatch(_this._orderActionCreator.submitOrder(orderPayload, options))
+                .then(function () { return _this._store.dispatch(_this._paymentActionCreator.submitPayment(paymentPayload)); });
+        });
+    };
+    AfterpayPaymentStrategy.prototype._displayModal = function (countryName, paymentMethod) {
+        if (!this._afterpaySdk || !paymentMethod || !paymentMethod.clientToken) {
+            throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+        }
+        this._afterpaySdk.initialize({ countryCode: this._mapCountryToISO2(countryName) });
+        this._afterpaySdk.display({ token: paymentMethod.clientToken });
+    };
+    AfterpayPaymentStrategy.prototype._mapCountryToISO2 = function (countryName) {
+        switch (countryName) {
+            case 'Australia':
+                return 'AU';
+            case 'New Zealand':
+                return 'NZ';
+            case 'United States':
+                return 'US';
+            default:
+                return 'AU';
+        }
+    };
+    return AfterpayPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = AfterpayPaymentStrategy;
+
+
+/***/ }),
+/* 202 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var lodash_1 = __webpack_require__(4);
+var address_1 = __webpack_require__(15);
+var errors_1 = __webpack_require__(1);
+var errors_2 = __webpack_require__(68);
+var payment_strategy_1 = __webpack_require__(6);
+var AmazonPayPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(AmazonPayPaymentStrategy, _super);
+    function AmazonPayPaymentStrategy(store, _orderActionCreator, _billingAddressActionCreator, _remoteCheckoutActionCreator, _scriptLoader) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._billingAddressActionCreator = _billingAddressActionCreator;
+        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
+        _this._scriptLoader = _scriptLoader;
+        _this._window = window;
+        return _this;
+    }
+    AmazonPayPaymentStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        if (this._isInitialized) {
+            return _super.prototype.initialize.call(this, options);
+        }
+        var amazonOptions = options.amazon, methodId = options.methodId;
+        var state = this._store.getState();
+        var paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
+        if (!amazonOptions) {
+            throw new errors_1.InvalidArgumentError('Unable to initialize payment because "options.amazon" argument is not provided.');
+        }
+        if (!paymentMethod) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+        }
+        this._walletOptions = amazonOptions;
+        this._paymentMethod = paymentMethod;
+        return new Promise(function (resolve, reject) {
+            var onReady = function () {
+                _this._createWallet(amazonOptions)
+                    .then(resolve)
+                    .catch(reject);
+            };
+            _this._scriptLoader.loadWidget(paymentMethod, onReady)
+                .catch(reject);
+        })
+            .then(function () { return _super.prototype.initialize.call(_this, options); });
+    };
+    AmazonPayPaymentStrategy.prototype.deinitialize = function (options) {
+        if (!this._isInitialized) {
+            return _super.prototype.deinitialize.call(this, options);
+        }
+        this._walletOptions = undefined;
+        return _super.prototype.deinitialize.call(this, options);
+    };
+    AmazonPayPaymentStrategy.prototype.execute = function (payload, options) {
+        var _this = this;
+        var referenceId = this._getOrderReferenceId();
+        if (!referenceId) {
+            throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+        }
+        if (!payload.payment) {
+            throw new errors_1.InvalidArgumentError('Unable to proceed because "payload.payment.methodId" argument is not provided.');
+        }
+        var _a = payload.payment, paymentData = _a.paymentData, paymentPayload = tslib_1.__rest(_a, ["paymentData"]), _b = payload.useStoreCredit, useStoreCredit = _b === void 0 ? false : _b;
+        return this._store.dispatch(this._remoteCheckoutActionCreator.initializePayment(paymentPayload.methodId, { referenceId: referenceId, useStoreCredit: useStoreCredit }))
+            .then(function () { return _this._store.dispatch(_this._orderActionCreator.submitOrder(tslib_1.__assign({}, payload, { payment: paymentPayload }), options)); })
+            .catch(function (error) {
+            if (error instanceof errors_1.RequestError && error.body.type === 'provider_widget_error' && _this._walletOptions) {
+                return _this._createWallet(_this._walletOptions)
+                    .then(function () { return Promise.reject(error); });
+            }
+            return Promise.reject(error);
+        });
+    };
+    AmazonPayPaymentStrategy.prototype._getMerchantId = function () {
+        return this._paymentMethod && this._paymentMethod.config.merchantId;
+    };
+    AmazonPayPaymentStrategy.prototype._getOrderReferenceId = function () {
+        var state = this._store.getState();
+        var amazon = state.remoteCheckout.getCheckout('amazon');
+        return amazon ? amazon.referenceId : undefined;
+    };
+    AmazonPayPaymentStrategy.prototype._createWallet = function (options) {
+        var _this = this;
+        return new Promise(function (resolve, reject) {
+            var container = options.container, _a = options.onError, onError = _a === void 0 ? lodash_1.noop : _a, _b = options.onPaymentSelect, onPaymentSelect = _b === void 0 ? lodash_1.noop : _b, _c = options.onReady, onReady = _c === void 0 ? lodash_1.noop : _c;
+            var referenceId = _this._getOrderReferenceId();
+            var merchantId = _this._getMerchantId();
+            if (!document.getElementById(container)) {
+                return reject(new errors_1.InvalidArgumentError('Unable to create AmazonPay Wallet widget without valid container ID.'));
+            }
+            if (!_this._window.OffAmazonPayments) {
+                return reject(new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized));
+            }
+            if (!merchantId) {
+                return reject(new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod));
+            }
+            var walletOptions = {
+                design: { designMode: 'responsive' },
+                scope: 'payments:billing_address payments:shipping_address payments:widget profile',
+                sellerId: merchantId,
+                onError: function (error) {
+                    reject(error);
+                    onError(error);
+                },
+                onPaymentSelect: function (orderReference) {
+                    _this._synchronizeBillingAddress()
+                        .then(function () { return onPaymentSelect(orderReference); })
+                        .catch(onError);
+                },
+                onReady: function (orderReference) {
+                    resolve();
+                    onReady(orderReference);
+                },
+            };
+            if (referenceId) {
+                walletOptions.amazonOrderReferenceId = referenceId;
+            }
+            else {
+                walletOptions.onOrderReferenceCreate = function (orderReference) {
+                    if (!_this._paymentMethod) {
+                        throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+                    }
+                    _this._store.dispatch(_this._remoteCheckoutActionCreator.updateCheckout(_this._paymentMethod.id, {
+                        referenceId: orderReference.getAmazonOrderReferenceId(),
+                    }));
+                };
+            }
+            var widget = new _this._window.OffAmazonPayments.Widgets.Wallet(walletOptions);
+            widget.bind(container);
+            return widget;
+        });
+    };
+    AmazonPayPaymentStrategy.prototype._synchronizeBillingAddress = function () {
+        var _this = this;
+        var referenceId = this._getOrderReferenceId();
+        var methodId = this._paymentMethod && this._paymentMethod.id;
+        if (!methodId || !referenceId) {
+            throw new errors_2.RemoteCheckoutSynchronizationError();
+        }
+        return this._store.dispatch(this._remoteCheckoutActionCreator.initializeBilling(methodId, { referenceId: referenceId }))
+            .then(function (state) {
+            var amazon = state.remoteCheckout.getCheckout('amazon');
+            var remoteAddress = amazon && amazon.billing && amazon.billing.address;
+            var billingAddress = state.billingAddress.getBillingAddress();
+            var internalBillingAddress = billingAddress && address_1.mapToInternalAddress(billingAddress);
+            if (remoteAddress === false) {
+                throw new errors_2.RemoteCheckoutSynchronizationError();
+            }
+            if (!remoteAddress || address_1.isAddressEqual(remoteAddress, internalBillingAddress || {})) {
+                return _this._store.getState();
+            }
+            return _this._store.dispatch(_this._billingAddressActionCreator.updateAddress(address_1.mapFromInternalAddress(remoteAddress)));
+        });
+    };
+    return AmazonPayPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = AmazonPayPaymentStrategy;
+
+
+/***/ }),
+/* 203 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var payment_strategy_1 = __webpack_require__(6);
+var KlarnaPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(KlarnaPaymentStrategy, _super);
+    function KlarnaPaymentStrategy(store, _orderActionCreator, _paymentMethodActionCreator, _remoteCheckoutActionCreator, _klarnaScriptLoader) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
+        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
+        _this._klarnaScriptLoader = _klarnaScriptLoader;
+        return _this;
+    }
+    KlarnaPaymentStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        return this._klarnaScriptLoader.load()
+            .then(function (klarnaCredit) { _this._klarnaCredit = klarnaCredit; })
+            .then(function () {
+            _this._unsubscribe = _this._store.subscribe(function () { return _this._loadWidget(options); }, function (state) {
+                var checkout = state.checkout.getCheckout();
+                return checkout && checkout.grandTotal;
+            });
+            return _this._loadWidget(options);
+        })
+            .then(function () { return _super.prototype.initialize.call(_this, options); });
+    };
+    KlarnaPaymentStrategy.prototype.deinitialize = function (options) {
+        if (this._unsubscribe) {
+            this._unsubscribe();
+        }
+        return _super.prototype.deinitialize.call(this, options);
+    };
+    KlarnaPaymentStrategy.prototype.execute = function (payload, options) {
+        var _this = this;
+        if (!payload.payment) {
+            throw new errors_1.InvalidArgumentError('Unable to proceed because "payload.payment" argument is not provided.');
+        }
+        var _a = payload.payment, paymentData = _a.paymentData, paymentPayload = tslib_1.__rest(_a, ["paymentData"]);
+        return this._authorize()
+            .then(function (_a) {
+            var authorizationToken = _a.authorization_token;
+            return _this._store.dispatch(_this._remoteCheckoutActionCreator.initializePayment(paymentPayload.methodId, { authorizationToken: authorizationToken }));
+        })
+            .then(function () { return _this._store.dispatch(_this._orderActionCreator.submitOrder(tslib_1.__assign({}, payload, { payment: paymentPayload, 
+            // Note: API currently doesn't support using Store Credit with Klarna.
+            // To prevent deducting customer's store credit, set it as false.
+            useStoreCredit: false }), options)); });
+    };
+    KlarnaPaymentStrategy.prototype._loadWidget = function (options) {
+        var _this = this;
+        if (!options.klarna) {
+            throw new errors_1.InvalidArgumentError('Unable to load widget because "options.klarna" argument is not provided.');
+        }
+        var methodId = options.methodId, _a = options.klarna, container = _a.container, onLoad = _a.onLoad;
+        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
+            .then(function (state) { return new Promise(function (resolve, reject) {
+            var paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
+            if (!paymentMethod) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+            }
+            if (!_this._klarnaCredit || !paymentMethod.clientToken) {
+                throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+            }
+            _this._klarnaCredit.init({ client_token: paymentMethod.clientToken });
+            _this._klarnaCredit.load({ container: container }, function (response) {
+                if (onLoad) {
+                    onLoad(response);
+                }
+                if (!response.show_form) {
+                    reject(response);
+                }
+                else {
+                    resolve(response);
+                }
+            });
+        }); });
+    };
+    KlarnaPaymentStrategy.prototype._authorize = function () {
+        var _this = this;
+        return new Promise(function (resolve, reject) {
+            if (!_this._klarnaCredit) {
+                throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+            }
+            _this._klarnaCredit.authorize({}, function (res) {
+                if (!res.approved) {
+                    reject(res);
+                }
+                else {
+                    resolve(res);
+                }
+            });
+        });
+    };
+    return KlarnaPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = KlarnaPaymentStrategy;
+
+
+/***/ }),
+/* 204 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var payment_strategy_1 = __webpack_require__(6);
+var LegacyPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(LegacyPaymentStrategy, _super);
+    function LegacyPaymentStrategy(store, _orderActionCreator) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        return _this;
+    }
+    LegacyPaymentStrategy.prototype.execute = function (payload, options) {
+        return this._store.dispatch(this._orderActionCreator.submitOrder(payload, options));
+    };
+    return LegacyPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = LegacyPaymentStrategy;
+
+
+/***/ }),
+/* 205 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var lodash_1 = __webpack_require__(4);
+var payment_strategy_1 = __webpack_require__(6);
+var NoPaymentDataRequiredPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(NoPaymentDataRequiredPaymentStrategy, _super);
+    function NoPaymentDataRequiredPaymentStrategy(store, _orderActionCreator) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        return _this;
+    }
+    NoPaymentDataRequiredPaymentStrategy.prototype.execute = function (orderRequest, options) {
+        return this._store.dispatch(this._orderActionCreator.submitOrder(lodash_1.omit(orderRequest, 'payment'), options));
+    };
+    return NoPaymentDataRequiredPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = NoPaymentDataRequiredPaymentStrategy;
+
+
+/***/ }),
+/* 206 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var payment_strategy_1 = __webpack_require__(6);
+var OfflinePaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(OfflinePaymentStrategy, _super);
+    function OfflinePaymentStrategy(store, _orderActionCreator) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        return _this;
+    }
+    OfflinePaymentStrategy.prototype.execute = function (payload, options) {
+        var action = this._orderActionCreator.submitOrder(tslib_1.__assign({}, payload, { payment: payload.payment ? { methodId: payload.payment.methodId } : undefined }), options);
+        return this._store.dispatch(action);
+    };
+    return OfflinePaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = OfflinePaymentStrategy;
+
+
+/***/ }),
+/* 207 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(12);
+var paymentStatusTypes = __webpack_require__(20);
+var payment_strategy_1 = __webpack_require__(6);
+var OffsitePaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(OffsitePaymentStrategy, _super);
+    function OffsitePaymentStrategy(store, _orderActionCreator, _paymentActionCreator) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._paymentActionCreator = _paymentActionCreator;
+        return _this;
+    }
+    OffsitePaymentStrategy.prototype.execute = function (payload, options) {
+        var _this = this;
+        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
+        var paymentData = payment && payment.paymentData;
+        var orderPayload = payment && payment.gatewayId === 'adyen' ? payload : order;
+        if (!payment || !paymentData) {
+            throw new errors_1.PaymentArgumentInvalidError(['payment.paymentData']);
+        }
+        return this._store.dispatch(this._orderActionCreator.submitOrder(orderPayload, options))
+            .then(function () {
+            return _this._store.dispatch(_this._paymentActionCreator.initializeOffsitePayment(tslib_1.__assign({}, payment, { paymentData: paymentData })));
+        });
+    };
+    OffsitePaymentStrategy.prototype.finalize = function (options) {
+        var state = this._store.getState();
+        var order = state.order.getOrder();
+        var status = state.payment.getPaymentStatus();
+        if (order && (status === paymentStatusTypes.ACKNOWLEDGE || status === paymentStatusTypes.FINALIZE)) {
+            return this._store.dispatch(this._orderActionCreator.finalizeOrder(order.orderId, options));
+        }
+        return _super.prototype.finalize.call(this);
+    };
+    return OffsitePaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = OffsitePaymentStrategy;
+
+
+/***/ }),
+/* 208 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var paymentStatusTypes = __webpack_require__(20);
+var payment_strategy_1 = __webpack_require__(6);
+/**
+ * @todo Convert this file into TypeScript properly
+ */
+var PaypalExpressPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(PaypalExpressPaymentStrategy, _super);
+    function PaypalExpressPaymentStrategy(store, _orderActionCreator, _scriptLoader) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._scriptLoader = _scriptLoader;
+        return _this;
+    }
+    PaypalExpressPaymentStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        var state = this._store.getState();
+        this._paymentMethod = state.paymentMethods.getPaymentMethod(options.methodId);
+        if (!this._isInContextEnabled() || this._isInitialized) {
+            return _super.prototype.initialize.call(this, options);
+        }
+        return this._scriptLoader.loadScript('//www.paypalobjects.com/api/checkout.min.js')
+            .then(function () {
+            _this._paypalSdk = window.paypal;
+            if (!_this._paymentMethod || !_this._paymentMethod.config.merchantId) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+            }
+            _this._paypalSdk.checkout.setup(_this._paymentMethod.config.merchantId, {
+                button: 'paypal-button',
+                environment: _this._paymentMethod.config.testMode ? 'sandbox' : 'production',
+            });
+        })
+            .then(function () { return _super.prototype.initialize.call(_this, options); });
+    };
+    PaypalExpressPaymentStrategy.prototype.deinitialize = function () {
+        if (!this._isInitialized) {
+            return _super.prototype.deinitialize.call(this);
+        }
+        if (this._isInContextEnabled() && this._paypalSdk) {
+            this._paypalSdk.checkout.closeFlow();
+            this._paypalSdk = null;
+        }
+        return _super.prototype.deinitialize.call(this);
+    };
+    PaypalExpressPaymentStrategy.prototype.execute = function (payload, options) {
+        var _this = this;
+        if (this._isAcknowledgedOrFinalized()) {
+            return this._store.dispatch(this._orderActionCreator.submitOrder(payload, options));
+        }
+        if (!this._isInContextEnabled()) {
+            return this._store.dispatch(this._orderActionCreator.submitOrder(payload, options))
+                .then(function (state) {
+                var redirectUrl = state.payment.getPaymentRedirectUrl();
+                if (redirectUrl) {
+                    window.location.assign(redirectUrl);
+                }
+                // We need to hold execution so the consumer does not redirect us somewhere else
+                return new Promise(function () { });
+            });
+        }
+        this._paypalSdk.checkout.initXO();
+        return this._store.dispatch(this._orderActionCreator.submitOrder(payload, options))
+            .then(function (state) {
+            var redirectUrl = state.payment.getPaymentRedirectUrl();
+            if (redirectUrl) {
+                _this._paypalSdk.checkout.startFlow(redirectUrl);
+            }
+            // We need to hold execution so the consumer does not redirect us somewhere else
+            return new Promise(function () { });
+        })
+            .catch(function (error) {
+            _this._paypalSdk.checkout.closeFlow();
+            return Promise.reject(error);
+        });
+    };
+    PaypalExpressPaymentStrategy.prototype.finalize = function (options) {
+        var state = this._store.getState();
+        var order = state.order.getOrder();
+        if (order && this._isAcknowledgedOrFinalized()) {
+            return this._store.dispatch(this._orderActionCreator.finalizeOrder(order.orderId, options));
+        }
+        return _super.prototype.finalize.call(this);
+    };
+    PaypalExpressPaymentStrategy.prototype._isAcknowledgedOrFinalized = function () {
+        var state = this._store.getState();
+        return state.payment.getPaymentStatus() === paymentStatusTypes.ACKNOWLEDGE
+            || state.payment.getPaymentStatus() === paymentStatusTypes.FINALIZE;
+    };
+    PaypalExpressPaymentStrategy.prototype._isInContextEnabled = function () {
+        return !!(this._paymentMethod && this._paymentMethod.config.merchantId);
+    };
+    return PaypalExpressPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = PaypalExpressPaymentStrategy;
+
+
+/***/ }),
+/* 209 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(12);
+var paymentStatusTypes = __webpack_require__(20);
+var payment_strategy_1 = __webpack_require__(6);
+var PaypalProPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(PaypalProPaymentStrategy, _super);
+    function PaypalProPaymentStrategy(store, _orderActionCreator, _paymentActionCreator) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._paymentActionCreator = _paymentActionCreator;
+        return _this;
+    }
+    PaypalProPaymentStrategy.prototype.execute = function (payload, options) {
+        var _this = this;
+        if (this._isPaymentAcknowledged()) {
+            return this._store.dispatch(this._orderActionCreator.submitOrder(tslib_1.__assign({}, payload, { payment: payload.payment ? { methodId: payload.payment.methodId } : undefined }), options));
+        }
+        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
+        var paymentData = payment && payment.paymentData;
+        if (!payment || !paymentData) {
+            throw new errors_1.PaymentArgumentInvalidError(['payment.paymentData']);
+        }
+        return this._store.dispatch(this._orderActionCreator.submitOrder(order, options))
+            .then(function () {
+            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(tslib_1.__assign({}, payment, { paymentData: paymentData })));
+        });
+    };
+    PaypalProPaymentStrategy.prototype._isPaymentAcknowledged = function () {
+        var state = this._store.getState();
+        return state.payment.getPaymentStatus() === paymentStatusTypes.ACKNOWLEDGE;
+    };
+    return PaypalProPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = PaypalProPaymentStrategy;
+
+
+/***/ }),
+/* 210 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var lodash_1 = __webpack_require__(4);
+var errors_1 = __webpack_require__(1);
+var errors_2 = __webpack_require__(12);
+var paymentStatusTypes = __webpack_require__(20);
+var payment_strategy_1 = __webpack_require__(6);
+var SagePayPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(SagePayPaymentStrategy, _super);
+    function SagePayPaymentStrategy(store, _orderActionCreator, _paymentActionCreator, _formPoster) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._paymentActionCreator = _paymentActionCreator;
+        _this._formPoster = _formPoster;
+        return _this;
+    }
+    SagePayPaymentStrategy.prototype.execute = function (payload, options) {
+        var _this = this;
+        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
+        var paymentData = payment && payment.paymentData;
+        if (!payment || !paymentData) {
+            throw new errors_2.PaymentArgumentInvalidError(['payment.paymentData']);
+        }
+        return this._store.dispatch(this._orderActionCreator.submitOrder(order, options))
+            .then(function () {
+            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(tslib_1.__assign({}, payment, { paymentData: paymentData })));
+        })
+            .catch(function (error) {
+            if (!(error instanceof errors_1.RequestError) || !lodash_1.some(error.body.errors, { code: 'three_d_secure_required' })) {
+                return Promise.reject(error);
+            }
+            return new Promise(function () {
+                _this._formPoster.postForm(error.body.three_ds_result.acs_url, {
+                    PaReq: error.body.three_ds_result.payer_auth_request,
+                    TermUrl: error.body.three_ds_result.callback_url,
+                    MD: error.body.three_ds_result.merchant_data,
+                });
+            });
+        });
+    };
+    SagePayPaymentStrategy.prototype.finalize = function (options) {
+        var state = this._store.getState();
+        var order = state.order.getOrder();
+        if (order && state.payment.getPaymentStatus() === paymentStatusTypes.FINALIZE) {
+            return this._store.dispatch(this._orderActionCreator.finalizeOrder(order.orderId, options));
+        }
+        return _super.prototype.finalize.call(this);
+    };
+    return SagePayPaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = SagePayPaymentStrategy;
+
+
+/***/ }),
+/* 211 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var lodash_1 = __webpack_require__(4);
+var credit_card_payment_strategy_1 = __webpack_require__(76);
+var WepayPaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(WepayPaymentStrategy, _super);
+    function WepayPaymentStrategy(store, orderActionCreator, paymentActionCreator, _wepayRiskClient) {
+        var _this = _super.call(this, store, orderActionCreator, paymentActionCreator) || this;
+        _this._wepayRiskClient = _wepayRiskClient;
+        return _this;
+    }
+    WepayPaymentStrategy.prototype.initialize = function (options) {
+        this._wepayRiskClient.initialize();
+        return _super.prototype.initialize.call(this, options);
+    };
+    WepayPaymentStrategy.prototype.execute = function (payload, options) {
+        var token = this._wepayRiskClient.getRiskToken();
+        var payloadWithToken = lodash_1.merge({}, payload, {
+            payment: {
+                paymentData: {
+                    extraData: {
+                        riskToken: token,
+                    },
+                },
+            },
+        });
+        return _super.prototype.execute.call(this, payloadWithToken, options);
+    };
+    return WepayPaymentStrategy;
+}(credit_card_payment_strategy_1.default));
+exports.default = WepayPaymentStrategy;
+
+
+/***/ }),
+/* 212 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var errors_1 = __webpack_require__(1);
+var payment_strategy_1 = __webpack_require__(6);
+var SquarePaymentStrategy = /** @class */ (function (_super) {
+    tslib_1.__extends(SquarePaymentStrategy, _super);
+    function SquarePaymentStrategy(store, _orderActionCreator, _paymentActionCreator, _scriptLoader) {
+        var _this = _super.call(this, store) || this;
+        _this._orderActionCreator = _orderActionCreator;
+        _this._paymentActionCreator = _paymentActionCreator;
+        _this._scriptLoader = _scriptLoader;
+        return _this;
+    }
+    SquarePaymentStrategy.prototype.initialize = function (options) {
+        var _this = this;
+        return this._scriptLoader.load()
+            .then(function (createSquareForm) {
+            return new Promise(function (resolve, reject) {
+                _this._paymentForm = createSquareForm(_this._getFormOptions(options, { resolve: resolve, reject: reject }));
+                _this._paymentForm.build();
+            });
+        })
+            .then(function () { return _super.prototype.initialize.call(_this, options); });
+    };
+    SquarePaymentStrategy.prototype.execute = function (payload, options) {
+        var _this = this;
+        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
+        if (!payment || !payment.methodId) {
+            throw new errors_1.InvalidArgumentError('Unable to submit payment because "payload.payment.methodId" argument is not provided.');
+        }
+        var paymentName = payment.methodId;
+        return new Promise(function (resolve, reject) {
+            if (!_this._paymentForm) {
+                throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+            }
+            if (_this._deferredRequestNonce) {
+                _this._deferredRequestNonce.reject(new errors_1.TimeoutError());
+            }
+            _this._deferredRequestNonce = { resolve: resolve, reject: reject };
+            _this._paymentForm.requestCardNonce();
+        })
+            .then(function (paymentData) {
+            var paymentPayload = {
+                methodId: paymentName,
+                paymentData: paymentData,
+            };
+            return _this._store.dispatch(_this._orderActionCreator.submitOrder(order, options))
+                .then(function () {
+                return _this._store.dispatch(_this._paymentActionCreator.submitPayment(paymentPayload));
+            });
+        });
+    };
+    SquarePaymentStrategy.prototype._getFormOptions = function (options, deferred) {
+        var _this = this;
+        var squareOptions = options.square, methodId = options.methodId;
+        var state = this._store.getState();
+        var paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
+        if (!squareOptions || !paymentMethod) {
+            throw new errors_1.InvalidArgumentError('Unable to proceed because "options.square" argument is not provided.');
+        }
+        return tslib_1.__assign({}, squareOptions, paymentMethod.initializationData, { callbacks: {
+                paymentFormLoaded: function () {
+                    deferred.resolve();
+                    var state = _this._store.getState();
+                    var billingAddress = state.billingAddress.getBillingAddress();
+                    if (!_this._paymentForm) {
+                        throw new errors_1.NotInitializedError(errors_1.NotInitializedErrorType.PaymentNotInitialized);
+                    }
+                    if (billingAddress && billingAddress.postalCode) {
+                        _this._paymentForm.setPostalCode(billingAddress.postalCode);
+                    }
+                },
+                unsupportedBrowserDetected: function () {
+                    deferred.reject(new errors_1.UnsupportedBrowserError());
+                },
+                cardNonceResponseReceived: function (errors, nonce) {
+                    _this._cardNonceResponseReceived(errors, nonce);
+                },
+            } });
+    };
+    SquarePaymentStrategy.prototype._cardNonceResponseReceived = function (errors, nonce) {
+        if (!this._deferredRequestNonce) {
+            throw new errors_1.StandardError();
+        }
+        if (errors) {
+            this._deferredRequestNonce.reject(errors);
+        }
+        else {
+            this._deferredRequestNonce.resolve({ nonce: nonce });
+        }
+    };
+    return SquarePaymentStrategy;
+}(payment_strategy_1.default));
+exports.default = SquarePaymentStrategy;
+
+
+/***/ }),
+/* 213 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var SquareScriptLoader = /** @class */ (function () {
+    function SquareScriptLoader(_scriptLoader) {
+        this._scriptLoader = _scriptLoader;
+    }
+    SquareScriptLoader.prototype.load = function () {
+        var scriptURI = '//js.squareup.com/v2/paymentform';
+        return this._scriptLoader.loadScript(scriptURI)
+            .then(function () { return function (options) {
+            return new window.SqPaymentForm(options);
+        }; });
+    };
+    return SquareScriptLoader;
+}());
+exports.default = SquareScriptLoader;
+
+
+/***/ }),
+/* 214 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var utility_1 = __webpack_require__(8);
+var actionTypes = __webpack_require__(73);
+var DEFAULT_STATE = {
+    errors: {},
+    statuses: {},
+};
+/**
+ * @todo Convert this file into TypeScript properly
+ * i.e.: Action
+ */
+function paymentMethodReducer(state, action) {
+    if (state === void 0) { state = DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        data: dataReducer,
+        errors: errorsReducer,
+        meta: metaReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = paymentMethodReducer;
+function dataReducer(data, action) {
+    switch (action.type) {
+        case actionTypes.LOAD_PAYMENT_METHOD_SUCCEEDED:
+            return utility_1.mergeOrPush(data || [], action.payload.paymentMethod, {
+                id: action.payload.paymentMethod.id,
+                gateway: action.payload.paymentMethod.gateway,
+            });
+        case actionTypes.LOAD_PAYMENT_METHODS_SUCCEEDED:
+            return action.payload.paymentMethods || [];
+        default:
+            return data;
+    }
+}
+function metaReducer(meta, action) {
+    switch (action.type) {
+        case actionTypes.LOAD_PAYMENT_METHODS_SUCCEEDED:
+            return action.meta ? tslib_1.__assign({}, meta, action.meta) : meta;
+        default:
+            return meta;
+    }
+}
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
+    switch (action.type) {
+        case actionTypes.LOAD_PAYMENT_METHODS_REQUESTED:
+        case actionTypes.LOAD_PAYMENT_METHODS_SUCCEEDED:
+            return tslib_1.__assign({}, errors, { loadError: undefined });
+        case actionTypes.LOAD_PAYMENT_METHODS_FAILED:
+            return tslib_1.__assign({}, errors, { loadError: action.payload });
+        case actionTypes.LOAD_PAYMENT_METHOD_REQUESTED:
+        case actionTypes.LOAD_PAYMENT_METHOD_SUCCEEDED:
+            return tslib_1.__assign({}, errors, { loadMethodId: undefined, loadMethodError: undefined });
+        case actionTypes.LOAD_PAYMENT_METHOD_FAILED:
+            return tslib_1.__assign({}, errors, { loadMethodId: action.meta.methodId, loadMethodError: action.payload });
+        default:
+            return errors;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
+    switch (action.type) {
+        case actionTypes.LOAD_PAYMENT_METHODS_REQUESTED:
+            return tslib_1.__assign({}, statuses, { isLoading: true });
+        case actionTypes.LOAD_PAYMENT_METHODS_SUCCEEDED:
+        case actionTypes.LOAD_PAYMENT_METHODS_FAILED:
+            return tslib_1.__assign({}, statuses, { isLoading: false });
+        case actionTypes.LOAD_PAYMENT_METHOD_REQUESTED:
+            return tslib_1.__assign({}, statuses, { isLoadingMethod: true, loadMethodId: action.meta.methodId });
+        case actionTypes.LOAD_PAYMENT_METHOD_SUCCEEDED:
+        case actionTypes.LOAD_PAYMENT_METHOD_FAILED:
+            return tslib_1.__assign({}, statuses, { isLoadingMethod: false, loadMethodId: undefined });
+        default:
+            return statuses;
+    }
+}
+
+
+/***/ }),
+/* 215 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var PaymentMethodRequestSender = /** @class */ (function () {
+    function PaymentMethodRequestSender(_requestSender) {
+        this._requestSender = _requestSender;
+    }
+    PaymentMethodRequestSender.prototype.loadPaymentMethods = function (_a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = '/internalapi/v1/checkout/payments';
+        return this._requestSender.get(url, { timeout: timeout });
+    };
+    PaymentMethodRequestSender.prototype.loadPaymentMethod = function (methodId, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/internalapi/v1/checkout/payments/" + methodId;
+        return this._requestSender.get(url, { timeout: timeout });
+    };
+    return PaymentMethodRequestSender;
+}());
+exports.default = PaymentMethodRequestSender;
+
+
+/***/ }),
+/* 216 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var lodash_1 = __webpack_require__(4);
+var selector_1 = __webpack_require__(3);
+var PaymentMethodSelector = /** @class */ (function () {
+    function PaymentMethodSelector(_paymentMethods) {
+        this._paymentMethods = _paymentMethods;
+    }
+    PaymentMethodSelector.prototype.getPaymentMethods = function () {
+        return this._paymentMethods.data;
+    };
+    PaymentMethodSelector.prototype.getPaymentMethodsMeta = function () {
+        return this._paymentMethods.meta;
+    };
+    PaymentMethodSelector.prototype.getPaymentMethod = function (methodId, gatewayId) {
+        return gatewayId ?
+            lodash_1.find(this._paymentMethods.data, { id: methodId, gateway: gatewayId }) :
+            lodash_1.find(this._paymentMethods.data, { id: methodId });
+    };
+    PaymentMethodSelector.prototype.getLoadError = function () {
+        return this._paymentMethods.errors && this._paymentMethods.errors.loadError;
+    };
+    PaymentMethodSelector.prototype.getLoadMethodError = function (methodId) {
+        if (methodId && this._paymentMethods.errors.loadMethodId !== methodId) {
+            return;
+        }
+        return this._paymentMethods.errors.loadMethodError;
+    };
+    PaymentMethodSelector.prototype.isLoading = function () {
+        return !!this._paymentMethods.statuses.isLoading;
+    };
+    PaymentMethodSelector.prototype.isLoadingMethod = function (methodId) {
+        if (methodId && this._paymentMethods.statuses.loadMethodId !== methodId) {
+            return false;
+        }
+        return !!this._paymentMethods.statuses.isLoadingMethod;
+    };
+    PaymentMethodSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], PaymentMethodSelector);
+    return PaymentMethodSelector;
+}());
+exports.default = PaymentMethodSelector;
+
+
+/***/ }),
+/* 217 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var data_store_1 = __webpack_require__(2);
+var payment_actions_1 = __webpack_require__(71);
+function paymentReducer(state, action) {
+    if (state === void 0) { state = {}; }
+    var reducer = data_store_1.combineReducers({
+        data: dataReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = paymentReducer;
+function dataReducer(data, action) {
+    switch (action.type) {
+        case payment_actions_1.PaymentActionType.SubmitPaymentSucceeded:
+            return action.payload;
+        default:
+            return data;
+    }
+}
+
+
+/***/ }),
+/* 218 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var lodash_1 = __webpack_require__(4);
+var selector_1 = __webpack_require__(3);
+var payment_method_types_1 = __webpack_require__(35);
+var payment_status_types_1 = __webpack_require__(20);
+var PaymentSelector = /** @class */ (function () {
+    function PaymentSelector(_checkout, _order) {
+        this._checkout = _checkout;
+        this._order = _order;
+    }
+    PaymentSelector.prototype.getPaymentId = function () {
+        var internalPayment = this._getInternalPayment();
+        if (internalPayment && internalPayment.id) {
+            return {
+                providerId: internalPayment.id,
+                gatewayId: internalPayment.gateway,
+            };
+        }
+        var payment = this._getHostedPayment() || this._getGatewayPayment();
+        if (payment && payment.providerId) {
+            return {
+                providerId: payment.providerId,
+                gatewayId: payment.gatewayId,
+            };
+        }
+    };
+    PaymentSelector.prototype.getPaymentStatus = function () {
+        var internalPayment = this._getInternalPayment();
+        if (internalPayment && internalPayment.status) {
+            return internalPayment.status.replace('PAYMENT_STATUS_', '');
+        }
+        var payment = this._getHostedPayment() || this._getGatewayPayment();
+        if (payment) {
+            return payment.detail.step;
+        }
+    };
+    PaymentSelector.prototype.getPaymentToken = function () {
+        var meta = this._order.getOrderMeta();
+        return meta && meta.token;
+    };
+    PaymentSelector.prototype.getPaymentRedirectUrl = function () {
+        var payment = this._getInternalPayment();
+        return payment && payment.redirectUrl;
+    };
+    PaymentSelector.prototype.isPaymentDataRequired = function (useStoreCredit) {
+        if (useStoreCredit === void 0) { useStoreCredit = false; }
+        var checkout = this._checkout.getCheckout();
+        if (!checkout) {
+            return false;
+        }
+        var grandTotal = checkout.grandTotal || 0;
+        var storeCredit = checkout.customer.storeCredit || 0;
+        return (useStoreCredit ? grandTotal - storeCredit : grandTotal) > 0;
+    };
+    PaymentSelector.prototype.isPaymentDataSubmitted = function (paymentMethod) {
+        if (paymentMethod && paymentMethod.nonce) {
+            return true;
+        }
+        return this.getPaymentStatus() === payment_status_types_1.ACKNOWLEDGE || this.getPaymentStatus() === payment_status_types_1.FINALIZE;
+    };
+    PaymentSelector.prototype._getInternalPayment = function () {
+        var meta = this._order.getOrderMeta();
+        return meta && meta.payment;
+    };
+    PaymentSelector.prototype._getGatewayPayment = function () {
+        var order = this._order.getOrder();
+        return lodash_1.find(order && order.payments, function (_a) {
+            var providerId = _a.providerId;
+            return providerId !== 'giftcertificate' && providerId !== 'storecredit';
+        });
+    };
+    PaymentSelector.prototype._getHostedPayment = function () {
+        var checkout = this._checkout.getCheckout();
+        return lodash_1.find(checkout && checkout.payments, function (_a) {
+            var providerType = _a.providerType;
+            return providerType === payment_method_types_1.HOSTED;
+        });
+    };
+    PaymentSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], PaymentSelector);
+    return PaymentSelector;
+}());
+exports.default = PaymentSelector;
+
+
+/***/ }),
+/* 219 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var concat_1 = __webpack_require__(28);
+var empty_1 = __webpack_require__(220);
+var from_1 = __webpack_require__(78);
+var Observable_1 = __webpack_require__(5);
+var errors_1 = __webpack_require__(1);
+var errors_2 = __webpack_require__(59);
+var payment_strategy_actions_1 = __webpack_require__(79);
+var PaymentStrategyActionCreator = /** @class */ (function () {
+    function PaymentStrategyActionCreator(_strategyRegistry, _orderActionCreator) {
+        this._strategyRegistry = _strategyRegistry;
+        this._orderActionCreator = _orderActionCreator;
+    }
+    PaymentStrategyActionCreator.prototype.execute = function (payload, options) {
+        var _this = this;
+        return function (store) {
+            var executeAction = new Observable_1.Observable(function (observer) {
+                var state = store.getState();
+                var _a = payload.payment, payment = _a === void 0 ? {} : _a, useStoreCredit = payload.useStoreCredit;
+                var meta = { methodId: payment.methodId };
+                var strategy;
+                if (state.payment.isPaymentDataRequired(useStoreCredit)) {
+                    var method = state.paymentMethods.getPaymentMethod(payment.methodId, payment.gatewayId);
+                    if (!method) {
+                        throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+                    }
+                    strategy = _this._strategyRegistry.getByMethod(method);
+                }
+                else {
+                    strategy = _this._strategyRegistry.get('nopaymentdatarequired');
+                }
+                observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.ExecuteRequested, undefined, meta));
+                strategy
+                    .execute(payload, tslib_1.__assign({}, options, { methodId: payment.methodId, gatewayId: payment.gatewayId }))
+                    .then(function () {
+                    observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.ExecuteSucceeded, undefined, meta));
+                    observer.complete();
+                })
+                    .catch(function (error) {
+                    observer.error(data_store_1.createErrorAction(payment_strategy_actions_1.PaymentStrategyActionType.ExecuteFailed, error, meta));
+                });
+            });
+            return concat_1.concat(_this._loadOrderIfNeeded(store, options), executeAction);
+        };
+    };
+    PaymentStrategyActionCreator.prototype.finalize = function (options) {
+        var _this = this;
+        return function (store) {
+            var finalizeAction = new Observable_1.Observable(function (observer) {
+                var state = store.getState();
+                var order = state.order.getOrder();
+                var payment = state.payment.getPaymentId();
+                if (!order) {
+                    throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingOrder);
+                }
+                if (!payment) {
+                    throw new errors_2.OrderFinalizationNotRequiredError();
+                }
+                var method = state.paymentMethods.getPaymentMethod(payment.providerId, payment.gatewayId);
+                var meta = { methodId: payment.providerId };
+                if (!method) {
+                    throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+                }
+                observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.FinalizeRequested, undefined, meta));
+                _this._strategyRegistry.getByMethod(method)
+                    .finalize(tslib_1.__assign({}, options, { methodId: method.id, gatewayId: method.gateway }))
+                    .then(function () {
+                    observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.FinalizeSucceeded, undefined, meta));
+                    observer.complete();
+                })
+                    .catch(function (error) {
+                    observer.error(data_store_1.createErrorAction(payment_strategy_actions_1.PaymentStrategyActionType.FinalizeFailed, error, meta));
+                });
+            });
+            return concat_1.concat(_this._loadOrderIfNeeded(store, options), finalizeAction);
+        };
+    };
+    PaymentStrategyActionCreator.prototype.initialize = function (options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var state = store.getState();
+            var methodId = options.methodId, gatewayId = options.gatewayId;
+            var method = state.paymentMethods.getPaymentMethod(methodId, gatewayId);
+            if (!method) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+            }
+            observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.InitializeRequested, undefined, { methodId: methodId }));
+            _this._strategyRegistry.getByMethod(method)
+                .initialize(tslib_1.__assign({}, options, { methodId: methodId, gatewayId: gatewayId }))
+                .then(function () {
+                observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.InitializeSucceeded, undefined, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(payment_strategy_actions_1.PaymentStrategyActionType.InitializeFailed, error, { methodId: methodId }));
+            });
+        }); };
+    };
+    PaymentStrategyActionCreator.prototype.deinitialize = function (options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var state = store.getState();
+            var methodId = options.methodId, gatewayId = options.gatewayId;
+            var method = state.paymentMethods.getPaymentMethod(methodId, gatewayId);
+            if (!method) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingPaymentMethod);
+            }
+            observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeRequested, undefined, { methodId: methodId }));
+            _this._strategyRegistry.getByMethod(method)
+                .deinitialize(tslib_1.__assign({}, options, { methodId: methodId, gatewayId: gatewayId }))
+                .then(function () {
+                observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeSucceeded, undefined, { methodId: methodId }));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeFailed, error, { methodId: methodId }));
+            });
+        }); };
+    };
+    PaymentStrategyActionCreator.prototype.widgetInteraction = function (method, options) {
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var methodId = options && options.methodId;
+            var meta = { methodId: methodId };
+            observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionStarted, undefined, meta));
+            method().then(function () {
+                observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFinished, undefined, meta));
+                observer.complete();
+            })
+                .catch(function (error) {
+                observer.error(data_store_1.createErrorAction(payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFailed, error, meta));
+            });
+        }); };
+    };
+    PaymentStrategyActionCreator.prototype._loadOrderIfNeeded = function (store, options) {
+        var checkout = store.getState().checkout.getCheckout();
+        if (checkout && checkout.orderId) {
+            return from_1.from(this._orderActionCreator.loadCurrentOrder(options)(store));
+        }
+        return empty_1.empty();
+    };
+    return PaymentStrategyActionCreator;
+}());
+exports.default = PaymentStrategyActionCreator;
+
+
+/***/ }),
+/* 220 */
+/***/ (function(module, exports) {
+
+module.exports = require("rxjs/observable/empty");
+
+/***/ }),
+/* 221 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var payment_strategy_actions_1 = __webpack_require__(79);
+var payment_strategy_state_1 = __webpack_require__(80);
+function paymentStrategyReducer(state, action) {
+    if (state === void 0) { state = payment_strategy_state_1.DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        errors: errorsReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = paymentStrategyReducer;
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = payment_strategy_state_1.DEFAULT_STATE.errors; }
+    switch (action.type) {
+        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeRequested:
+        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeSucceeded:
+            return tslib_1.__assign({}, errors, { initializeError: undefined, initializeMethodId: undefined });
+        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeFailed:
+            return tslib_1.__assign({}, errors, { initializeError: action.payload, initializeMethodId: action.meta && action.meta.methodId });
+        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeRequested:
+        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeSucceeded:
+            return tslib_1.__assign({}, errors, { deinitializeError: undefined, deinitializeMethodId: undefined });
+        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeFailed:
+            return tslib_1.__assign({}, errors, { deinitializeError: action.payload, deinitializeMethodId: action.meta && action.meta.methodId });
+        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteRequested:
+        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteSucceeded:
+            return tslib_1.__assign({}, errors, { executeError: undefined, executeMethodId: undefined });
+        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteFailed:
+            return tslib_1.__assign({}, errors, { executeError: action.payload, executeMethodId: action.meta && action.meta.methodId });
+        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeRequested:
+        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeSucceeded:
+            return tslib_1.__assign({}, errors, { finalizeError: undefined, finalizeMethodId: undefined });
+        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeFailed:
+            return tslib_1.__assign({}, errors, { finalizeError: action.payload, finalizeMethodId: action.meta && action.meta.methodId });
+        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionStarted:
+        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFinished:
+            return tslib_1.__assign({}, errors, { widgetInteractionError: undefined, widgetInteractionMethodId: undefined });
+        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFailed:
+            return tslib_1.__assign({}, errors, { widgetInteractionError: action.payload, widgetInteractionMethodId: action.meta.methodId });
+        default:
+            return errors;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = payment_strategy_state_1.DEFAULT_STATE.statuses; }
+    switch (action.type) {
+        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeRequested:
+            return tslib_1.__assign({}, statuses, { isInitializing: true, initializeMethodId: action.meta && action.meta.methodId });
+        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeFailed:
+        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeSucceeded:
+            return tslib_1.__assign({}, statuses, { isInitializing: false, initializeMethodId: undefined });
+        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeRequested:
+            return tslib_1.__assign({}, statuses, { isDeinitializing: true, deinitializeMethodId: action.meta && action.meta.methodId });
+        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeFailed:
+        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeSucceeded:
+            return tslib_1.__assign({}, statuses, { isDeinitializing: false, deinitializeMethodId: undefined });
+        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteRequested:
+            return tslib_1.__assign({}, statuses, { isExecuting: true, executeMethodId: action.meta && action.meta.methodId });
+        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteFailed:
+        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteSucceeded:
+            return tslib_1.__assign({}, statuses, { isExecuting: false, executeMethodId: undefined });
+        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeRequested:
+            return tslib_1.__assign({}, statuses, { isFinalizing: true, finalizeMethodId: action.meta && action.meta.methodId });
+        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeFailed:
+        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeSucceeded:
+            return tslib_1.__assign({}, statuses, { isFinalizing: false, finalizeMethodId: undefined });
+        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionStarted:
+            return tslib_1.__assign({}, statuses, { isWidgetInteracting: true, widgetInteractionMethodId: action.meta.methodId });
+        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFinished:
+        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFailed:
+            return tslib_1.__assign({}, statuses, { isWidgetInteracting: false, widgetInteractionMethodId: undefined });
+        default:
+            return statuses;
+    }
+}
+
+
+/***/ }),
+/* 222 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var payment_strategy_state_1 = __webpack_require__(80);
+var PaymentStrategySelector = /** @class */ (function () {
+    function PaymentStrategySelector(_paymentStrategies) {
+        if (_paymentStrategies === void 0) { _paymentStrategies = payment_strategy_state_1.DEFAULT_STATE; }
+        this._paymentStrategies = _paymentStrategies;
+    }
+    PaymentStrategySelector.prototype.getInitializeError = function (methodId) {
+        if (methodId && this._paymentStrategies.errors.initializeMethodId !== methodId) {
+            return;
+        }
+        return this._paymentStrategies.errors.initializeError;
+    };
+    PaymentStrategySelector.prototype.getExecuteError = function (methodId) {
+        if (methodId && this._paymentStrategies.errors.executeMethodId !== methodId) {
+            return;
+        }
+        return this._paymentStrategies.errors.executeError;
+    };
+    PaymentStrategySelector.prototype.getFinalizeError = function (methodId) {
+        if (methodId && this._paymentStrategies.errors.finalizeMethodId !== methodId) {
+            return;
+        }
+        return this._paymentStrategies.errors.finalizeError;
+    };
+    PaymentStrategySelector.prototype.getWidgetInteractingError = function (methodId) {
+        if (methodId && this._paymentStrategies.errors.widgetInteractionMethodId !== methodId) {
+            return;
+        }
+        return this._paymentStrategies.errors.widgetInteractionError;
+    };
+    PaymentStrategySelector.prototype.isInitializing = function (methodId) {
+        if (methodId && this._paymentStrategies.statuses.initializeMethodId !== methodId) {
+            return false;
+        }
+        return !!this._paymentStrategies.statuses.isInitializing;
+    };
+    PaymentStrategySelector.prototype.isExecuting = function (methodId) {
+        if (methodId && this._paymentStrategies.statuses.executeMethodId !== methodId) {
+            return false;
+        }
+        return !!this._paymentStrategies.statuses.isExecuting;
+    };
+    PaymentStrategySelector.prototype.isFinalizing = function (methodId) {
+        if (methodId && this._paymentStrategies.statuses.finalizeMethodId !== methodId) {
+            return false;
+        }
+        return !!this._paymentStrategies.statuses.isFinalizing;
+    };
+    PaymentStrategySelector.prototype.isWidgetInteracting = function (methodId) {
+        if (methodId && this._paymentStrategies.statuses.widgetInteractionMethodId !== methodId) {
+            return false;
+        }
+        return !!this._paymentStrategies.statuses.isWidgetInteracting;
+    };
+    PaymentStrategySelector = tslib_1.__decorate([
+        selector_1.selector
+    ], PaymentStrategySelector);
+    return PaymentStrategySelector;
+}());
+exports.default = PaymentStrategySelector;
+
+
+/***/ }),
+/* 223 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var data_store_1 = __webpack_require__(2);
+var Observable_1 = __webpack_require__(5);
+var errors_1 = __webpack_require__(1);
+var gift_certificate_actions_1 = __webpack_require__(27);
+var GiftCertificateActionCreator = /** @class */ (function () {
+    function GiftCertificateActionCreator(_giftCertificateRequestSender) {
+        this._giftCertificateRequestSender = _giftCertificateRequestSender;
+    }
+    GiftCertificateActionCreator.prototype.applyGiftCertificate = function (giftCertificate, options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var state = store.getState();
+            var checkout = state.checkout.getCheckout();
+            if (!checkout) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+            }
+            observer.next(data_store_1.createAction(gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateRequested));
+            _this._giftCertificateRequestSender.applyGiftCertificate(checkout.id, giftCertificate, options)
+                .then(function (_a) {
+                var body = _a.body;
+                observer.next(data_store_1.createAction(gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateSucceeded, body));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateFailed, response));
+            });
+        }); };
+    };
+    GiftCertificateActionCreator.prototype.removeGiftCertificate = function (giftCertificate, options) {
+        var _this = this;
+        return function (store) { return Observable_1.Observable.create(function (observer) {
+            var state = store.getState();
+            var checkout = state.checkout.getCheckout();
+            if (!checkout) {
+                throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckout);
+            }
+            observer.next(data_store_1.createAction(gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateRequested));
+            _this._giftCertificateRequestSender.removeGiftCertificate(checkout.id, giftCertificate, options)
+                .then(function (_a) {
+                var body = _a.body;
+                observer.next(data_store_1.createAction(gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateSucceeded, body));
+                observer.complete();
+            })
+                .catch(function (response) {
+                observer.error(data_store_1.createErrorAction(gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateFailed, response));
+            });
+        }); };
+    };
+    return GiftCertificateActionCreator;
+}());
+exports.default = GiftCertificateActionCreator;
+
+
+/***/ }),
+/* 224 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var checkout_1 = __webpack_require__(7);
+var http_request_1 = __webpack_require__(11);
+var GiftCertificateRequestSender = /** @class */ (function () {
+    function GiftCertificateRequestSender(_requestSender) {
+        this._requestSender = _requestSender;
+    }
+    GiftCertificateRequestSender.prototype.applyGiftCertificate = function (checkoutId, giftCertificateCode, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/api/storefront/checkouts/" + checkoutId + "/gift-certificates";
+        var headers = { Accept: http_request_1.ContentType.JsonV1 };
+        return this._requestSender.post(url, {
+            headers: headers,
+            timeout: timeout,
+            params: {
+                include: checkout_1.CheckoutDefaultIncludes.join(','),
+            },
+            body: { giftCertificateCode: giftCertificateCode },
+        });
+    };
+    GiftCertificateRequestSender.prototype.removeGiftCertificate = function (checkoutId, giftCertificateCode, _a) {
+        var timeout = (_a === void 0 ? {} : _a).timeout;
+        var url = "/api/storefront/checkouts/" + checkoutId + "/gift-certificates/" + giftCertificateCode;
+        var headers = { Accept: http_request_1.ContentType.JsonV1 };
+        return this._requestSender.delete(url, {
+            headers: headers,
+            timeout: timeout,
+            params: {
+                include: checkout_1.CheckoutDefaultIncludes.join(','),
+            },
+        });
+    };
+    return GiftCertificateRequestSender;
+}());
+exports.default = GiftCertificateRequestSender;
+
+
+/***/ }),
+/* 225 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var selector_1 = __webpack_require__(3);
+var GiftCertificateSelector = /** @class */ (function () {
+    function GiftCertificateSelector(_giftCertificate) {
+        this._giftCertificate = _giftCertificate;
+    }
+    GiftCertificateSelector.prototype.getGiftCertificates = function () {
+        return this._giftCertificate.data;
+    };
+    GiftCertificateSelector.prototype.getRemoveError = function () {
+        return this._giftCertificate.errors.removeGiftCertificateError;
+    };
+    GiftCertificateSelector.prototype.getApplyError = function () {
+        return this._giftCertificate.errors.applyGiftCertificateError;
+    };
+    GiftCertificateSelector.prototype.isApplying = function () {
+        return !!this._giftCertificate.statuses.isApplyingGiftCertificate;
+    };
+    GiftCertificateSelector.prototype.isRemoving = function () {
+        return !!this._giftCertificate.statuses.isRemovingGiftCertificate;
+    };
+    GiftCertificateSelector = tslib_1.__decorate([
+        selector_1.selector
+    ], GiftCertificateSelector);
+    return GiftCertificateSelector;
+}());
+exports.default = GiftCertificateSelector;
+
+
+/***/ }),
+/* 226 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = __webpack_require__(0);
+var data_store_1 = __webpack_require__(2);
+var checkout_1 = __webpack_require__(7);
+var consignment_actions_1 = __webpack_require__(24);
+var coupon_actions_1 = __webpack_require__(23);
+var gift_certificate_actions_1 = __webpack_require__(27);
+var DEFAULT_STATE = {
+    errors: {},
+    statuses: {},
+};
+function giftCertificateReducer(state, action) {
+    if (state === void 0) { state = DEFAULT_STATE; }
+    var reducer = data_store_1.combineReducers({
+        data: dataReducer,
+        errors: errorsReducer,
+        statuses: statusesReducer,
+    });
+    return reducer(state, action);
+}
+exports.default = giftCertificateReducer;
+function dataReducer(data, action) {
+    switch (action.type) {
+        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
+        case consignment_actions_1.ConsignmentActionType.UpdateConsignmentSucceeded:
+        case consignment_actions_1.ConsignmentActionType.CreateConsignmentsSucceeded:
+        case coupon_actions_1.CouponActionType.ApplyCouponSucceeded:
+        case coupon_actions_1.CouponActionType.RemoveCouponSucceeded:
+        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateSucceeded:
+        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateSucceeded:
+            return action.payload ? action.payload.giftCertificates : data;
+        default:
+            return data;
+    }
+}
+function errorsReducer(errors, action) {
+    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
+    switch (action.type) {
+        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateRequested:
+        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateSucceeded:
+            return tslib_1.__assign({}, errors, { applyGiftCertificateError: undefined });
+        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateFailed:
+            return tslib_1.__assign({}, errors, { applyGiftCertificateError: action.payload });
+        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateRequested:
+        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateSucceeded:
+            return tslib_1.__assign({}, errors, { removeGiftCertificateError: undefined });
+        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateFailed:
+            return tslib_1.__assign({}, errors, { removeGiftCertificateError: action.payload });
+        default:
+            return errors;
+    }
+}
+function statusesReducer(statuses, action) {
+    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
+    switch (action.type) {
+        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateRequested:
+            return tslib_1.__assign({}, statuses, { isApplyingGiftCertificate: true });
+        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateSucceeded:
+        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateFailed:
+            return tslib_1.__assign({}, statuses, { isApplyingGiftCertificate: false });
+        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateRequested:
+            return tslib_1.__assign({}, statuses, { isRemovingGiftCertificate: true });
+        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateSucceeded:
+        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateFailed:
+            return tslib_1.__assign({}, statuses, { isRemovingGiftCertificate: false });
+        default:
+            return statuses;
+    }
+}
+
+
+/***/ }),
+/* 227 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var couponTypes = [
+    'per_item_discount',
+    'percentage_discount',
+    'per_total_discount',
+    'shipping_discount',
+    'free_shipping',
+];
+function mapToInternalCoupon(coupon) {
+    return {
+        code: coupon.code,
+        discount: coupon.displayName,
+        discountType: couponTypes.indexOf(coupon.couponType),
+    };
+}
+exports.default = mapToInternalCoupon;
+
+
+/***/ }),
+/* 228 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+function mapToInternalGiftCertificate(giftCertificate) {
+    return {
+        code: giftCertificate.code,
+        discountedAmount: giftCertificate.used,
+        remainingBalance: giftCertificate.remaining,
+        giftCertificate: {
+            balance: giftCertificate.balance,
+            code: giftCertificate.code,
+            purchaseDate: giftCertificate.purchaseDate,
+        },
+    };
+}
+exports.default = mapToInternalGiftCertificate;
+
+
+/***/ }),
+/* 229 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var map_to_discount_notifications_1 = __webpack_require__(230);
+exports.mapToDiscountNotifications = map_to_discount_notifications_1.default;
+
+
+/***/ }),
+/* 230 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+function mapToDiscountNotifications(promotions) {
+    var notifications = [];
+    (promotions || []).forEach(function (promotion) {
+        (promotion.banners || []).forEach(function (banner) {
+            notifications.push({
+                placeholders: [],
+                discountType: null,
+                message: '',
+                messageHtml: banner.text,
+            });
+        });
+    });
+    return notifications;
+}
+exports.default = mapToDiscountNotifications;
+
+
+/***/ }),
+/* 231 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var address_1 = __webpack_require__(15);
+function mapToInternalQuote(checkout, shippingAddress) {
+    var consignment = checkout.consignments && checkout.consignments[0];
+    return {
+        orderComment: checkout.customerMessage,
+        shippingOption: consignment && consignment.selectedShippingOption ? consignment.selectedShippingOption.id : undefined,
+        billingAddress: checkout.billingAddress ? address_1.mapToInternalAddress(checkout.billingAddress) : {},
+        shippingAddress: shippingAddress && address_1.mapToInternalAddress(shippingAddress),
+    };
+}
+exports.default = mapToInternalQuote;
+
+
+/***/ }),
+/* 232 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -4943,7 +10729,6 @@ var CheckoutStoreStatusSelector = /** @class */ (function () {
         this._order = selectors.order;
         this._paymentMethods = selectors.paymentMethods;
         this._paymentStrategies = selectors.paymentStrategies;
-        this._quote = selectors.quote;
         this._shippingCountries = selectors.shippingCountries;
         this._shippingOptions = selectors.shippingOptions;
         this._shippingStrategies = selectors.shippingStrategies;
@@ -4988,7 +10773,7 @@ var CheckoutStoreStatusSelector = /** @class */ (function () {
      * @returns True if the current checkout is loading, otherwise false.
      */
     CheckoutStoreStatusSelector.prototype.isLoadingCheckout = function () {
-        return this._quote.isLoading() || this._checkout.isLoading();
+        return this._checkout.isLoading();
     };
     /**
      * Checks whether the current order is submitting.
@@ -5249,4349 +11034,25 @@ exports.default = CheckoutStoreStatusSelector;
 
 
 /***/ }),
-/* 114 */
+/* 233 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var AmountTransformer = /** @class */ (function () {
-    function AmountTransformer(_dp) {
-        this._dp = _dp;
-    }
-    AmountTransformer.prototype.toInteger = function (amount) {
-        return Math.floor(amount * Math.pow(10, this._dp));
-    };
-    return AmountTransformer;
-}());
-exports.default = AmountTransformer;
-
-
-/***/ }),
-/* 115 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var billing_address_actions_1 = __webpack_require__(17);
-var checkout_1 = __webpack_require__(6);
-var coupon_actions_1 = __webpack_require__(31);
-var gift_certificate_actions_1 = __webpack_require__(32);
-var customer_1 = __webpack_require__(11);
-var consignment_actions_1 = __webpack_require__(21);
-var map_to_internal_cart_1 = __webpack_require__(41);
-var DEFAULT_STATE = {
-    errors: {},
-    statuses: {},
-};
-function cartReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-        externalData: externalDataReducer,
-        errors: errorsReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = cartReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressSucceeded:
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-        case consignment_actions_1.ConsignmentActionTypes.CreateConsignmentsSucceeded:
-        case consignment_actions_1.ConsignmentActionTypes.UpdateConsignmentSucceeded:
-        case coupon_actions_1.CouponActionType.ApplyCouponSucceeded:
-        case coupon_actions_1.CouponActionType.RemoveCouponSucceeded:
-        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateSucceeded:
-        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, map_to_internal_cart_1.default(action.payload)) : data;
-        case customer_1.CustomerActionType.SignInCustomerSucceeded:
-        case customer_1.CustomerActionType.SignOutCustomerSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, action.payload.cart) : data;
-        default:
-            return data;
-    }
-}
-function externalDataReducer(data, action) {
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return tslib_1.__assign({}, data, action.payload.cart);
-        default:
-            return data;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
-            return tslib_1.__assign({}, statuses, { isLoading: true });
-        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return tslib_1.__assign({}, statuses, { isLoading: false });
-        default:
-            return statuses;
-    }
-}
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return tslib_1.__assign({}, errors, { loadError: undefined });
-        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
-            return tslib_1.__assign({}, errors, { loadError: action.payload });
-        default:
-            return errors;
-    }
-}
-
-
-/***/ }),
-/* 116 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var request_sender_1 = __webpack_require__(13);
-var script_loader_1 = __webpack_require__(33);
-var checkout_1 = __webpack_require__(6);
-var registry_1 = __webpack_require__(34);
-var payment_1 = __webpack_require__(12);
-var braintree_1 = __webpack_require__(39);
-var remote_checkout_1 = __webpack_require__(20);
-var amazon_pay_1 = __webpack_require__(37);
-var _1 = __webpack_require__(11);
-var customer_action_creator_1 = __webpack_require__(73);
-var strategies_1 = __webpack_require__(189);
-function createCustomerStrategyRegistry(store, client) {
-    var registry = new registry_1.Registry();
-    var requestSender = request_sender_1.createRequestSender();
-    var remoteCheckoutRequestSender = new remote_checkout_1.RemoteCheckoutRequestSender(requestSender);
-    registry.register('amazon', function () {
-        return new strategies_1.AmazonPayCustomerStrategy(store, new payment_1.PaymentMethodActionCreator(client), new remote_checkout_1.RemoteCheckoutActionCreator(remoteCheckoutRequestSender), remoteCheckoutRequestSender, new amazon_pay_1.AmazonPayScriptLoader(script_loader_1.getScriptLoader()));
-    });
-    registry.register('braintreevisacheckout', function () {
-        return new strategies_1.BraintreeVisaCheckoutCustomerStrategy(store, new checkout_1.CheckoutActionCreator(new checkout_1.CheckoutRequestSender(requestSender)), new payment_1.PaymentMethodActionCreator(client), new _1.CustomerStrategyActionCreator(registry), new remote_checkout_1.RemoteCheckoutActionCreator(remoteCheckoutRequestSender), braintree_1.createBraintreeVisaCheckoutPaymentProcessor(script_loader_1.getScriptLoader()), new braintree_1.VisaCheckoutScriptLoader(script_loader_1.getScriptLoader()));
-    });
-    registry.register('default', function () {
-        return new strategies_1.DefaultCustomerStrategy(store, new customer_action_creator_1.default(client));
-    });
-    return registry;
-}
-exports.default = createCustomerStrategyRegistry;
-
-
-/***/ }),
-/* 117 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var Registry = /** @class */ (function () {
-    function Registry(options) {
-        this._factories = {};
-        this._instances = {};
-        this._options = tslib_1.__assign({ defaultToken: 'default' }, options);
-    }
-    Registry.prototype.get = function (token, cacheToken) {
-        if (token === void 0) { token = this._options.defaultToken; }
-        if (cacheToken === void 0) { cacheToken = token; }
-        try {
-            return this._getInstance(token, cacheToken);
-        }
-        catch (error) {
-            return this._getInstance(this._options.defaultToken, cacheToken);
-        }
-    };
-    Registry.prototype.register = function (token, factory) {
-        if (this.hasFactory(token)) {
-            throw new errors_1.InvalidArgumentError("'" + token + "' is already registered.");
-        }
-        this._factories[token] = factory;
-    };
-    Registry.prototype.hasFactory = function (token) {
-        return !!this._factories[token];
-    };
-    Registry.prototype.hasInstance = function (token) {
-        return !!this._instances[token];
-    };
-    Registry.prototype._getInstance = function (token, cacheToken) {
-        if (!this.hasInstance(cacheToken)) {
-            var factory = this._factories[token];
-            if (!factory) {
-                throw new errors_1.InvalidArgumentError("'" + token + "' is not registered.");
-            }
-            this._instances[cacheToken] = factory();
-        }
-        return this._instances[cacheToken];
-    };
-    return Registry;
-}());
-exports.default = Registry;
-
-
-/***/ }),
-/* 118 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-/// <reference path="../payment/bigpay-client.d.ts" />
-var bigpay_client_1 = __webpack_require__(119);
-function createPaymentClient(store) {
-    var paymentClient = bigpay_client_1.createClient();
-    store.subscribe(function (state) {
-        var config = state.config.getStoreConfig();
-        if (config) {
-            paymentClient.setHost(config.paymentSettings.bigpayBaseUrl);
-        }
-    }, function (state) { return state.config.getStoreConfig(); });
-    return paymentClient;
-}
-exports.default = createPaymentClient;
-
-
-/***/ }),
-/* 119 */
-/***/ (function(module, exports) {
-
-module.exports = require("@bigcommerce/bigpay-client");
-
-/***/ }),
-/* 120 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var form_poster_1 = __webpack_require__(121);
-var request_sender_1 = __webpack_require__(13);
-var script_loader_1 = __webpack_require__(33);
-var billing_1 = __webpack_require__(22);
-var checkout_1 = __webpack_require__(6);
-var order_1 = __webpack_require__(16);
-var remote_checkout_1 = __webpack_require__(20);
-var afterpay_1 = __webpack_require__(144);
-var amazon_pay_1 = __webpack_require__(37);
-var klarna_1 = __webpack_require__(147);
-var wepay_1 = __webpack_require__(149);
-var _1 = __webpack_require__(12);
-var payment_action_creator_1 = __webpack_require__(56);
-var payment_method_action_creator_1 = __webpack_require__(59);
-var payment_request_sender_1 = __webpack_require__(61);
-var payment_strategy_registry_1 = __webpack_require__(62);
-var strategies_1 = __webpack_require__(152);
-var braintree_1 = __webpack_require__(39);
-var square_1 = __webpack_require__(70);
-function createPaymentStrategyRegistry(store, client, paymentClient) {
-    var registry = new payment_strategy_registry_1.default(store, { defaultToken: 'creditcard' });
-    var scriptLoader = script_loader_1.getScriptLoader();
-    var braintreePaymentProcessor = braintree_1.createBraintreePaymentProcessor(scriptLoader);
-    var requestSender = request_sender_1.createRequestSender();
-    var checkoutRequestSender = new checkout_1.CheckoutRequestSender(requestSender);
-    var checkoutValidator = new checkout_1.CheckoutValidator(checkoutRequestSender);
-    var orderActionCreator = new order_1.OrderActionCreator(client, checkoutValidator);
-    var paymentActionCreator = new payment_action_creator_1.default(new payment_request_sender_1.default(paymentClient), orderActionCreator);
-    var paymentMethodActionCreator = new payment_method_action_creator_1.default(client);
-    var remoteCheckoutActionCreator = new remote_checkout_1.RemoteCheckoutActionCreator(new remote_checkout_1.RemoteCheckoutRequestSender(request_sender_1.createRequestSender()));
-    registry.register('afterpay', function () {
-        return new strategies_1.AfterpayPaymentStrategy(store, checkoutValidator, orderActionCreator, paymentActionCreator, paymentMethodActionCreator, remoteCheckoutActionCreator, new afterpay_1.AfterpayScriptLoader(scriptLoader));
-    });
-    registry.register('amazon', function () {
-        return new strategies_1.AmazonPayPaymentStrategy(store, orderActionCreator, new billing_1.BillingAddressActionCreator(client), remoteCheckoutActionCreator, new amazon_pay_1.AmazonPayScriptLoader(scriptLoader));
-    });
-    registry.register('creditcard', function () {
-        return new strategies_1.CreditCardPaymentStrategy(store, orderActionCreator, paymentActionCreator);
-    });
-    registry.register('klarna', function () {
-        return new strategies_1.KlarnaPaymentStrategy(store, orderActionCreator, paymentMethodActionCreator, remoteCheckoutActionCreator, new klarna_1.KlarnaScriptLoader(scriptLoader));
-    });
-    registry.register('legacy', function () {
-        return new strategies_1.LegacyPaymentStrategy(store, orderActionCreator);
-    });
-    registry.register('offline', function () {
-        return new strategies_1.OfflinePaymentStrategy(store, orderActionCreator);
-    });
-    registry.register('offsite', function () {
-        return new strategies_1.OffsitePaymentStrategy(store, orderActionCreator, paymentActionCreator);
-    });
-    registry.register('paypal', function () {
-        return new strategies_1.PaypalProPaymentStrategy(store, orderActionCreator, paymentActionCreator);
-    });
-    registry.register('paypalexpress', function () {
-        return new strategies_1.PaypalExpressPaymentStrategy(store, orderActionCreator, scriptLoader);
-    });
-    registry.register('paypalexpresscredit', function () {
-        return new strategies_1.PaypalExpressPaymentStrategy(store, orderActionCreator, scriptLoader);
-    });
-    registry.register('sagepay', function () {
-        return new strategies_1.SagePayPaymentStrategy(store, orderActionCreator, paymentActionCreator, form_poster_1.createFormPoster());
-    });
-    registry.register('squarev2', function () {
-        return new strategies_1.SquarePaymentStrategy(store, orderActionCreator, paymentActionCreator, new square_1.SquareScriptLoader(scriptLoader));
-    });
-    registry.register('nopaymentdatarequired', function () {
-        return new strategies_1.NoPaymentDataRequiredPaymentStrategy(store, orderActionCreator);
-    });
-    registry.register('braintree', function () {
-        return new strategies_1.BraintreeCreditCardPaymentStrategy(store, orderActionCreator, paymentActionCreator, paymentMethodActionCreator, braintreePaymentProcessor);
-    });
-    registry.register('braintreepaypal', function () {
-        return new strategies_1.BraintreePaypalPaymentStrategy(store, orderActionCreator, paymentActionCreator, paymentMethodActionCreator, braintreePaymentProcessor);
-    });
-    registry.register('braintreepaypalcredit', function () {
-        return new strategies_1.BraintreePaypalPaymentStrategy(store, orderActionCreator, paymentActionCreator, paymentMethodActionCreator, braintreePaymentProcessor, true);
-    });
-    registry.register('braintreevisacheckout', function () {
-        return new braintree_1.BraintreeVisaCheckoutPaymentStrategy(store, new checkout_1.CheckoutActionCreator(checkoutRequestSender), paymentMethodActionCreator, new _1.PaymentStrategyActionCreator(registry, orderActionCreator), paymentActionCreator, orderActionCreator, braintree_1.createBraintreeVisaCheckoutPaymentProcessor(scriptLoader), new braintree_1.VisaCheckoutScriptLoader(scriptLoader));
-    });
-    registry.register('wepay', function () {
-        return new strategies_1.WepayPaymentStrategy(store, orderActionCreator, paymentActionCreator, new wepay_1.WepayRiskClient(scriptLoader));
-    });
-    return registry;
-}
-exports.default = createPaymentStrategyRegistry;
-
-
-/***/ }),
-/* 121 */
-/***/ (function(module, exports) {
-
-module.exports = require("@bigcommerce/form-poster");
-
-/***/ }),
-/* 122 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var BillingAddressSelector = /** @class */ (function () {
-    function BillingAddressSelector(_quote) {
-        this._quote = _quote;
-    }
-    BillingAddressSelector.prototype.getBillingAddress = function () {
-        return this._quote.data && this._quote.data.billingAddress;
-    };
-    BillingAddressSelector.prototype.getUpdateError = function () {
-        return this._quote.errors.updateBillingAddressError;
-    };
-    BillingAddressSelector.prototype.isUpdating = function () {
-        return !!this._quote.statuses.isUpdatingBillingAddress;
-    };
-    BillingAddressSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], BillingAddressSelector);
-    return BillingAddressSelector;
-}());
-exports.default = BillingAddressSelector;
-
-
-/***/ }),
-/* 123 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var Observable_1 = __webpack_require__(5);
-var errors_1 = __webpack_require__(2);
-var billing_address_actions_1 = __webpack_require__(17);
-var BillingAddressActionCreator = /** @class */ (function () {
-    function BillingAddressActionCreator(_checkoutClient) {
-        this._checkoutClient = _checkoutClient;
-    }
-    BillingAddressActionCreator.prototype.updateAddress = function (address, options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressRequested));
-            _this._requestBillingAddressUpdate(store, address, options)
-                .then(function (_a) {
-                var body = _a.body;
-                observer.next(data_store_1.createAction(billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressSucceeded, body));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressFailed, response));
-            });
-        }); };
-    };
-    BillingAddressActionCreator.prototype._requestBillingAddressUpdate = function (store, address, options) {
-        var state = store.getState();
-        var checkout = state.checkout.getCheckout();
-        if (!checkout || !checkout.id) {
-            throw new errors_1.MissingDataError('Unable to update shipping address: "checkout.id" is missing.');
-        }
-        var billingAddress = state.billingAddress.getBillingAddress();
-        if (!billingAddress || !billingAddress.id) {
-            return this._checkoutClient.createBillingAddress(checkout.id, address, options);
-        }
-        // @todo: once we remove mappers, we should only rely on billingAddress.email
-        // as customer.email is empty for guests users.
-        var customer = state.customer.getCustomer();
-        var fallbackEmail = customer ? customer.email : '';
-        var updatedBillingAddress = tslib_1.__assign({}, address, { email: typeof address.email !== 'undefined' ? address.email : fallbackEmail, id: billingAddress.id });
-        return this._checkoutClient.updateBillingAddress(checkout.id, updatedBillingAddress, options);
-    };
-    return BillingAddressActionCreator;
-}());
-exports.default = BillingAddressActionCreator;
-
-
-/***/ }),
-/* 124 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var http_request_1 = __webpack_require__(15);
-var DEFAULT_PARAMS = {
-    include: [
-        'cart.lineItems.physicalItems.options',
-        'cart.lineItems.digitalItems.options',
-        'customer',
-        'promotions.banners',
-    ].join(','),
-};
-var BillingAddressRequestSender = /** @class */ (function () {
-    function BillingAddressRequestSender(_requestSender) {
-        this._requestSender = _requestSender;
-    }
-    BillingAddressRequestSender.prototype.createAddress = function (checkoutId, address, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/api/storefront/checkouts/" + checkoutId + "/billing-address";
-        var headers = { Accept: http_request_1.ContentType.JsonV1 };
-        return this._requestSender.post(url, { body: address, params: DEFAULT_PARAMS, headers: headers, timeout: timeout });
-    };
-    BillingAddressRequestSender.prototype.updateAddress = function (checkoutId, address, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var id = address.id, body = tslib_1.__rest(address, ["id"]);
-        var url = "/api/storefront/checkouts/" + checkoutId + "/billing-address/" + id;
-        var headers = { Accept: http_request_1.ContentType.JsonV1 };
-        return this._requestSender.put(url, { params: DEFAULT_PARAMS, body: body, headers: headers, timeout: timeout });
-    };
-    return BillingAddressRequestSender;
-}());
-exports.default = BillingAddressRequestSender;
-
-
-/***/ }),
-/* 125 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
-var checkout_1 = __webpack_require__(6);
-var billing_address_actions_1 = __webpack_require__(17);
-var DEFAULT_STATE = {};
-function billingAddressReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = billingAddressReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressSucceeded:
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return action.payload ? action.payload.billingAddress : data;
-        default:
-            return data;
-    }
-}
-
-
-/***/ }),
-/* 126 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var Observable_1 = __webpack_require__(5);
-var order_actions_1 = __webpack_require__(36);
-var OrderActionCreator = /** @class */ (function () {
-    function OrderActionCreator(_checkoutClient, _checkoutValidator) {
-        this._checkoutClient = _checkoutClient;
-        this._checkoutValidator = _checkoutValidator;
-    }
-    OrderActionCreator.prototype.loadOrder = function (orderId, options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(order_actions_1.OrderActionType.LoadOrderRequested));
-            _this._checkoutClient.loadOrder(orderId, options)
-                .then(function (response) {
-                observer.next(data_store_1.createAction(order_actions_1.OrderActionType.LoadOrderSucceeded, response.body));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(order_actions_1.OrderActionType.LoadOrderFailed, response));
-            });
-        });
-    };
-    OrderActionCreator.prototype.submitOrder = function (payload, options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(order_actions_1.OrderActionType.SubmitOrderRequested));
-            var state = store.getState();
-            var cart = state.cart.getCart();
-            _this._checkoutValidator.validate(cart, options)
-                .then(function () { return _this._checkoutClient.submitOrder(_this._mapToOrderRequestBody(payload), options); })
-                .then(function (response) {
-                observer.next(data_store_1.createAction(order_actions_1.OrderActionType.SubmitOrderSucceeded, response.body.data, tslib_1.__assign({}, response.body.meta, { token: response.headers.token })));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(order_actions_1.OrderActionType.SubmitOrderFailed, response));
-            });
-        }); };
-    };
-    OrderActionCreator.prototype.finalizeOrder = function (orderId, options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(order_actions_1.OrderActionType.FinalizeOrderRequested));
-            _this._checkoutClient.finalizeOrder(orderId, options)
-                .then(function (response) {
-                observer.next(data_store_1.createAction(order_actions_1.OrderActionType.FinalizeOrderSucceeded, response.body.data));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(order_actions_1.OrderActionType.FinalizeOrderFailed, response));
-            });
-        });
-    };
-    OrderActionCreator.prototype._mapToOrderRequestBody = function (payload) {
-        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
-        if (!payment) {
-            return order;
-        }
-        return tslib_1.__assign({}, payload, { payment: {
-                paymentData: payment.paymentData,
-                name: payment.methodId,
-                gateway: payment.gatewayId,
-            } });
-    };
-    return OrderActionCreator;
-}());
-exports.default = OrderActionCreator;
-
-
-/***/ }),
-/* 127 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var checkout_1 = __webpack_require__(6);
-var map_to_internal_order_1 = __webpack_require__(54);
-var order_actions_1 = __webpack_require__(36);
-var DEFAULT_STATE = {
-    errors: {},
-    meta: {},
-    statuses: {},
-};
-function orderReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-        errors: errorsReducer,
-        meta: metaReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = orderReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case order_actions_1.OrderActionType.LoadOrderSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, map_to_internal_order_1.default(action.payload)) : data;
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, map_to_internal_order_1.mapToInternalIncompleteOrder(action.payload)) : data;
-        case order_actions_1.OrderActionType.FinalizeOrderSucceeded:
-        case order_actions_1.OrderActionType.SubmitOrderSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, action.payload.order) : data;
-        default:
-            return data;
-    }
-}
-function metaReducer(meta, action) {
-    switch (action.type) {
-        case order_actions_1.OrderActionType.SubmitOrderSucceeded:
-            return action.payload ? tslib_1.__assign({}, meta, action.meta, { payment: action.payload.order && action.payload.order.payment }) : meta;
-        default:
-            return meta;
-    }
-}
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
-    switch (action.type) {
-        case order_actions_1.OrderActionType.LoadOrderRequested:
-        case order_actions_1.OrderActionType.LoadOrderSucceeded:
-            return tslib_1.__assign({}, errors, { loadError: undefined });
-        case order_actions_1.OrderActionType.LoadOrderFailed:
-            return tslib_1.__assign({}, errors, { loadError: action.payload });
-        default:
-            return errors;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
-    switch (action.type) {
-        case order_actions_1.OrderActionType.LoadOrderRequested:
-            return tslib_1.__assign({}, statuses, { isLoading: true });
-        case order_actions_1.OrderActionType.LoadOrderSucceeded:
-        case order_actions_1.OrderActionType.LoadOrderFailed:
-            return tslib_1.__assign({}, statuses, { isLoading: false });
-        default:
-            return statuses;
-    }
-}
-
-
-/***/ }),
-/* 128 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
-var Observable_1 = __webpack_require__(5);
-var errors_1 = __webpack_require__(2);
-var coupon_actions_1 = __webpack_require__(31);
-var CouponActionCreator = /** @class */ (function () {
-    function CouponActionCreator(_couponRequestSender) {
-        this._couponRequestSender = _couponRequestSender;
-    }
-    CouponActionCreator.prototype.applyCoupon = function (code, options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var state = store.getState();
-            var checkout = state.checkout.getCheckout();
-            if (!checkout) {
-                throw new errors_1.MissingDataError('Unable to apply coupon because "checkout" data is missing.');
-            }
-            observer.next(data_store_1.createAction(coupon_actions_1.CouponActionType.ApplyCouponRequested));
-            _this._couponRequestSender.applyCoupon(checkout.id, code, options)
-                .then(function (_a) {
-                var body = _a.body;
-                observer.next(data_store_1.createAction(coupon_actions_1.CouponActionType.ApplyCouponSucceeded, body));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(coupon_actions_1.CouponActionType.ApplyCouponFailed, response));
-            });
-        }); };
-    };
-    CouponActionCreator.prototype.removeCoupon = function (code, options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var state = store.getState();
-            var checkout = state.checkout.getCheckout();
-            if (!checkout) {
-                throw new errors_1.MissingDataError('Unable to remove coupon because "checkout" data is missing.');
-            }
-            observer.next(data_store_1.createAction(coupon_actions_1.CouponActionType.RemoveCouponRequested));
-            _this._couponRequestSender.removeCoupon(checkout.id, code, options)
-                .then(function (_a) {
-                var body = _a.body;
-                observer.next(data_store_1.createAction(coupon_actions_1.CouponActionType.RemoveCouponSucceeded, body));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(coupon_actions_1.CouponActionType.RemoveCouponFailed, response));
-            });
-        }); };
-    };
-    return CouponActionCreator;
-}());
-exports.default = CouponActionCreator;
-
-
-/***/ }),
-/* 129 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var checkout_1 = __webpack_require__(6);
-var http_request_1 = __webpack_require__(15);
-var CouponRequestSender = /** @class */ (function () {
-    function CouponRequestSender(_requestSender) {
-        this._requestSender = _requestSender;
-    }
-    CouponRequestSender.prototype.applyCoupon = function (checkoutId, couponCode, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/api/storefront/checkouts/" + checkoutId + "/coupons";
-        var headers = { Accept: http_request_1.ContentType.JsonV1 };
-        return this._requestSender.post(url, {
-            headers: headers,
-            timeout: timeout,
-            params: {
-                include: checkout_1.CheckoutDefaultIncludes.join(','),
-            },
-            body: { couponCode: couponCode },
-        });
-    };
-    CouponRequestSender.prototype.removeCoupon = function (checkoutId, couponCode, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/api/storefront/checkouts/" + checkoutId + "/coupons/" + couponCode;
-        var headers = { Accept: http_request_1.ContentType.JsonV1 };
-        return this._requestSender.delete(url, {
-            headers: headers,
-            timeout: timeout,
-            params: {
-                include: checkout_1.CheckoutDefaultIncludes.join(','),
-            },
-        });
-    };
-    return CouponRequestSender;
-}());
-exports.default = CouponRequestSender;
-
-
-/***/ }),
-/* 130 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var CouponSelector = /** @class */ (function () {
-    function CouponSelector(_coupon) {
-        this._coupon = _coupon;
-    }
-    CouponSelector.prototype.getRemoveError = function () {
-        return this._coupon.errors.removeCouponError;
-    };
-    CouponSelector.prototype.getApplyError = function () {
-        return this._coupon.errors.applyCouponError;
-    };
-    CouponSelector.prototype.isApplying = function () {
-        return !!this._coupon.statuses.isApplyingCoupon;
-    };
-    CouponSelector.prototype.isRemoving = function () {
-        return !!this._coupon.statuses.isRemovingCoupon;
-    };
-    CouponSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], CouponSelector);
-    return CouponSelector;
-}());
-exports.default = CouponSelector;
-
-
-/***/ }),
-/* 131 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var checkout_1 = __webpack_require__(6);
-var coupon_actions_1 = __webpack_require__(31);
-var DEFAULT_STATE = {
-    errors: {},
-    statuses: {},
-};
-function couponReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-        errors: errorsReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = couponReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return action.payload ? action.payload.coupons : data;
-        default:
-            return data;
-    }
-}
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = {}; }
-    switch (action.type) {
-        case coupon_actions_1.CouponActionType.ApplyCouponRequested:
-        case coupon_actions_1.CouponActionType.ApplyCouponSucceeded:
-            return tslib_1.__assign({}, errors, { applyCouponError: undefined });
-        case coupon_actions_1.CouponActionType.ApplyCouponFailed:
-            return tslib_1.__assign({}, errors, { applyCouponError: action.payload });
-        case coupon_actions_1.CouponActionType.RemoveCouponRequested:
-        case coupon_actions_1.CouponActionType.RemoveCouponSucceeded:
-            return tslib_1.__assign({}, errors, { removeCouponError: undefined });
-        case coupon_actions_1.CouponActionType.RemoveCouponFailed:
-            return tslib_1.__assign({}, errors, { removeCouponError: action.payload });
-        default:
-            return errors;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = {}; }
-    switch (action.type) {
-        case coupon_actions_1.CouponActionType.ApplyCouponRequested:
-            return tslib_1.__assign({}, statuses, { isApplyingCoupon: true });
-        case coupon_actions_1.CouponActionType.ApplyCouponSucceeded:
-        case coupon_actions_1.CouponActionType.ApplyCouponFailed:
-            return tslib_1.__assign({}, statuses, { isApplyingCoupon: false });
-        case coupon_actions_1.CouponActionType.RemoveCouponRequested:
-            return tslib_1.__assign({}, statuses, { isRemovingCoupon: true });
-        case coupon_actions_1.CouponActionType.RemoveCouponSucceeded:
-        case coupon_actions_1.CouponActionType.RemoveCouponFailed:
-            return tslib_1.__assign({}, statuses, { isRemovingCoupon: false });
-        default:
-            return statuses;
-    }
-}
-
-
-/***/ }),
-/* 132 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
-var Observable_1 = __webpack_require__(5);
-var errors_1 = __webpack_require__(2);
-var gift_certificate_actions_1 = __webpack_require__(32);
-var GiftCertificateActionCreator = /** @class */ (function () {
-    function GiftCertificateActionCreator(_giftCertificateRequestSender) {
-        this._giftCertificateRequestSender = _giftCertificateRequestSender;
-    }
-    GiftCertificateActionCreator.prototype.applyGiftCertificate = function (giftCertificate, options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var state = store.getState();
-            var checkout = state.checkout.getCheckout();
-            if (!checkout) {
-                throw new errors_1.MissingDataError('Unable to apply gift certificate because "checkout" data is missing.');
-            }
-            observer.next(data_store_1.createAction(gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateRequested));
-            _this._giftCertificateRequestSender.applyGiftCertificate(checkout.id, giftCertificate, options)
-                .then(function (_a) {
-                var body = _a.body;
-                observer.next(data_store_1.createAction(gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateSucceeded, body));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateFailed, response));
-            });
-        }); };
-    };
-    GiftCertificateActionCreator.prototype.removeGiftCertificate = function (giftCertificate, options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var state = store.getState();
-            var checkout = state.checkout.getCheckout();
-            if (!checkout) {
-                throw new errors_1.MissingDataError('Unable to remove gift certificate because "checkout" data is missing.');
-            }
-            observer.next(data_store_1.createAction(gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateRequested));
-            _this._giftCertificateRequestSender.removeGiftCertificate(checkout.id, giftCertificate, options)
-                .then(function (_a) {
-                var body = _a.body;
-                observer.next(data_store_1.createAction(gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateSucceeded, body));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateFailed, response));
-            });
-        }); };
-    };
-    return GiftCertificateActionCreator;
-}());
-exports.default = GiftCertificateActionCreator;
-
-
-/***/ }),
-/* 133 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var checkout_1 = __webpack_require__(6);
-var http_request_1 = __webpack_require__(15);
-var GiftCertificateRequestSender = /** @class */ (function () {
-    function GiftCertificateRequestSender(_requestSender) {
-        this._requestSender = _requestSender;
-    }
-    GiftCertificateRequestSender.prototype.applyGiftCertificate = function (checkoutId, giftCertificateCode, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/api/storefront/checkouts/" + checkoutId + "/gift-certificates";
-        var headers = { Accept: http_request_1.ContentType.JsonV1 };
-        return this._requestSender.post(url, {
-            headers: headers,
-            timeout: timeout,
-            params: {
-                include: checkout_1.CheckoutDefaultIncludes.join(','),
-            },
-            body: { giftCertificateCode: giftCertificateCode },
-        });
-    };
-    GiftCertificateRequestSender.prototype.removeGiftCertificate = function (checkoutId, giftCertificateCode, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/api/storefront/checkouts/" + checkoutId + "/gift-certificates/" + giftCertificateCode;
-        var headers = { Accept: http_request_1.ContentType.JsonV1 };
-        return this._requestSender.delete(url, {
-            headers: headers,
-            timeout: timeout,
-            params: {
-                include: checkout_1.CheckoutDefaultIncludes.join(','),
-            },
-        });
-    };
-    return GiftCertificateRequestSender;
-}());
-exports.default = GiftCertificateRequestSender;
-
-
-/***/ }),
-/* 134 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var GiftCertificateSelector = /** @class */ (function () {
-    function GiftCertificateSelector(_giftCertificate) {
-        this._giftCertificate = _giftCertificate;
-    }
-    GiftCertificateSelector.prototype.getRemoveError = function () {
-        return this._giftCertificate.errors.removeGiftCertificateError;
-    };
-    GiftCertificateSelector.prototype.getApplyError = function () {
-        return this._giftCertificate.errors.applyGiftCertificateError;
-    };
-    GiftCertificateSelector.prototype.isApplying = function () {
-        return !!this._giftCertificate.statuses.isApplyingGiftCertificate;
-    };
-    GiftCertificateSelector.prototype.isRemoving = function () {
-        return !!this._giftCertificate.statuses.isRemovingGiftCertificate;
-    };
-    GiftCertificateSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], GiftCertificateSelector);
-    return GiftCertificateSelector;
-}());
-exports.default = GiftCertificateSelector;
-
-
-/***/ }),
-/* 135 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var checkout_1 = __webpack_require__(6);
-var gift_certificate_actions_1 = __webpack_require__(32);
-var DEFAULT_STATE = {
-    errors: {},
-    statuses: {},
-};
-function giftCertificateReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-        errors: errorsReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = giftCertificateReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return action.payload ? action.payload.giftCertificates : data;
-        default:
-            return data;
-    }
-}
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
-    switch (action.type) {
-        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateRequested:
-        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateSucceeded:
-            return tslib_1.__assign({}, errors, { applyGiftCertificateError: undefined });
-        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateFailed:
-            return tslib_1.__assign({}, errors, { applyGiftCertificateError: action.payload });
-        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateRequested:
-        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateSucceeded:
-            return tslib_1.__assign({}, errors, { removeGiftCertificateError: undefined });
-        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateFailed:
-            return tslib_1.__assign({}, errors, { removeGiftCertificateError: action.payload });
-        default:
-            return errors;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
-    switch (action.type) {
-        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateRequested:
-            return tslib_1.__assign({}, statuses, { isApplyingGiftCertificate: true });
-        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateSucceeded:
-        case gift_certificate_actions_1.GiftCertificateActionType.ApplyGiftCertificateFailed:
-            return tslib_1.__assign({}, statuses, { isApplyingGiftCertificate: false });
-        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateRequested:
-            return tslib_1.__assign({}, statuses, { isRemovingGiftCertificate: true });
-        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateSucceeded:
-        case gift_certificate_actions_1.GiftCertificateActionType.RemoveGiftCertificateFailed:
-            return tslib_1.__assign({}, statuses, { isRemovingGiftCertificate: false });
-        default:
-            return statuses;
-    }
-}
-
-
-/***/ }),
-/* 136 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var couponTypes = [
-    'per_item_discount',
-    'percentage_discount',
-    'per_total_discount',
-    'shipping_discount',
-    'free_shipping',
-];
-function mapToInternalCoupon(coupon) {
-    return {
-        code: coupon.code,
-        discount: coupon.displayName,
-        discountType: couponTypes.indexOf(coupon.couponType),
-    };
-}
-exports.default = mapToInternalCoupon;
-
-
-/***/ }),
-/* 137 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-function mapToInternalGiftCertificate(giftCertificate) {
-    return {
-        code: giftCertificate.code,
-        discountedAmount: giftCertificate.used,
-        remainingBalance: giftCertificate.balance - giftCertificate.used,
-        giftCertificate: {
-            balance: giftCertificate.balance,
-            code: giftCertificate.code,
-            purchaseDate: giftCertificate.purchaseDate,
-        },
-    };
-}
-exports.default = mapToInternalGiftCertificate;
-
-
-/***/ }),
-/* 138 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var http_request_1 = __webpack_require__(15);
-var DEFAULT_PARAMS = {
-    include: [
-        'payments',
-        'lineItems.physicalItems.socialMedia',
-        'lineItems.digitalItems.socialMedia',
-    ].join(','),
-};
-var OrderRequestSender = /** @class */ (function () {
-    function OrderRequestSender(_requestSender) {
-        this._requestSender = _requestSender;
-    }
-    OrderRequestSender.prototype.loadOrder = function (orderId, _a) {
-        var _b = _a === void 0 ? {} : _a, timeout = _b.timeout, params = _b.params;
-        var url = "/api/storefront/orders/" + orderId;
-        var headers = { Accept: http_request_1.ContentType.JsonV1 };
-        return this._requestSender.get(url, {
-            params: DEFAULT_PARAMS,
-            headers: headers,
-            timeout: timeout,
-        });
-    };
-    OrderRequestSender.prototype.submitOrder = function (body, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = '/internalapi/v1/checkout/order';
-        return this._requestSender.post(url, { body: body, timeout: timeout });
-    };
-    OrderRequestSender.prototype.finalizeOrder = function (orderId, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/internalapi/v1/checkout/order/" + orderId;
-        return this._requestSender.post(url, { timeout: timeout });
-    };
-    return OrderRequestSender;
-}());
-exports.default = OrderRequestSender;
-
-
-/***/ }),
-/* 139 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var paymentStatusTypes = __webpack_require__(19);
-var OrderSelector = /** @class */ (function () {
-    function OrderSelector(_order, _customer, _cart) {
-        this._order = _order;
-        this._customer = _customer;
-        this._cart = _cart;
-    }
-    OrderSelector.prototype.getOrder = function () {
-        return this._order.data;
-    };
-    OrderSelector.prototype.getOrderMeta = function () {
-        return {
-            deviceFingerprint: this._order.meta && this._order.meta.deviceFingerprint,
-        };
-    };
-    OrderSelector.prototype.getPaymentAuthToken = function () {
-        return this._order.meta && this._order.meta.token;
-    };
-    OrderSelector.prototype.getInternalOrderPayment = function () {
-        return this._order.meta && this._order.meta.payment;
-    };
-    OrderSelector.prototype.isPaymentDataRequired = function (useStoreCredit) {
-        if (useStoreCredit === void 0) { useStoreCredit = false; }
-        var grandTotal = this._cart.data && this._cart.data.grandTotal && this._cart.data.grandTotal.amount || 0;
-        var storeCredit = this._customer.data && this._customer.data.storeCredit || 0;
-        return (useStoreCredit ? grandTotal - storeCredit : grandTotal) > 0;
-    };
-    OrderSelector.prototype.isPaymentDataSubmitted = function (paymentMethod) {
-        var _a = (this.getOrder() || {}).payment, payment = _a === void 0 ? {} : _a;
-        return !!(paymentMethod && paymentMethod.nonce) ||
-            payment.status === paymentStatusTypes.ACKNOWLEDGE ||
-            payment.status === paymentStatusTypes.FINALIZE;
-    };
-    OrderSelector.prototype.getLoadError = function () {
-        return this._order.errors.loadError;
-    };
-    OrderSelector.prototype.isLoading = function () {
-        return !!this._order.statuses.isLoading;
-    };
-    OrderSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], OrderSelector);
-    return OrderSelector;
-}());
-exports.default = OrderSelector;
-
-
-/***/ }),
-/* 140 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
-var Observable_1 = __webpack_require__(5);
-var actionTypes = __webpack_require__(55);
-/**
- * @todo Convert this file into TypeScript properly
- * i.e.: Action<T>
- */
-var RemoteCheckoutActionCreator = /** @class */ (function () {
-    function RemoteCheckoutActionCreator(_remoteCheckoutRequestSender) {
-        this._remoteCheckoutRequestSender = _remoteCheckoutRequestSender;
-    }
-    RemoteCheckoutActionCreator.prototype.initializeBilling = function (methodId, params, options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_BILLING_REQUESTED, undefined, { methodId: methodId }));
-            _this._remoteCheckoutRequestSender.initializeBilling(methodId, params, options)
-                .then(function (_a) {
-                var _b = _a.body, body = _b === void 0 ? {} : _b;
-                observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_BILLING_SUCCEEDED, body, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(actionTypes.INITIALIZE_REMOTE_BILLING_FAILED, response, { methodId: methodId }));
-            });
-        });
-    };
-    RemoteCheckoutActionCreator.prototype.initializeShipping = function (methodId, params, options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_SHIPPING_REQUESTED, undefined, { methodId: methodId }));
-            _this._remoteCheckoutRequestSender.initializeShipping(methodId, params, options)
-                .then(function (_a) {
-                var _b = _a.body, body = _b === void 0 ? {} : _b;
-                observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_SHIPPING_SUCCEEDED, body, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(actionTypes.INITIALIZE_REMOTE_SHIPPING_FAILED, response, { methodId: methodId }));
-            });
-        });
-    };
-    RemoteCheckoutActionCreator.prototype.initializePayment = function (methodId, params, options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_PAYMENT_REQUESTED, undefined, { methodId: methodId }));
-            _this._remoteCheckoutRequestSender.initializePayment(methodId, params, options)
-                .then(function (_a) {
-                var _b = _a.body, body = _b === void 0 ? {} : _b;
-                observer.next(data_store_1.createAction(actionTypes.INITIALIZE_REMOTE_PAYMENT_SUCCEEDED, body, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(actionTypes.INITIALIZE_REMOTE_PAYMENT_FAILED, response, { methodId: methodId }));
-            });
-        });
-    };
-    RemoteCheckoutActionCreator.prototype.loadSettings = function (methodId, options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(actionTypes.LOAD_REMOTE_SETTINGS_REQUESTED, undefined, { methodId: methodId }));
-            _this._remoteCheckoutRequestSender.loadSettings(methodId, options)
-                .then(function (_a) {
-                var body = _a.body;
-                observer.next(data_store_1.createAction(actionTypes.LOAD_REMOTE_SETTINGS_SUCCEEDED, body, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(actionTypes.LOAD_REMOTE_SETTINGS_FAILED, response, { methodId: methodId }));
-            });
-        });
-    };
-    RemoteCheckoutActionCreator.prototype.signOut = function (methodId, options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(actionTypes.SIGN_OUT_REMOTE_CUSTOMER_REQUESTED, undefined, { methodId: methodId }));
-            _this._remoteCheckoutRequestSender.signOut(methodId, options)
-                .then(function () {
-                observer.next(data_store_1.createAction(actionTypes.SIGN_OUT_REMOTE_CUSTOMER_SUCCEEDED, undefined, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(actionTypes.SIGN_OUT_REMOTE_CUSTOMER_FAILED, response, { methodId: methodId }));
-            });
-        });
-    };
-    RemoteCheckoutActionCreator.prototype.updateCheckout = function (methodId, data) {
-        return data_store_1.createAction(actionTypes.UPDATE_REMOTE_CHECKOUT, data, { methodId: methodId });
-    };
-    return RemoteCheckoutActionCreator;
-}());
-exports.default = RemoteCheckoutActionCreator;
-
-
-/***/ }),
-/* 141 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-/**
- * @todo Convert this file into TypeScript properly
- */
-var RemoteCheckoutRequestSender = /** @class */ (function () {
-    function RemoteCheckoutRequestSender(_requestSender) {
-        this._requestSender = _requestSender;
-    }
-    RemoteCheckoutRequestSender.prototype.initializeBilling = function (methodName, params, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/remote-checkout/" + methodName + "/billing";
-        return this._requestSender.get(url, { params: params, timeout: timeout });
-    };
-    RemoteCheckoutRequestSender.prototype.initializeShipping = function (methodName, params, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/remote-checkout/" + methodName + "/shipping";
-        return this._requestSender.get(url, { params: params, timeout: timeout });
-    };
-    RemoteCheckoutRequestSender.prototype.initializePayment = function (methodName, params, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/remote-checkout/" + methodName + "/payment";
-        return this._requestSender.get(url, { params: params, timeout: timeout });
-    };
-    RemoteCheckoutRequestSender.prototype.loadSettings = function (methodName, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/remote-checkout/" + methodName + "/settings";
-        return this._requestSender.get(url, { timeout: timeout });
-    };
-    RemoteCheckoutRequestSender.prototype.signOut = function (methodName, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/remote-checkout/" + methodName + "/signout";
-        return this._requestSender.get(url, { timeout: timeout });
-    };
-    RemoteCheckoutRequestSender.prototype.generateToken = function (_a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = '/remote-checkout-token';
-        return this._requestSender.get(url, { timeout: timeout });
-    };
-    RemoteCheckoutRequestSender.prototype.trackAuthorizationEvent = function (_a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = '/remote-checkout/events/shopper-checkout-service-provider-authorization-requested';
-        return this._requestSender.post(url, { timeout: timeout });
-    };
-    return RemoteCheckoutRequestSender;
-}());
-exports.default = RemoteCheckoutRequestSender;
-
-
-/***/ }),
-/* 142 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var RemoteCheckoutSelector = /** @class */ (function () {
-    function RemoteCheckoutSelector(_remoteCheckout) {
-        this._remoteCheckout = _remoteCheckout;
-    }
-    RemoteCheckoutSelector.prototype.getCheckout = function (methodId) {
-        return this._remoteCheckout.data[methodId];
-    };
-    RemoteCheckoutSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], RemoteCheckoutSelector);
-    return RemoteCheckoutSelector;
-}());
-exports.default = RemoteCheckoutSelector;
-
-
-/***/ }),
-/* 143 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var actionTypes = __webpack_require__(55);
-var DEFAULT_STATE = {
-    data: {},
-};
-function remoteCheckoutReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    if (!action.meta || !action.meta.methodId) {
-        return state;
-    }
-    var reducer = data_store_1.combineReducers({
-        data: data_store_1.combineReducers((_a = {},
-            _a[action.meta.methodId] = dataReducer,
-            _a)),
-    });
-    return reducer(state, action);
-    var _a;
-}
-exports.default = remoteCheckoutReducer;
-function dataReducer(data, action) {
-    if (data === void 0) { data = {}; }
-    switch (action.type) {
-        case actionTypes.INITIALIZE_REMOTE_BILLING_SUCCEEDED:
-            return tslib_1.__assign({}, data, { billing: action.payload.billing });
-        case actionTypes.INITIALIZE_REMOTE_SHIPPING_SUCCEEDED:
-            return tslib_1.__assign({}, data, { shipping: action.payload.shipping });
-        case actionTypes.LOAD_REMOTE_SETTINGS_SUCCEEDED:
-            return tslib_1.__assign({}, data, { settings: action.payload });
-        case actionTypes.UPDATE_REMOTE_CHECKOUT:
-            return tslib_1.__assign({}, data, action.payload);
-        default:
-            return data;
-    }
-}
-
-
-/***/ }),
-/* 144 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var afterpay_script_loader_1 = __webpack_require__(145);
-exports.AfterpayScriptLoader = afterpay_script_loader_1.default;
-
-
-/***/ }),
-/* 145 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var SCRIPTS_DEFAULT = {
-    PROD: '//portal.afterpay.com/afterpay-async.js',
-    SANDBOX: '//portal-sandbox.afterpay.com/afterpay-async.js',
-};
-var SCRIPTS_US = {
-    PROD: '//portal.afterpay.com/afterpay-async.js',
-    SANDBOX: '//portal.us-sandbox.afterpay.com/afterpay-async.js',
-};
-/** Class responsible for loading the Afterpay SDK */
-var AfterpayScriptLoader = /** @class */ (function () {
-    function AfterpayScriptLoader(_scriptLoader) {
-        this._scriptLoader = _scriptLoader;
-    }
-    /**
-     * Loads the appropriate Afterpay SDK depending on the payment method data.
-     * @param method the payment method data
-     */
-    AfterpayScriptLoader.prototype.load = function (method, countryCode) {
-        var testMode = method.config.testMode || false;
-        var scriptURI = this._getScriptURI(countryCode, testMode);
-        return this._scriptLoader.loadScript(scriptURI)
-            .then(function () { return window.AfterPay; });
-    };
-    AfterpayScriptLoader.prototype._getScriptURI = function (countryCode, testMode) {
-        if (countryCode === 'US') {
-            return testMode ? SCRIPTS_US.SANDBOX : SCRIPTS_US.PROD;
-        }
-        return testMode ? SCRIPTS_DEFAULT.SANDBOX : SCRIPTS_DEFAULT.PROD;
-    };
-    return AfterpayScriptLoader;
-}());
-exports.default = AfterpayScriptLoader;
-
-
-/***/ }),
-/* 146 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var AmazonPayScriptLoader = /** @class */ (function () {
-    function AmazonPayScriptLoader(_scriptLoader) {
-        this._scriptLoader = _scriptLoader;
-        this._window = window;
-    }
-    AmazonPayScriptLoader.prototype.loadWidget = function (method, onPaymentReady) {
-        var _a = method.config, merchantId = _a.merchantId, testMode = _a.testMode, _b = method.initializationData, _c = (_b === void 0 ? {} : _b).region, region = _c === void 0 ? 'us' : _c;
-        var url = 'https://' +
-            (region.toLowerCase() !== 'us' ? 'static-eu.' : 'static-na.') +
-            'payments-amazon.com/OffAmazonPayments/' +
-            (region.toLowerCase() + "/") +
-            (testMode ? 'sandbox/' : '') +
-            (region.toLowerCase() !== 'us' ? 'lpa/' : '') +
-            ("js/Widgets.js?sellerId=" + merchantId);
-        this._configureWidget(method, onPaymentReady);
-        return this._scriptLoader.loadScript(url);
-    };
-    AmazonPayScriptLoader.prototype._configureWidget = function (method, onPaymentReady) {
-        var _this = this;
-        var onLoginReady = function () {
-            if (!_this._window.amazon) {
-                return;
-            }
-            _this._window.amazon.Login.setClientId(method.initializationData.clientId);
-            _this._window.amazon.Login.setUseCookie(true);
-        };
-        if (this._window.amazon && this._window.amazon.Login) {
-            onLoginReady();
-        }
-        else {
-            this._window.onAmazonLoginReady = onLoginReady;
-        }
-        if (this._window.OffAmazonPayments && onPaymentReady) {
-            onPaymentReady();
-        }
-        else {
-            this._window.onAmazonPaymentsReady = onPaymentReady;
-        }
-    };
-    return AmazonPayScriptLoader;
-}());
-exports.default = AmazonPayScriptLoader;
-
-
-/***/ }),
-/* 147 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var klarna_script_loader_1 = __webpack_require__(148);
-exports.KlarnaScriptLoader = klarna_script_loader_1.default;
-
-
-/***/ }),
-/* 148 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var SDK_URL = '//credit.klarnacdn.net/lib/v1/api.js';
-var KlarnaScriptLoader = /** @class */ (function () {
-    function KlarnaScriptLoader(_scriptLoader) {
-        this._scriptLoader = _scriptLoader;
-    }
-    KlarnaScriptLoader.prototype.load = function () {
-        return this._scriptLoader.loadScript(SDK_URL)
-            .then(function () { return window.Klarna.Credit; });
-    };
-    return KlarnaScriptLoader;
-}());
-exports.default = KlarnaScriptLoader;
-
-
-/***/ }),
-/* 149 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var wepay_risk_client_1 = __webpack_require__(150);
-exports.WepayRiskClient = wepay_risk_client_1.default;
-
-
-/***/ }),
-/* 150 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var errors_1 = __webpack_require__(2);
-var SCRIPT_SRC = '//static.wepay.com/min/js/risk.1.latest.js';
-var WepayRiskClient = /** @class */ (function () {
-    function WepayRiskClient(_scriptLoader) {
-        this._scriptLoader = _scriptLoader;
-    }
-    WepayRiskClient.prototype.initialize = function () {
-        var _this = this;
-        return this._scriptLoader
-            .loadScript(SCRIPT_SRC)
-            .then(function () { return _this._riskClient = window.WePay.risk; })
-            .then(function () { return _this; });
-    };
-    WepayRiskClient.prototype.getRiskToken = function () {
-        if (!this._riskClient) {
-            throw new errors_1.NotInitializedError();
-        }
-        this._riskClient.generate_risk_token();
-        return this._riskClient.get_risk_token();
-    };
-    return WepayRiskClient;
-}());
-exports.default = WepayRiskClient;
-
-
-/***/ }),
-/* 151 */
-/***/ (function(module, exports) {
-
-module.exports = require("rxjs/observable/defer");
-
-/***/ }),
-/* 152 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var afterpay_payment_strategy_1 = __webpack_require__(153);
-exports.AfterpayPaymentStrategy = afterpay_payment_strategy_1.default;
-var amazon_pay_payment_strategy_1 = __webpack_require__(158);
-exports.AmazonPayPaymentStrategy = amazon_pay_payment_strategy_1.default;
-var credit_card_payment_strategy_1 = __webpack_require__(65);
-exports.CreditCardPaymentStrategy = credit_card_payment_strategy_1.default;
-var klarna_payment_strategy_1 = __webpack_require__(163);
-exports.KlarnaPaymentStrategy = klarna_payment_strategy_1.default;
-var legacy_payment_strategy_1 = __webpack_require__(164);
-exports.LegacyPaymentStrategy = legacy_payment_strategy_1.default;
-var no_payment_data_required_strategy_1 = __webpack_require__(165);
-exports.NoPaymentDataRequiredPaymentStrategy = no_payment_data_required_strategy_1.default;
-var offline_payment_strategy_1 = __webpack_require__(166);
-exports.OfflinePaymentStrategy = offline_payment_strategy_1.default;
-var offsite_payment_strategy_1 = __webpack_require__(167);
-exports.OffsitePaymentStrategy = offsite_payment_strategy_1.default;
-var payment_strategy_1 = __webpack_require__(7);
-exports.PaymentStrategy = payment_strategy_1.default;
-var paypal_express_payment_strategy_1 = __webpack_require__(168);
-exports.PaypalExpressPaymentStrategy = paypal_express_payment_strategy_1.default;
-var paypal_pro_payment_strategy_1 = __webpack_require__(169);
-exports.PaypalProPaymentStrategy = paypal_pro_payment_strategy_1.default;
-var sage_pay_payment_strategy_1 = __webpack_require__(170);
-exports.SagePayPaymentStrategy = sage_pay_payment_strategy_1.default;
-var wepay_payment_strategy_1 = __webpack_require__(171);
-exports.WepayPaymentStrategy = wepay_payment_strategy_1.default;
-var braintree_1 = __webpack_require__(39);
-exports.BraintreeCreditCardPaymentStrategy = braintree_1.BraintreeCreditCardPaymentStrategy;
-exports.BraintreePaypalPaymentStrategy = braintree_1.BraintreePaypalPaymentStrategy;
-exports.BraintreeVisaCheckoutPaymentStrategy = braintree_1.BraintreeVisaCheckoutPaymentStrategy;
-var square_1 = __webpack_require__(70);
-exports.SquarePaymentStrategy = square_1.SquarePaymentStrategy;
-
-
-/***/ }),
-/* 153 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var errors_2 = __webpack_require__(10);
-var payment_strategy_1 = __webpack_require__(7);
-var AfterpayPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(AfterpayPaymentStrategy, _super);
-    function AfterpayPaymentStrategy(store, _checkoutValidator, _orderActionCreator, _paymentActionCreator, _paymentMethodActionCreator, _remoteCheckoutActionCreator, _afterpayScriptLoader) {
-        var _this = _super.call(this, store) || this;
-        _this._checkoutValidator = _checkoutValidator;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._paymentActionCreator = _paymentActionCreator;
-        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
-        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
-        _this._afterpayScriptLoader = _afterpayScriptLoader;
-        return _this;
-    }
-    AfterpayPaymentStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        if (this._isInitialized) {
-            return _super.prototype.initialize.call(this, options);
-        }
-        var state = this._store.getState();
-        var paymentMethod = state.paymentMethods.getPaymentMethod(options.methodId, options.gatewayId);
-        var config = state.config.getStoreConfig();
-        var storeCountryName = config ? config.storeProfile.storeCountry : '';
-        if (!paymentMethod) {
-            throw new errors_1.MissingDataError("Unable to initialize because \"paymentMethod (" + options.methodId + ")\" data is missing.");
-        }
-        return this._afterpayScriptLoader.load(paymentMethod, this._mapCountryToISO2(storeCountryName))
-            .then(function (afterpaySdk) {
-            _this._afterpaySdk = afterpaySdk;
-        })
-            .then(function () { return _super.prototype.initialize.call(_this, options); });
-    };
-    AfterpayPaymentStrategy.prototype.deinitialize = function (options) {
-        if (!this._isInitialized) {
-            return _super.prototype.deinitialize.call(this, options);
-        }
-        if (this._afterpaySdk) {
-            this._afterpaySdk = undefined;
-        }
-        return _super.prototype.deinitialize.call(this, options);
-    };
-    AfterpayPaymentStrategy.prototype.execute = function (payload, options) {
-        var _this = this;
-        var paymentId = payload.payment && payload.payment.gatewayId;
-        if (!paymentId) {
-            throw new errors_2.PaymentArgumentInvalidError(['payment.gatewayId']);
-        }
-        var useStoreCredit = !!payload.useStoreCredit;
-        var customerMessage = payload.customerMessage ? payload.customerMessage : '';
-        var state = this._store.getState();
-        var config = state.config.getStoreConfig();
-        var storeCountryName = config ? config.storeProfile.storeCountry : '';
-        return this._store.dispatch(this._remoteCheckoutActionCreator.initializePayment(paymentId, { useStoreCredit: useStoreCredit, customerMessage: customerMessage }))
-            .then(function (state) { return _this._checkoutValidator.validate(state.cart.getCart(), options); })
-            .then(function () { return _this._store.dispatch(_this._paymentMethodActionCreator.loadPaymentMethod(paymentId, options)); })
-            .then(function (state) { return _this._displayModal(storeCountryName, state.paymentMethods.getPaymentMethod(paymentId)); })
-            // Afterpay will handle the rest of the flow so return a promise that doesn't really resolve
-            .then(function () { return new Promise(function () { }); });
-    };
-    AfterpayPaymentStrategy.prototype.finalize = function (options) {
-        var _this = this;
-        return this._store.dispatch(this._remoteCheckoutActionCreator.loadSettings(options.methodId))
-            .then(function (state) {
-            var order = state.order.getOrder();
-            var config = state.config.getContextConfig();
-            var afterpay = state.remoteCheckout.getCheckout('afterpay');
-            if (!order || !order.payment.id || !config || !config.payment.token || !afterpay || !afterpay.settings) {
-                throw new errors_1.MissingDataError('Unable to finalize order because "order", "checkoutMeta" or "token" data is missing.');
-            }
-            var orderPayload = {
-                useStoreCredit: afterpay.settings.useStoreCredit,
-                customerMessage: afterpay.settings.customerMessage,
-            };
-            var paymentPayload = {
-                methodId: order.payment.id,
-                paymentData: { nonce: config.payment.token },
-            };
-            return _this._store.dispatch(_this._orderActionCreator.submitOrder(orderPayload, options))
-                .then(function () { return _this._store.dispatch(_this._paymentActionCreator.submitPayment(paymentPayload)); });
-        });
-    };
-    AfterpayPaymentStrategy.prototype._displayModal = function (countryName, paymentMethod) {
-        if (!this._afterpaySdk || !paymentMethod || !paymentMethod.clientToken) {
-            throw new errors_1.NotInitializedError('Unable to display payment modal because payment method has not been initialized.');
-        }
-        this._afterpaySdk.initialize({ countryCode: this._mapCountryToISO2(countryName) });
-        this._afterpaySdk.display({ token: paymentMethod.clientToken });
-    };
-    AfterpayPaymentStrategy.prototype._mapCountryToISO2 = function (countryName) {
-        switch (countryName) {
-            case 'Australia':
-                return 'AU';
-            case 'New Zealand':
-                return 'NZ';
-            case 'United States':
-                return 'US';
-            default:
-                return 'AU';
-        }
-    };
-    return AfterpayPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = AfterpayPaymentStrategy;
-
-
-/***/ }),
-/* 154 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var PaymentArgumentInvalidError = /** @class */ (function (_super) {
-    tslib_1.__extends(PaymentArgumentInvalidError, _super);
-    function PaymentArgumentInvalidError(invalidFields) {
-        var _this = this;
-        var message = 'Unable to submit payment for the order because the payload is invalid.';
-        if (invalidFields) {
-            message = message + " Make sure the following fields are provided correctly: " + invalidFields.join(', ') + ".";
-        }
-        _this = _super.call(this, message) || this;
-        return _this;
-    }
-    return PaymentArgumentInvalidError;
-}(errors_1.InvalidArgumentError));
-exports.default = PaymentArgumentInvalidError;
-
-
-/***/ }),
-/* 155 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var PaymentMethodInvalidError = /** @class */ (function (_super) {
-    tslib_1.__extends(PaymentMethodInvalidError, _super);
-    function PaymentMethodInvalidError(response) {
-        var _this = _super.call(this, response, 'There is a problem processing your payment. Please try again later.') || this;
-        _this.type = 'payment_method_invalid';
-        return _this;
-    }
-    return PaymentMethodInvalidError;
-}(errors_1.RequestError));
-exports.default = PaymentMethodInvalidError;
-
-
-/***/ }),
-/* 156 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var PaymentMethodCancelledError = /** @class */ (function (_super) {
-    tslib_1.__extends(PaymentMethodCancelledError, _super);
-    function PaymentMethodCancelledError() {
-        var _this = _super.call(this, 'Payment process was cancelled.') || this;
-        _this.type = 'payment_cancelled';
-        return _this;
-    }
-    return PaymentMethodCancelledError;
-}(errors_1.StandardError));
-exports.default = PaymentMethodCancelledError;
-
-
-/***/ }),
-/* 157 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var OrderFinalizationNotRequiredError = /** @class */ (function (_super) {
-    tslib_1.__extends(OrderFinalizationNotRequiredError, _super);
-    function OrderFinalizationNotRequiredError() {
-        var _this = _super.call(this, 'The current order does not need to be finalized at this stage.') || this;
-        _this.type = 'order_finalization_not_required';
-        return _this;
-    }
-    return OrderFinalizationNotRequiredError;
-}(errors_1.StandardError));
-exports.default = OrderFinalizationNotRequiredError;
-
-
-/***/ }),
-/* 158 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var lodash_1 = __webpack_require__(4);
-var address_1 = __webpack_require__(23);
-var errors_1 = __webpack_require__(2);
-var errors_2 = __webpack_require__(64);
-var payment_strategy_1 = __webpack_require__(7);
-var AmazonPayPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(AmazonPayPaymentStrategy, _super);
-    function AmazonPayPaymentStrategy(store, _orderActionCreator, _billingAddressActionCreator, _remoteCheckoutActionCreator, _scriptLoader) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._billingAddressActionCreator = _billingAddressActionCreator;
-        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
-        _this._scriptLoader = _scriptLoader;
-        _this._window = window;
-        return _this;
-    }
-    AmazonPayPaymentStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        if (this._isInitialized) {
-            return _super.prototype.initialize.call(this, options);
-        }
-        var amazonOptions = options.amazon, methodId = options.methodId;
-        var state = this._store.getState();
-        var paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
-        if (!amazonOptions) {
-            throw new errors_1.InvalidArgumentError('Unable to initialize payment because "options.amazon" argument is not provided.');
-        }
-        if (!paymentMethod) {
-            throw new errors_1.MissingDataError("Unable to initialize because \"paymentMethod (" + options.methodId + ")\" data is missing.");
-        }
-        this._walletOptions = amazonOptions;
-        this._paymentMethod = paymentMethod;
-        return new Promise(function (resolve, reject) {
-            var onReady = function () {
-                _this._createWallet(amazonOptions)
-                    .then(resolve)
-                    .catch(reject);
-            };
-            _this._scriptLoader.loadWidget(paymentMethod, onReady)
-                .catch(reject);
-        })
-            .then(function () { return _super.prototype.initialize.call(_this, options); });
-    };
-    AmazonPayPaymentStrategy.prototype.deinitialize = function (options) {
-        if (!this._isInitialized) {
-            return _super.prototype.deinitialize.call(this, options);
-        }
-        this._walletOptions = undefined;
-        return _super.prototype.deinitialize.call(this, options);
-    };
-    AmazonPayPaymentStrategy.prototype.execute = function (payload, options) {
-        var _this = this;
-        var referenceId = this._getOrderReferenceId();
-        if (!referenceId) {
-            throw new errors_1.NotInitializedError('Unable to submit payment without order reference ID');
-        }
-        if (!payload.payment) {
-            throw new errors_1.InvalidArgumentError('Unable to proceed because "payload.payment.methodId" argument is not provided.');
-        }
-        var _a = payload.payment, paymentData = _a.paymentData, paymentPayload = tslib_1.__rest(_a, ["paymentData"]), _b = payload.useStoreCredit, useStoreCredit = _b === void 0 ? false : _b;
-        return this._store.dispatch(this._remoteCheckoutActionCreator.initializePayment(paymentPayload.methodId, { referenceId: referenceId, useStoreCredit: useStoreCredit }))
-            .then(function () { return _this._store.dispatch(_this._orderActionCreator.submitOrder(tslib_1.__assign({}, payload, { payment: paymentPayload }), options)); })
-            .catch(function (error) {
-            if (error instanceof errors_1.RequestError && error.body.type === 'provider_widget_error' && _this._walletOptions) {
-                return _this._createWallet(_this._walletOptions)
-                    .then(function () { return Promise.reject(error); });
-            }
-            return Promise.reject(error);
-        });
-    };
-    AmazonPayPaymentStrategy.prototype._getMerchantId = function () {
-        return this._paymentMethod && this._paymentMethod.config.merchantId;
-    };
-    AmazonPayPaymentStrategy.prototype._getOrderReferenceId = function () {
-        var state = this._store.getState();
-        var amazon = state.remoteCheckout.getCheckout('amazon');
-        return amazon ? amazon.referenceId : undefined;
-    };
-    AmazonPayPaymentStrategy.prototype._createWallet = function (options) {
-        var _this = this;
-        return new Promise(function (resolve, reject) {
-            var container = options.container, _a = options.onError, onError = _a === void 0 ? lodash_1.noop : _a, _b = options.onPaymentSelect, onPaymentSelect = _b === void 0 ? lodash_1.noop : _b, _c = options.onReady, onReady = _c === void 0 ? lodash_1.noop : _c;
-            var referenceId = _this._getOrderReferenceId();
-            var merchantId = _this._getMerchantId();
-            if (!merchantId || !document.getElementById(container) || !_this._window.OffAmazonPayments) {
-                return reject(new errors_1.NotInitializedError('Unable to create AmazonPay Wallet widget without valid merchant ID or container ID.'));
-            }
-            var walletOptions = {
-                design: { designMode: 'responsive' },
-                scope: 'payments:billing_address payments:shipping_address payments:widget profile',
-                sellerId: merchantId,
-                onError: function (error) {
-                    reject(error);
-                    onError(error);
-                },
-                onPaymentSelect: function (orderReference) {
-                    _this._synchronizeBillingAddress()
-                        .then(function () { return onPaymentSelect(orderReference); })
-                        .catch(onError);
-                },
-                onReady: function (orderReference) {
-                    resolve();
-                    onReady(orderReference);
-                },
-            };
-            if (referenceId) {
-                walletOptions.amazonOrderReferenceId = referenceId;
-            }
-            else {
-                walletOptions.onOrderReferenceCreate = function (orderReference) {
-                    if (!_this._paymentMethod) {
-                        throw new errors_1.NotInitializedError('Unable to create Amazon wallet because payment method has not been initialized.');
-                    }
-                    _this._store.dispatch(_this._remoteCheckoutActionCreator.updateCheckout(_this._paymentMethod.id, {
-                        referenceId: orderReference.getAmazonOrderReferenceId(),
-                    }));
-                };
-            }
-            var widget = new _this._window.OffAmazonPayments.Widgets.Wallet(walletOptions);
-            widget.bind(container);
-            return widget;
-        });
-    };
-    AmazonPayPaymentStrategy.prototype._synchronizeBillingAddress = function () {
-        var _this = this;
-        var referenceId = this._getOrderReferenceId();
-        var methodId = this._paymentMethod && this._paymentMethod.id;
-        if (!methodId || !referenceId) {
-            throw new errors_2.RemoteCheckoutSynchronizationError();
-        }
-        return this._store.dispatch(this._remoteCheckoutActionCreator.initializeBilling(methodId, { referenceId: referenceId }))
-            .then(function (state) {
-            var amazon = state.remoteCheckout.getCheckout('amazon');
-            var remoteAddress = amazon && amazon.billing && amazon.billing.address;
-            var address = state.billingAddress.getBillingAddress();
-            if (remoteAddress === false) {
-                throw new errors_2.RemoteCheckoutSynchronizationError();
-            }
-            if (!remoteAddress || address_1.isAddressEqual(remoteAddress, address || {})) {
-                return _this._store.getState();
-            }
-            return _this._store.dispatch(_this._billingAddressActionCreator.updateAddress(address_1.mapFromInternalAddress(remoteAddress)));
-        });
-    };
-    return AmazonPayPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = AmazonPayPaymentStrategy;
-
-
-/***/ }),
-/* 159 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var lodash_1 = __webpack_require__(4);
-var utility_1 = __webpack_require__(8);
-function isAddressEqual(addressA, addressB) {
-    return lodash_1.isEqual(normalize(addressA), normalize(addressB));
-}
-exports.default = isAddressEqual;
-function normalize(address) {
-    var ignoredKeys = ['id', 'provinceCode'];
-    return Object.keys(utility_1.omitPrivate(address) || {})
-        .reduce(function (result, key) {
-        return ignoredKeys.indexOf(key) === -1 && address[key] ? tslib_1.__assign({}, result, (_a = {}, _a[key] = address[key], _a)) :
-            result;
-        var _a;
-    }, {});
-}
-
-
-/***/ }),
-/* 160 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-function mapFromInternalAddress(address) {
-    return {
-        id: address.id,
-        firstName: address.firstName,
-        lastName: address.lastName,
-        company: address.company,
-        address1: address.addressLine1,
-        address2: address.addressLine2,
-        city: address.city,
-        stateOrProvince: address.province,
-        stateOrProvinceCode: address.provinceCode,
-        postalCode: address.postCode,
-        country: address.country,
-        countryCode: address.countryCode,
-        phone: address.phone,
-        customFields: address.customFields,
-    };
-}
-exports.default = mapFromInternalAddress;
-
-
-/***/ }),
-/* 161 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-function mapToInternalAddress(address, id) {
-    return {
-        id: id ? id : address.id,
-        firstName: address.firstName,
-        lastName: address.lastName,
-        company: address.company,
-        addressLine1: address.address1,
-        addressLine2: address.address2,
-        city: address.city,
-        province: address.stateOrProvince,
-        provinceCode: address.stateOrProvinceCode,
-        postCode: address.postalCode,
-        country: address.country,
-        countryCode: address.countryCode,
-        phone: address.phone,
-        customFields: address.customFields,
-    };
-}
-exports.default = mapToInternalAddress;
-
-
-/***/ }),
-/* 162 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var RemoteCheckoutSynchronizationError = /** @class */ (function (_super) {
-    tslib_1.__extends(RemoteCheckoutSynchronizationError, _super);
-    function RemoteCheckoutSynchronizationError(error) {
-        var _this = _super.call(this, 'Unable to synchronize your checkout details with a third party provider. Please try again later.') || this;
-        _this.error = error;
-        _this.type = 'remote_checkout_synchronization';
-        return _this;
-    }
-    return RemoteCheckoutSynchronizationError;
-}(errors_1.StandardError));
-exports.default = RemoteCheckoutSynchronizationError;
-
-
-/***/ }),
-/* 163 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var payment_strategy_1 = __webpack_require__(7);
-var KlarnaPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(KlarnaPaymentStrategy, _super);
-    function KlarnaPaymentStrategy(store, _orderActionCreator, _paymentMethodActionCreator, _remoteCheckoutActionCreator, _klarnaScriptLoader) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
-        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
-        _this._klarnaScriptLoader = _klarnaScriptLoader;
-        return _this;
-    }
-    KlarnaPaymentStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        return this._klarnaScriptLoader.load()
-            .then(function (klarnaCredit) { _this._klarnaCredit = klarnaCredit; })
-            .then(function () {
-            _this._unsubscribe = _this._store.subscribe(function () { return _this._loadWidget(options); }, function (state) {
-                var cart = state.cart.getCart();
-                return cart && cart.grandTotal;
-            });
-            return _this._loadWidget(options);
-        })
-            .then(function () { return _super.prototype.initialize.call(_this, options); });
-    };
-    KlarnaPaymentStrategy.prototype.deinitialize = function (options) {
-        if (this._unsubscribe) {
-            this._unsubscribe();
-        }
-        return _super.prototype.deinitialize.call(this, options);
-    };
-    KlarnaPaymentStrategy.prototype.execute = function (payload, options) {
-        var _this = this;
-        if (!payload.payment) {
-            throw new errors_1.InvalidArgumentError('Unable to proceed because "payload.payment" argument is not provided.');
-        }
-        var _a = payload.payment, paymentData = _a.paymentData, paymentPayload = tslib_1.__rest(_a, ["paymentData"]);
-        return this._authorize()
-            .then(function (_a) {
-            var authorizationToken = _a.authorization_token;
-            return _this._store.dispatch(_this._remoteCheckoutActionCreator.initializePayment(paymentPayload.methodId, { authorizationToken: authorizationToken }));
-        })
-            .then(function () { return _this._store.dispatch(_this._orderActionCreator.submitOrder(tslib_1.__assign({}, payload, { payment: paymentPayload, 
-            // Note: API currently doesn't support using Store Credit with Klarna.
-            // To prevent deducting customer's store credit, set it as false.
-            useStoreCredit: false }), options)); });
-    };
-    KlarnaPaymentStrategy.prototype._loadWidget = function (options) {
-        var _this = this;
-        if (!options.klarna) {
-            throw new errors_1.InvalidArgumentError('Unable to load widget because "options.klarna" argument is not provided.');
-        }
-        var methodId = options.methodId, _a = options.klarna, container = _a.container, onLoad = _a.onLoad;
-        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
-            .then(function (state) { return new Promise(function (resolve, reject) {
-            var paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
-            if (!paymentMethod || !paymentMethod.clientToken) {
-                throw new errors_1.MissingDataError('Unable to load payment widget because "paymentMethod.clientToken" field is missing.');
-            }
-            if (!_this._klarnaCredit) {
-                throw new errors_1.NotInitializedError();
-            }
-            _this._klarnaCredit.init({ client_token: paymentMethod.clientToken });
-            _this._klarnaCredit.load({ container: container }, function (response) {
-                if (onLoad) {
-                    onLoad(response);
-                }
-                if (!response.show_form) {
-                    reject(response);
-                }
-                else {
-                    resolve(response);
-                }
-            });
-        }); });
-    };
-    KlarnaPaymentStrategy.prototype._authorize = function () {
-        var _this = this;
-        return new Promise(function (resolve, reject) {
-            if (!_this._klarnaCredit) {
-                throw new errors_1.NotInitializedError();
-            }
-            _this._klarnaCredit.authorize({}, function (res) {
-                if (!res.approved) {
-                    reject(res);
-                }
-                else {
-                    resolve(res);
-                }
-            });
-        });
-    };
-    return KlarnaPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = KlarnaPaymentStrategy;
-
-
-/***/ }),
-/* 164 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var payment_strategy_1 = __webpack_require__(7);
-var LegacyPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(LegacyPaymentStrategy, _super);
-    function LegacyPaymentStrategy(store, _orderActionCreator) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        return _this;
-    }
-    LegacyPaymentStrategy.prototype.execute = function (payload, options) {
-        return this._store.dispatch(this._orderActionCreator.submitOrder(payload, options));
-    };
-    return LegacyPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = LegacyPaymentStrategy;
-
-
-/***/ }),
-/* 165 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var lodash_1 = __webpack_require__(4);
-var payment_strategy_1 = __webpack_require__(7);
-var NoPaymentDataRequiredPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(NoPaymentDataRequiredPaymentStrategy, _super);
-    function NoPaymentDataRequiredPaymentStrategy(store, _orderActionCreator) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        return _this;
-    }
-    NoPaymentDataRequiredPaymentStrategy.prototype.execute = function (orderRequest, options) {
-        return this._store.dispatch(this._orderActionCreator.submitOrder(lodash_1.omit(orderRequest, 'payment'), options));
-    };
-    return NoPaymentDataRequiredPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = NoPaymentDataRequiredPaymentStrategy;
-
-
-/***/ }),
-/* 166 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var payment_strategy_1 = __webpack_require__(7);
-var OfflinePaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(OfflinePaymentStrategy, _super);
-    function OfflinePaymentStrategy(store, _orderActionCreator) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        return _this;
-    }
-    OfflinePaymentStrategy.prototype.execute = function (payload, options) {
-        var action = this._orderActionCreator.submitOrder(tslib_1.__assign({}, payload, { payment: payload.payment ? { methodId: payload.payment.methodId } : undefined }), options);
-        return this._store.dispatch(action);
-    };
-    return OfflinePaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = OfflinePaymentStrategy;
-
-
-/***/ }),
-/* 167 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var errors_2 = __webpack_require__(10);
-var paymentStatusTypes = __webpack_require__(19);
-var payment_strategy_1 = __webpack_require__(7);
-var OffsitePaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(OffsitePaymentStrategy, _super);
-    function OffsitePaymentStrategy(store, _orderActionCreator, _paymentActionCreator) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._paymentActionCreator = _paymentActionCreator;
-        return _this;
-    }
-    OffsitePaymentStrategy.prototype.execute = function (payload, options) {
-        var _this = this;
-        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
-        var paymentData = payment && payment.paymentData;
-        var orderPayload = payment && payment.gatewayId === 'adyen' ? payload : order;
-        if (!payment || !paymentData) {
-            throw new errors_2.PaymentArgumentInvalidError(['payment.paymentData']);
-        }
-        return this._store.dispatch(this._orderActionCreator.submitOrder(orderPayload, options))
-            .then(function () {
-            return _this._store.dispatch(_this._paymentActionCreator.initializeOffsitePayment(tslib_1.__assign({}, payment, { paymentData: paymentData })));
-        });
-    };
-    OffsitePaymentStrategy.prototype.finalize = function (options) {
-        var state = this._store.getState();
-        var order = state.order.getOrder();
-        if (!order) {
-            throw new errors_1.MissingDataError('Unable to finalize order because "order" data is missing.');
-        }
-        var orderId = order.orderId, _a = order.payment, payment = _a === void 0 ? {} : _a;
-        if (orderId && (payment.status === paymentStatusTypes.ACKNOWLEDGE || payment.status === paymentStatusTypes.FINALIZE)) {
-            return this._store.dispatch(this._orderActionCreator.finalizeOrder(orderId, options));
-        }
-        return _super.prototype.finalize.call(this);
-    };
-    return OffsitePaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = OffsitePaymentStrategy;
-
-
-/***/ }),
-/* 168 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var paymentStatusTypes = __webpack_require__(19);
-var payment_strategy_1 = __webpack_require__(7);
-/**
- * @todo Convert this file into TypeScript properly
- */
-var PaypalExpressPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(PaypalExpressPaymentStrategy, _super);
-    function PaypalExpressPaymentStrategy(store, _orderActionCreator, _scriptLoader) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._scriptLoader = _scriptLoader;
-        return _this;
-    }
-    PaypalExpressPaymentStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        var state = this._store.getState();
-        this._paymentMethod = state.paymentMethods.getPaymentMethod(options.methodId);
-        if (!this._isInContextEnabled() || this._isInitialized) {
-            return _super.prototype.initialize.call(this, options);
-        }
-        return this._scriptLoader.loadScript('//www.paypalobjects.com/api/checkout.min.js')
-            .then(function () {
-            _this._paypalSdk = window.paypal;
-            if (!_this._paymentMethod || !_this._paymentMethod.config.merchantId) {
-                throw new errors_1.MissingDataError('Unable to initialize because "paymentMethod.config.merchantId" field is missing.');
-            }
-            _this._paypalSdk.checkout.setup(_this._paymentMethod.config.merchantId, {
-                button: 'paypal-button',
-                environment: _this._paymentMethod.config.testMode ? 'sandbox' : 'production',
-            });
-        })
-            .then(function () { return _super.prototype.initialize.call(_this, options); });
-    };
-    PaypalExpressPaymentStrategy.prototype.deinitialize = function () {
-        if (!this._isInitialized) {
-            return _super.prototype.deinitialize.call(this);
-        }
-        if (this._isInContextEnabled() && this._paypalSdk) {
-            this._paypalSdk.checkout.closeFlow();
-            this._paypalSdk = null;
-        }
-        return _super.prototype.deinitialize.call(this);
-    };
-    PaypalExpressPaymentStrategy.prototype.execute = function (payload, options) {
-        var _this = this;
-        if (this._getPaymentStatus() === paymentStatusTypes.ACKNOWLEDGE ||
-            this._getPaymentStatus() === paymentStatusTypes.FINALIZE) {
-            return this._store.dispatch(this._orderActionCreator.submitOrder(payload, options));
-        }
-        if (!this._isInContextEnabled()) {
-            return this._store.dispatch(this._orderActionCreator.submitOrder(payload, options))
-                .then(function (state) {
-                var order = state.order.getOrder();
-                if (order && order.payment.redirectUrl) {
-                    window.location.assign(order.payment.redirectUrl);
-                }
-                // We need to hold execution so the consumer does not redirect us somewhere else
-                return new Promise(function () { });
-            });
-        }
-        this._paypalSdk.checkout.initXO();
-        return this._store.dispatch(this._orderActionCreator.submitOrder(payload, options))
-            .then(function (state) {
-            var order = state.order.getOrder();
-            if (order && order.payment.redirectUrl) {
-                _this._paypalSdk.checkout.startFlow(order.payment.redirectUrl);
-            }
-            // We need to hold execution so the consumer does not redirect us somewhere else
-            return new Promise(function () { });
-        })
-            .catch(function (error) {
-            _this._paypalSdk.checkout.closeFlow();
-            return Promise.reject(error);
-        });
-    };
-    PaypalExpressPaymentStrategy.prototype.finalize = function (options) {
-        var state = this._store.getState();
-        var order = state.order.getOrder();
-        if (!order) {
-            throw new errors_1.MissingDataError('Unable to finalize order because "order" data is missing.');
-        }
-        var status = this._getPaymentStatus();
-        if (order.orderId && (status === paymentStatusTypes.ACKNOWLEDGE || status === paymentStatusTypes.FINALIZE)) {
-            return this._store.dispatch(this._orderActionCreator.finalizeOrder(order.orderId, options));
-        }
-        return _super.prototype.finalize.call(this);
-    };
-    PaypalExpressPaymentStrategy.prototype._getPaymentStatus = function () {
-        var state = this._store.getState();
-        var order = state.order.getOrder();
-        if (!order) {
-            throw new errors_1.MissingDataError('Unable to determine payment status because "order" data is missing.');
-        }
-        return order.payment && order.payment.status;
-    };
-    PaypalExpressPaymentStrategy.prototype._isInContextEnabled = function () {
-        return !!(this._paymentMethod && this._paymentMethod.config.merchantId);
-    };
-    return PaypalExpressPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = PaypalExpressPaymentStrategy;
-
-
-/***/ }),
-/* 169 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var errors_2 = __webpack_require__(10);
-var paymentStatusTypes = __webpack_require__(19);
-var payment_strategy_1 = __webpack_require__(7);
-var PaypalProPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(PaypalProPaymentStrategy, _super);
-    function PaypalProPaymentStrategy(store, _orderActionCreator, _paymentActionCreator) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._paymentActionCreator = _paymentActionCreator;
-        return _this;
-    }
-    PaypalProPaymentStrategy.prototype.execute = function (payload, options) {
-        var _this = this;
-        if (this._isPaymentAcknowledged()) {
-            return this._store.dispatch(this._orderActionCreator.submitOrder(tslib_1.__assign({}, payload, { payment: payload.payment ? { methodId: payload.payment.methodId } : undefined }), options));
-        }
-        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
-        var paymentData = payment && payment.paymentData;
-        if (!payment || !paymentData) {
-            throw new errors_2.PaymentArgumentInvalidError(['payment.paymentData']);
-        }
-        return this._store.dispatch(this._orderActionCreator.submitOrder(order, options))
-            .then(function () {
-            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(tslib_1.__assign({}, payment, { paymentData: paymentData })));
-        });
-    };
-    PaypalProPaymentStrategy.prototype._isPaymentAcknowledged = function () {
-        var state = this._store.getState();
-        var order = state.order.getOrder();
-        if (!order) {
-            throw new errors_1.MissingDataError('Unable to determine payment status because "order" data is missing.');
-        }
-        return order.payment && order.payment.status === paymentStatusTypes.ACKNOWLEDGE;
-    };
-    return PaypalProPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = PaypalProPaymentStrategy;
-
-
-/***/ }),
-/* 170 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var lodash_1 = __webpack_require__(4);
-var errors_1 = __webpack_require__(2);
-var errors_2 = __webpack_require__(10);
-var paymentStatusTypes = __webpack_require__(19);
-var payment_strategy_1 = __webpack_require__(7);
-var SagePayPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(SagePayPaymentStrategy, _super);
-    function SagePayPaymentStrategy(store, _orderActionCreator, _paymentActionCreator, _formPoster) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._paymentActionCreator = _paymentActionCreator;
-        _this._formPoster = _formPoster;
-        return _this;
-    }
-    SagePayPaymentStrategy.prototype.execute = function (payload, options) {
-        var _this = this;
-        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
-        var paymentData = payment && payment.paymentData;
-        if (!payment || !paymentData) {
-            throw new errors_2.PaymentArgumentInvalidError(['payment.paymentData']);
-        }
-        return this._store.dispatch(this._orderActionCreator.submitOrder(order, options))
-            .then(function () {
-            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(tslib_1.__assign({}, payment, { paymentData: paymentData })));
-        })
-            .catch(function (error) {
-            if (!(error instanceof errors_1.RequestError) || !lodash_1.some(error.body.errors, { code: 'three_d_secure_required' })) {
-                return Promise.reject(error);
-            }
-            return new Promise(function () {
-                _this._formPoster.postForm(error.body.three_ds_result.acs_url, {
-                    PaReq: error.body.three_ds_result.payer_auth_request,
-                    TermUrl: error.body.three_ds_result.callback_url,
-                    MD: error.body.three_ds_result.merchant_data,
-                });
-            });
-        });
-    };
-    SagePayPaymentStrategy.prototype.finalize = function (options) {
-        var state = this._store.getState();
-        var order = state.order.getOrder();
-        if (!order) {
-            throw new errors_1.MissingDataError('Unable to finalize order because "order" data is missing.');
-        }
-        var orderId = order.orderId, _a = order.payment, payment = _a === void 0 ? {} : _a;
-        if (orderId && payment.status === paymentStatusTypes.FINALIZE) {
-            return this._store.dispatch(this._orderActionCreator.finalizeOrder(orderId, options));
-        }
-        return _super.prototype.finalize.call(this);
-    };
-    return SagePayPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = SagePayPaymentStrategy;
-
-
-/***/ }),
-/* 171 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var lodash_1 = __webpack_require__(4);
-var credit_card_payment_strategy_1 = __webpack_require__(65);
-var WepayPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(WepayPaymentStrategy, _super);
-    function WepayPaymentStrategy(store, orderActionCreator, paymentActionCreator, _wepayRiskClient) {
-        var _this = _super.call(this, store, orderActionCreator, paymentActionCreator) || this;
-        _this._wepayRiskClient = _wepayRiskClient;
-        return _this;
-    }
-    WepayPaymentStrategy.prototype.initialize = function (options) {
-        this._wepayRiskClient.initialize();
-        return _super.prototype.initialize.call(this, options);
-    };
-    WepayPaymentStrategy.prototype.execute = function (payload, options) {
-        var token = this._wepayRiskClient.getRiskToken();
-        var payloadWithToken = lodash_1.merge({}, payload, {
-            payment: {
-                paymentData: {
-                    extraData: {
-                        riskToken: token,
-                    },
-                },
-            },
-        });
-        return _super.prototype.execute.call(this, payloadWithToken, options);
-    };
-    return WepayPaymentStrategy;
-}(credit_card_payment_strategy_1.default));
-exports.default = WepayPaymentStrategy;
-
-
-/***/ }),
-/* 172 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var errors_2 = __webpack_require__(10);
-var is_credit_card_like_1 = __webpack_require__(173);
-var is_vaulted_instrument_1 = __webpack_require__(38);
-var payment_strategy_1 = __webpack_require__(7);
-var BraintreeCreditCardPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(BraintreeCreditCardPaymentStrategy, _super);
-    function BraintreeCreditCardPaymentStrategy(store, _orderActionCreator, _paymentActionCreator, _paymentMethodActionCreator, _braintreePaymentProcessor) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._paymentActionCreator = _paymentActionCreator;
-        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
-        _this._braintreePaymentProcessor = _braintreePaymentProcessor;
-        return _this;
-    }
-    BraintreeCreditCardPaymentStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(options.methodId))
-            .then(function (state) {
-            var paymentMethod = state.paymentMethods.getPaymentMethod(options.methodId);
-            if (!paymentMethod || !paymentMethod.clientToken) {
-                throw new errors_1.MissingDataError('Unable to initialize because "paymentMethod.clientToken" field is missing.');
-            }
-            _this._braintreePaymentProcessor.initialize(paymentMethod.clientToken, options.braintree);
-            _this._is3dsEnabled = paymentMethod.config.is3dsEnabled;
-            return _super.prototype.initialize.call(_this, options);
-        })
-            .catch(function (error) { return _this._handleError(error); });
-    };
-    BraintreeCreditCardPaymentStrategy.prototype.execute = function (orderRequest, options) {
-        var _this = this;
-        var payment = orderRequest.payment, order = tslib_1.__rest(orderRequest, ["payment"]);
-        if (!payment) {
-            throw new errors_2.PaymentArgumentInvalidError(['payment']);
-        }
-        return this._store.dispatch(this._orderActionCreator.submitOrder(order, options))
-            .then(function (state) {
-            return state.order.isPaymentDataRequired(order.useStoreCredit) && payment ?
-                _this._preparePaymentData(payment) :
-                Promise.resolve(payment);
-        })
-            .then(function (payment) {
-            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(payment));
-        })
-            .catch(function (error) { return _this._handleError(error); });
-    };
-    BraintreeCreditCardPaymentStrategy.prototype.deinitialize = function (options) {
-        var _this = this;
-        return this._braintreePaymentProcessor.deinitialize()
-            .then(function () { return _super.prototype.deinitialize.call(_this, options); });
-    };
-    BraintreeCreditCardPaymentStrategy.prototype._handleError = function (error) {
-        if (error.name === 'BraintreeError') {
-            throw new errors_1.StandardError(error.message);
-        }
-        throw error;
-    };
-    BraintreeCreditCardPaymentStrategy.prototype._isUsingVaulting = function (paymentData) {
-        if (is_credit_card_like_1.default(paymentData)) {
-            return Boolean(paymentData.shouldSaveInstrument);
-        }
-        return is_vaulted_instrument_1.default(paymentData);
-    };
-    BraintreeCreditCardPaymentStrategy.prototype._preparePaymentData = function (payment) {
-        var paymentData = payment.paymentData;
-        var state = this._store.getState();
-        if (paymentData && this._isUsingVaulting(paymentData)) {
-            return Promise.resolve(payment);
-        }
-        var cart = state.cart.getCart();
-        var billingAddress = state.billingAddress.getBillingAddress();
-        if (!cart || !billingAddress) {
-            throw new errors_1.MissingDataError('Unable to prepare payment data because "cart" and "billingAddress" data is missing.');
-        }
-        var tokenizedCard = this._is3dsEnabled ?
-            this._braintreePaymentProcessor.verifyCard(payment, billingAddress, cart.grandTotal.amount) :
-            this._braintreePaymentProcessor.tokenizeCard(payment, billingAddress);
-        return this._braintreePaymentProcessor.appendSessionId(tokenizedCard)
-            .then(function (paymentData) { return (tslib_1.__assign({}, payment, { paymentData: paymentData })); });
-    };
-    return BraintreeCreditCardPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = BraintreeCreditCardPaymentStrategy;
-
-
-/***/ }),
-/* 173 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var is_vaulted_instrument_1 = __webpack_require__(38);
-function isCreditCardLike(instrument) {
-    var card = instrument;
-    return !is_vaulted_instrument_1.default(card) &&
-        typeof card.ccName === 'string' &&
-        typeof card.ccNumber === 'string' &&
-        typeof card.ccType === 'string' &&
-        typeof card.ccExpiry === 'object' &&
-        typeof card.ccExpiry.month === 'string' &&
-        typeof card.ccExpiry.year === 'string';
-}
-exports.default = isCreditCardLike;
-
-
-/***/ }),
-/* 174 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var errors_2 = __webpack_require__(10);
-var payment_strategy_1 = __webpack_require__(7);
-var BraintreePaypalPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(BraintreePaypalPaymentStrategy, _super);
-    function BraintreePaypalPaymentStrategy(store, _orderActionCreator, _paymentActionCreator, _paymentMethodActionCreator, _braintreePaymentProcessor, _credit) {
-        if (_credit === void 0) { _credit = false; }
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._paymentActionCreator = _paymentActionCreator;
-        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
-        _this._braintreePaymentProcessor = _braintreePaymentProcessor;
-        _this._credit = _credit;
-        return _this;
-    }
-    BraintreePaypalPaymentStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        var braintreeOptions = options.braintree, methodId = options.methodId;
-        this._paymentMethod = this._store.getState().paymentMethods.getPaymentMethod(methodId);
-        if (this._paymentMethod && this._paymentMethod.nonce) {
-            return _super.prototype.initialize.call(this, options);
-        }
-        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
-            .then(function (state) {
-            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
-            if (!_this._paymentMethod || !_this._paymentMethod.clientToken) {
-                throw new errors_1.MissingDataError('Unable to initialize because "paymentMethod.clientToken" field is missing.');
-            }
-            _this._braintreePaymentProcessor.initialize(_this._paymentMethod.clientToken, braintreeOptions);
-            return _this._braintreePaymentProcessor.preloadPaypal();
-        })
-            .then(function () { return _super.prototype.initialize.call(_this, options); })
-            .catch(function (error) { return _this._handleError(error); });
-    };
-    BraintreePaypalPaymentStrategy.prototype.execute = function (orderRequest, options) {
-        var _this = this;
-        var payment = orderRequest.payment, order = tslib_1.__rest(orderRequest, ["payment"]);
-        if (!payment) {
-            throw new errors_2.PaymentArgumentInvalidError(['payment']);
-        }
-        return Promise.all([
-            payment ? this._preparePaymentData(payment) : Promise.resolve(payment),
-            this._store.dispatch(this._orderActionCreator.submitOrder(order, options)),
-        ])
-            .then(function (_a) {
-            var payment = _a[0];
-            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(payment));
-        })
-            .catch(function (error) { return _this._handleError(error); });
-    };
-    BraintreePaypalPaymentStrategy.prototype.deinitialize = function (options) {
-        var _this = this;
-        return this._braintreePaymentProcessor.deinitialize()
-            .then(function () { return _super.prototype.deinitialize.call(_this, options); });
-    };
-    BraintreePaypalPaymentStrategy.prototype._handleError = function (error) {
-        if (error.name === 'BraintreeError') {
-            throw new errors_1.StandardError(error.message);
-        }
-        throw error;
-    };
-    BraintreePaypalPaymentStrategy.prototype._preparePaymentData = function (payment) {
-        var state = this._store.getState();
-        var cart = state.cart.getCart();
-        var config = state.config.getStoreConfig();
-        if (!cart || !config || !this._paymentMethod) {
-            throw new errors_1.MissingDataError("Unable to prepare payment data because \"cart\", \"config\" or \"paymentMethod (" + payment.methodId + ")\" data is missing.");
-        }
-        var amount = cart.grandTotal.amount;
-        var currency = config.currency, storeLanguage = config.storeProfile.storeLanguage;
-        var _a = this._paymentMethod, method = _a.method, nonce = _a.nonce;
-        if (nonce) {
-            return Promise.resolve(tslib_1.__assign({}, payment, { paymentData: { nonce: nonce, method: method } }));
-        }
-        var tokenizedCard = this._braintreePaymentProcessor
-            .paypal(amount, storeLanguage, currency.code, this._credit);
-        return this._braintreePaymentProcessor.appendSessionId(tokenizedCard)
-            .then(function (paymentData) { return (tslib_1.__assign({}, payment, { paymentData: tslib_1.__assign({}, paymentData, { method: method }) })); });
-    };
-    return BraintreePaypalPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = BraintreePaypalPaymentStrategy;
-
-
-/***/ }),
-/* 175 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var braintree_payment_processor_1 = __webpack_require__(66);
-var braintree_script_loader_1 = __webpack_require__(68);
-var braintree_sdk_creator_1 = __webpack_require__(69);
-function createBraintreePaymentProcessor(scriptLoader) {
-    var braintreeScriptLoader = new braintree_script_loader_1.default(scriptLoader);
-    var braintreeSDKCreator = new braintree_sdk_creator_1.default(braintreeScriptLoader);
-    return new braintree_payment_processor_1.default(braintreeSDKCreator);
-}
-exports.default = createBraintreePaymentProcessor;
-
-
-/***/ }),
-/* 176 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var request_sender_1 = __webpack_require__(13);
-var braintree_script_loader_1 = __webpack_require__(68);
-var braintree_sdk_creator_1 = __webpack_require__(69);
-var braintree_visacheckout_payment_processor_1 = __webpack_require__(67);
-function createBraintreeVisaCheckoutPaymentProcessor(scriptLoader) {
-    var braintreeScriptLoader = new braintree_script_loader_1.default(scriptLoader);
-    var braintreeSDKCreator = new braintree_sdk_creator_1.default(braintreeScriptLoader);
-    var requestSender = request_sender_1.createRequestSender();
-    return new braintree_visacheckout_payment_processor_1.default(braintreeSDKCreator, requestSender);
-}
-exports.default = createBraintreeVisaCheckoutPaymentProcessor;
-
-
-/***/ }),
-/* 177 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var errors_1 = __webpack_require__(2);
-var VisaCheckoutScriptLoader = /** @class */ (function () {
-    function VisaCheckoutScriptLoader(_scriptLoader, _window) {
-        if (_window === void 0) { _window = window; }
-        this._scriptLoader = _scriptLoader;
-        this._window = _window;
-    }
-    VisaCheckoutScriptLoader.prototype.load = function (testMode) {
-        var _this = this;
-        return this._scriptLoader
-            .loadScript("//" + (testMode ? 'sandbox-' : '') + "assets.secure.checkout.visa.com/checkout-widget/resources/js/integration/v1/sdk.js")
-            .then(function () {
-            if (!_this._window.V) {
-                throw new errors_1.StandardError();
-            }
-            return _this._window.V;
-        });
-    };
-    return VisaCheckoutScriptLoader;
-}());
-exports.default = VisaCheckoutScriptLoader;
-
-
-/***/ }),
-/* 178 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var payment_strategy_1 = __webpack_require__(7);
-var BraintreeVisaCheckoutPaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(BraintreeVisaCheckoutPaymentStrategy, _super);
-    function BraintreeVisaCheckoutPaymentStrategy(store, _checkoutActionCreator, _paymentMethodActionCreator, _paymentStrategyActionCreator, _paymentActionCreator, _orderActionCreator, _braintreeVisaCheckoutPaymentProcessor, _visaCheckoutScriptLoader) {
-        var _this = _super.call(this, store) || this;
-        _this._checkoutActionCreator = _checkoutActionCreator;
-        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
-        _this._paymentStrategyActionCreator = _paymentStrategyActionCreator;
-        _this._paymentActionCreator = _paymentActionCreator;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._braintreeVisaCheckoutPaymentProcessor = _braintreeVisaCheckoutPaymentProcessor;
-        _this._visaCheckoutScriptLoader = _visaCheckoutScriptLoader;
-        return _this;
-    }
-    BraintreeVisaCheckoutPaymentStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        var visaCheckoutOptions = options.braintreevisacheckout, methodId = options.methodId;
-        if (!visaCheckoutOptions) {
-            throw new errors_1.InvalidArgumentError('Unable to initialize payment because "options.braintreevisacheckout" argument is not provided.');
-        }
-        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
-            .then(function (state) {
-            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
-            var cart = state.cart.getCart();
-            var storeConfig = state.config.getStoreConfig();
-            if (!cart || !storeConfig || !_this._paymentMethod || !_this._paymentMethod.clientToken) {
-                throw new errors_1.MissingDataError("Unable to prepare payment data because \"cart\", \"config\" or \"paymentMethod (Visa Checkout)\" data is missing.");
-            }
-            var _a = visaCheckoutOptions.onError, onError = _a === void 0 ? function () { } : _a, _b = visaCheckoutOptions.onPaymentSelect, onPaymentSelect = _b === void 0 ? function () { } : _b;
-            var initOptions = {
-                locale: storeConfig.storeProfile.storeLanguage,
-                collectShipping: false,
-                subtotal: cart.subtotal.amount,
-                currencyCode: storeConfig.currency.code,
-            };
-            return Promise.all([
-                _this._visaCheckoutScriptLoader.load(_this._paymentMethod.config.testMode),
-                _this._braintreeVisaCheckoutPaymentProcessor.initialize(_this._paymentMethod.clientToken, initOptions),
-            ])
-                .then(function (_a) {
-                var visaCheckout = _a[0], visaInitOptions = _a[1];
-                visaCheckout.init(visaInitOptions);
-                visaCheckout.on('payment.success', function (paymentSuccessPayload) {
-                    return _this._paymentInstrumentSelected(paymentSuccessPayload)
-                        .then(function () { return onPaymentSelect(); })
-                        .catch(function (error) { return onError(error); });
-                });
-                visaCheckout.on('payment.error', function (payment, error) { return onError(error); });
-            });
-        })
-            .then(function () { return _super.prototype.initialize.call(_this, options); });
-    };
-    BraintreeVisaCheckoutPaymentStrategy.prototype.execute = function (orderRequest, options) {
-        var _this = this;
-        var payment = orderRequest.payment, order = tslib_1.__rest(orderRequest, ["payment"]);
-        if (!payment) {
-            throw new errors_1.InvalidArgumentError('Unable to submit payment because "payload.payment" argument is not provided.');
-        }
-        if (!this._paymentMethod || !this._paymentMethod.initializationData || !this._paymentMethod.initializationData.nonce) {
-            throw new errors_1.MissingDataError("Unable to prepare payment data because \"paymentMethod (" + payment.methodId + ")\" data is missing.");
-        }
-        var nonce = this._paymentMethod.initializationData.nonce;
-        return this._store.dispatch(this._orderActionCreator.submitOrder(order, options))
-            .then(function () {
-            return _this._store.dispatch(_this._paymentActionCreator.submitPayment(tslib_1.__assign({}, payment, { paymentData: { nonce: nonce } })));
-        })
-            .catch(function (error) { return _this._handleError(error); });
-    };
-    BraintreeVisaCheckoutPaymentStrategy.prototype.deinitialize = function (options) {
-        var _this = this;
-        return this._braintreeVisaCheckoutPaymentProcessor.deinitialize()
-            .then(function () { return _super.prototype.deinitialize.call(_this, options); });
-    };
-    BraintreeVisaCheckoutPaymentStrategy.prototype._paymentInstrumentSelected = function (paymentSuccessPayload) {
-        var _this = this;
-        var state = this._store.getState();
-        if (!this._paymentMethod) {
-            throw new Error('Payment method not initialized');
-        }
-        var methodId = this._paymentMethod.id;
-        return this._store.dispatch(this._paymentStrategyActionCreator.widgetInteraction(function () {
-            return _this._braintreeVisaCheckoutPaymentProcessor.handleSuccess(paymentSuccessPayload, state.shippingAddress.getShippingAddress(), state.billingAddress.getBillingAddress())
-                .then(function () { return Promise.all([
-                _this._store.dispatch(_this._checkoutActionCreator.loadCurrentCheckout()),
-                _this._store.dispatch(_this._paymentMethodActionCreator.loadPaymentMethod(methodId)),
-            ]); });
-        }, { methodId: methodId }), { queueId: 'widgetInteraction' });
-    };
-    BraintreeVisaCheckoutPaymentStrategy.prototype._handleError = function (error) {
-        if (error.name === 'BraintreeError') {
-            throw new errors_1.StandardError(error.message);
-        }
-        throw error;
-    };
-    return BraintreeVisaCheckoutPaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = BraintreeVisaCheckoutPaymentStrategy;
-
-
-/***/ }),
-/* 179 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var payment_strategy_1 = __webpack_require__(7);
-var SquarePaymentStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(SquarePaymentStrategy, _super);
-    function SquarePaymentStrategy(store, _orderActionCreator, _paymentActionCreator, _scriptLoader) {
-        var _this = _super.call(this, store) || this;
-        _this._orderActionCreator = _orderActionCreator;
-        _this._paymentActionCreator = _paymentActionCreator;
-        _this._scriptLoader = _scriptLoader;
-        return _this;
-    }
-    SquarePaymentStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        return this._scriptLoader.load()
-            .then(function (createSquareForm) {
-            return new Promise(function (resolve, reject) {
-                _this._paymentForm = createSquareForm(_this._getFormOptions(options, { resolve: resolve, reject: reject }));
-                _this._paymentForm.build();
-            });
-        })
-            .then(function () { return _super.prototype.initialize.call(_this, options); });
-    };
-    SquarePaymentStrategy.prototype.execute = function (payload, options) {
-        var _this = this;
-        var payment = payload.payment, order = tslib_1.__rest(payload, ["payment"]);
-        if (!payment || !payment.methodId) {
-            throw new errors_1.MissingDataError('Unable to submit payment because "payload.payment.methodId" argument is not provided.');
-        }
-        var paymentName = payment.methodId;
-        return new Promise(function (resolve, reject) {
-            if (!_this._paymentForm) {
-                throw new errors_1.NotInitializedError('Unable to submit payment because the choosen payment method has not been initialized.');
-            }
-            if (_this._deferredRequestNonce) {
-                _this._deferredRequestNonce.reject(new errors_1.TimeoutError());
-            }
-            _this._deferredRequestNonce = { resolve: resolve, reject: reject };
-            _this._paymentForm.requestCardNonce();
-        })
-            .then(function (paymentData) {
-            var paymentPayload = {
-                methodId: paymentName,
-                paymentData: paymentData,
-            };
-            return _this._store.dispatch(_this._orderActionCreator.submitOrder(order, options))
-                .then(function () {
-                return _this._store.dispatch(_this._paymentActionCreator.submitPayment(paymentPayload));
-            });
-        });
-    };
-    SquarePaymentStrategy.prototype._getFormOptions = function (options, deferred) {
-        var _this = this;
-        var squareOptions = options.square, methodId = options.methodId;
-        var state = this._store.getState();
-        var paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
-        if (!squareOptions || !paymentMethod) {
-            throw new errors_1.InvalidArgumentError('Unable to proceed because "options.square" argument is not provided.');
-        }
-        return tslib_1.__assign({}, squareOptions, paymentMethod.initializationData, { callbacks: {
-                paymentFormLoaded: function () {
-                    deferred.resolve();
-                    var state = _this._store.getState();
-                    var billingAddress = state.billingAddress.getBillingAddress();
-                    if (!_this._paymentForm) {
-                        throw new errors_1.NotInitializedError();
-                    }
-                    if (billingAddress && billingAddress.postCode) {
-                        _this._paymentForm.setPostalCode(billingAddress.postCode);
-                    }
-                },
-                unsupportedBrowserDetected: function () {
-                    deferred.reject(new errors_1.UnsupportedBrowserError());
-                },
-                cardNonceResponseReceived: function (errors, nonce) {
-                    _this._cardNonceResponseReceived(errors, nonce);
-                },
-            } });
-    };
-    SquarePaymentStrategy.prototype._cardNonceResponseReceived = function (errors, nonce) {
-        if (!this._deferredRequestNonce) {
-            throw new errors_1.StandardError();
-        }
-        if (errors) {
-            this._deferredRequestNonce.reject(errors);
-        }
-        else {
-            this._deferredRequestNonce.resolve({ nonce: nonce });
-        }
-    };
-    return SquarePaymentStrategy;
-}(payment_strategy_1.default));
-exports.default = SquarePaymentStrategy;
-
-
-/***/ }),
-/* 180 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var SquareScriptLoader = /** @class */ (function () {
-    function SquareScriptLoader(_scriptLoader) {
-        this._scriptLoader = _scriptLoader;
-    }
-    SquareScriptLoader.prototype.load = function () {
-        var scriptURI = '//js.squareup.com/v2/paymentform';
-        return this._scriptLoader.loadScript(scriptURI)
-            .then(function () { return function (options) {
-            return new window.SqPaymentForm(options);
-        }; });
-    };
-    return SquareScriptLoader;
-}());
-exports.default = SquareScriptLoader;
-
-
-/***/ }),
-/* 181 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var utility_1 = __webpack_require__(8);
-var actionTypes = __webpack_require__(60);
-var DEFAULT_STATE = {
-    errors: {},
-    statuses: {},
-};
-/**
- * @todo Convert this file into TypeScript properly
- * i.e.: Action
- */
-function paymentMethodReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-        errors: errorsReducer,
-        meta: metaReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = paymentMethodReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case actionTypes.LOAD_PAYMENT_METHOD_SUCCEEDED:
-            return utility_1.mergeOrPush(data || [], action.payload.paymentMethod, {
-                id: action.payload.paymentMethod.id,
-                gateway: action.payload.paymentMethod.gateway,
-            });
-        case actionTypes.LOAD_PAYMENT_METHODS_SUCCEEDED:
-            return action.payload.paymentMethods || [];
-        default:
-            return data;
-    }
-}
-function metaReducer(meta, action) {
-    switch (action.type) {
-        case actionTypes.LOAD_PAYMENT_METHODS_SUCCEEDED:
-            return action.meta ? tslib_1.__assign({}, meta, action.meta) : meta;
-        default:
-            return meta;
-    }
-}
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
-    switch (action.type) {
-        case actionTypes.LOAD_PAYMENT_METHODS_REQUESTED:
-        case actionTypes.LOAD_PAYMENT_METHODS_SUCCEEDED:
-            return tslib_1.__assign({}, errors, { loadError: undefined });
-        case actionTypes.LOAD_PAYMENT_METHODS_FAILED:
-            return tslib_1.__assign({}, errors, { loadError: action.payload });
-        case actionTypes.LOAD_PAYMENT_METHOD_REQUESTED:
-        case actionTypes.LOAD_PAYMENT_METHOD_SUCCEEDED:
-            return tslib_1.__assign({}, errors, { loadMethodId: undefined, loadMethodError: undefined });
-        case actionTypes.LOAD_PAYMENT_METHOD_FAILED:
-            return tslib_1.__assign({}, errors, { loadMethodId: action.meta.methodId, loadMethodError: action.payload });
-        default:
-            return errors;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
-    switch (action.type) {
-        case actionTypes.LOAD_PAYMENT_METHODS_REQUESTED:
-            return tslib_1.__assign({}, statuses, { isLoading: true });
-        case actionTypes.LOAD_PAYMENT_METHODS_SUCCEEDED:
-        case actionTypes.LOAD_PAYMENT_METHODS_FAILED:
-            return tslib_1.__assign({}, statuses, { isLoading: false });
-        case actionTypes.LOAD_PAYMENT_METHOD_REQUESTED:
-            return tslib_1.__assign({}, statuses, { isLoadingMethod: true, loadMethodId: action.meta.methodId });
-        case actionTypes.LOAD_PAYMENT_METHOD_SUCCEEDED:
-        case actionTypes.LOAD_PAYMENT_METHOD_FAILED:
-            return tslib_1.__assign({}, statuses, { isLoadingMethod: false, loadMethodId: undefined });
-        default:
-            return statuses;
-    }
-}
-
-
-/***/ }),
-/* 182 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var PaymentMethodRequestSender = /** @class */ (function () {
-    function PaymentMethodRequestSender(_requestSender) {
-        this._requestSender = _requestSender;
-    }
-    PaymentMethodRequestSender.prototype.loadPaymentMethods = function (_a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = '/internalapi/v1/checkout/payments';
-        return this._requestSender.get(url, { timeout: timeout });
-    };
-    PaymentMethodRequestSender.prototype.loadPaymentMethod = function (methodId, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/internalapi/v1/checkout/payments/" + methodId;
-        return this._requestSender.get(url, { timeout: timeout });
-    };
-    return PaymentMethodRequestSender;
-}());
-exports.default = PaymentMethodRequestSender;
-
-
-/***/ }),
-/* 183 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var lodash_1 = __webpack_require__(4);
-var selector_1 = __webpack_require__(3);
-var PaymentMethodSelector = /** @class */ (function () {
-    function PaymentMethodSelector(_paymentMethods, _order) {
-        this._paymentMethods = _paymentMethods;
-        this._order = _order;
-    }
-    PaymentMethodSelector.prototype.getPaymentMethods = function () {
-        return this._paymentMethods.data;
-    };
-    PaymentMethodSelector.prototype.getPaymentMethodsMeta = function () {
-        return this._paymentMethods.meta;
-    };
-    PaymentMethodSelector.prototype.getPaymentMethod = function (methodId, gatewayId) {
-        return gatewayId ?
-            lodash_1.find(this._paymentMethods.data, { id: methodId, gateway: gatewayId }) :
-            lodash_1.find(this._paymentMethods.data, { id: methodId });
-    };
-    PaymentMethodSelector.prototype.getSelectedPaymentMethod = function () {
-        if (!this._order.data || !this._order.data.payment || !this._order.data.payment.id) {
-            return;
-        }
-        return this.getPaymentMethod(this._order.data.payment.id, this._order.data.payment.gateway);
-    };
-    PaymentMethodSelector.prototype.getLoadError = function () {
-        return this._paymentMethods.errors && this._paymentMethods.errors.loadError;
-    };
-    PaymentMethodSelector.prototype.getLoadMethodError = function (methodId) {
-        if (methodId && this._paymentMethods.errors.loadMethodId !== methodId) {
-            return;
-        }
-        return this._paymentMethods.errors.loadMethodError;
-    };
-    PaymentMethodSelector.prototype.isLoading = function () {
-        return !!this._paymentMethods.statuses.isLoading;
-    };
-    PaymentMethodSelector.prototype.isLoadingMethod = function (methodId) {
-        if (methodId && this._paymentMethods.statuses.loadMethodId !== methodId) {
-            return false;
-        }
-        return !!this._paymentMethods.statuses.isLoadingMethod;
-    };
-    PaymentMethodSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], PaymentMethodSelector);
-    return PaymentMethodSelector;
-}());
-exports.default = PaymentMethodSelector;
-
-
-/***/ }),
-/* 184 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
-var actionTypes = __webpack_require__(58);
-/**
- * @todo Convert this file into TypeScript properly
- * i.e.: Action
- */
-function paymentReducer(state, action) {
-    if (state === void 0) { state = {}; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = paymentReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case actionTypes.SUBMIT_PAYMENT_SUCCEEDED:
-            return action.payload;
-        default:
-            return data;
-    }
-}
-
-
-/***/ }),
-/* 185 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var concat_1 = __webpack_require__(57);
-var empty_1 = __webpack_require__(186);
-var Observable_1 = __webpack_require__(5);
-var errors_1 = __webpack_require__(2);
-var errors_2 = __webpack_require__(63);
-var payment_strategy_actions_1 = __webpack_require__(71);
-var PaymentStrategyActionCreator = /** @class */ (function () {
-    function PaymentStrategyActionCreator(_strategyRegistry, _orderActionCreator) {
-        this._strategyRegistry = _strategyRegistry;
-        this._orderActionCreator = _orderActionCreator;
-    }
-    PaymentStrategyActionCreator.prototype.execute = function (payload, options) {
-        var _this = this;
-        return function (store) {
-            var executeAction = Observable_1.Observable.create(function (observer) {
-                var state = store.getState();
-                var _a = payload.payment, payment = _a === void 0 ? {} : _a, useStoreCredit = payload.useStoreCredit;
-                var meta = { methodId: payment.methodId };
-                var strategy;
-                if (state.order.isPaymentDataRequired(useStoreCredit)) {
-                    var method = state.paymentMethods.getPaymentMethod(payment.methodId, payment.gatewayId);
-                    if (!method) {
-                        throw new errors_1.MissingDataError("Unable to submit payment because \"paymentMethod (" + payment.methodId + ")\" data is missing.");
-                    }
-                    strategy = _this._strategyRegistry.getByMethod(method);
-                }
-                else {
-                    strategy = _this._strategyRegistry.get('nopaymentdatarequired');
-                }
-                observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.ExecuteRequested, undefined, meta));
-                strategy
-                    .execute(payload, tslib_1.__assign({}, options, { methodId: payment.methodId, gatewayId: payment.gatewayId }))
-                    .then(function () {
-                    observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.ExecuteSucceeded, undefined, meta));
-                    observer.complete();
-                })
-                    .catch(function (error) {
-                    observer.error(data_store_1.createErrorAction(payment_strategy_actions_1.PaymentStrategyActionType.ExecuteFailed, error, meta));
-                });
-            });
-            return concat_1.concat(_this._loadOrder(store, options), executeAction);
-        };
-    };
-    PaymentStrategyActionCreator.prototype.finalize = function (options) {
-        var _this = this;
-        return function (store) {
-            var finalizeAction = Observable_1.Observable.create(function (observer) {
-                var state = store.getState();
-                var order = state.order.getOrder();
-                if (!order) {
-                    throw new errors_1.MissingDataError('Unable to finalize order because "order" data is missing.');
-                }
-                if (!order.payment || !order.payment.id) {
-                    throw new errors_2.OrderFinalizationNotRequiredError();
-                }
-                var method = state.paymentMethods.getPaymentMethod(order.payment.id, order.payment.gateway);
-                var meta = { methodId: order.payment.id };
-                if (!method) {
-                    throw new errors_1.MissingDataError("Unable to finalize payment because \"paymentMethod (" + order.payment.id + ")\" data is missing.");
-                }
-                observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.FinalizeRequested, undefined, meta));
-                _this._strategyRegistry.getByMethod(method)
-                    .finalize(tslib_1.__assign({}, options, { methodId: method.id, gatewayId: method.gateway }))
-                    .then(function () {
-                    observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.FinalizeSucceeded, undefined, meta));
-                    observer.complete();
-                })
-                    .catch(function (error) {
-                    observer.error(data_store_1.createErrorAction(payment_strategy_actions_1.PaymentStrategyActionType.FinalizeFailed, error, meta));
-                });
-            });
-            return concat_1.concat(_this._loadOrder(store, options), finalizeAction);
-        };
-    };
-    PaymentStrategyActionCreator.prototype.initialize = function (options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var state = store.getState();
-            var methodId = options.methodId, gatewayId = options.gatewayId;
-            var method = state.paymentMethods.getPaymentMethod(methodId, gatewayId);
-            if (!method) {
-                throw new errors_1.MissingDataError("Unable to initialize because \"paymentMethod (" + methodId + ")\" data is missing.");
-            }
-            observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.InitializeRequested, undefined, { methodId: methodId }));
-            _this._strategyRegistry.getByMethod(method)
-                .initialize(tslib_1.__assign({}, options, { methodId: methodId, gatewayId: gatewayId }))
-                .then(function () {
-                observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.InitializeSucceeded, undefined, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(payment_strategy_actions_1.PaymentStrategyActionType.InitializeFailed, error, { methodId: methodId }));
-            });
-        }); };
-    };
-    PaymentStrategyActionCreator.prototype.deinitialize = function (options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var state = store.getState();
-            var methodId = options.methodId, gatewayId = options.gatewayId;
-            var method = state.paymentMethods.getPaymentMethod(methodId, gatewayId);
-            if (!method) {
-                throw new errors_1.MissingDataError("Unable to deinitialize because \"paymentMethod (" + methodId + ")\" data is missing.");
-            }
-            observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeRequested, undefined, { methodId: methodId }));
-            _this._strategyRegistry.getByMethod(method)
-                .deinitialize(tslib_1.__assign({}, options, { methodId: methodId, gatewayId: gatewayId }))
-                .then(function () {
-                observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeSucceeded, undefined, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeFailed, error, { methodId: methodId }));
-            });
-        }); };
-    };
-    PaymentStrategyActionCreator.prototype.widgetInteraction = function (method, options) {
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var methodId = options && options.methodId;
-            var meta = { methodId: methodId };
-            observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionStarted, undefined, meta));
-            method().then(function () {
-                observer.next(data_store_1.createAction(payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFinished, undefined, meta));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFailed, error, meta));
-            });
-        }); };
-    };
-    PaymentStrategyActionCreator.prototype._loadOrder = function (store, options) {
-        var state = store.getState();
-        var checkout = state.checkout.getCheckout();
-        if (!checkout) {
-            throw new errors_1.MissingDataError('Unable to load order because "checkout" is missing.');
-        }
-        if (!checkout.orderId) {
-            return empty_1.empty();
-        }
-        return this._orderActionCreator.loadOrder(checkout.orderId, options);
-    };
-    return PaymentStrategyActionCreator;
-}());
-exports.default = PaymentStrategyActionCreator;
-
-
-/***/ }),
-/* 186 */
-/***/ (function(module, exports) {
-
-module.exports = require("rxjs/observable/empty");
-
-/***/ }),
-/* 187 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var payment_strategy_actions_1 = __webpack_require__(71);
-var payment_strategy_state_1 = __webpack_require__(72);
-function paymentStrategyReducer(state, action) {
-    if (state === void 0) { state = payment_strategy_state_1.DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        errors: errorsReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = paymentStrategyReducer;
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = payment_strategy_state_1.DEFAULT_STATE.errors; }
-    switch (action.type) {
-        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeRequested:
-        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeSucceeded:
-            return tslib_1.__assign({}, errors, { initializeError: undefined, initializeMethodId: undefined });
-        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeFailed:
-            return tslib_1.__assign({}, errors, { initializeError: action.payload, initializeMethodId: action.meta && action.meta.methodId });
-        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeRequested:
-        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeSucceeded:
-            return tslib_1.__assign({}, errors, { deinitializeError: undefined, deinitializeMethodId: undefined });
-        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeFailed:
-            return tslib_1.__assign({}, errors, { deinitializeError: action.payload, deinitializeMethodId: action.meta && action.meta.methodId });
-        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteRequested:
-        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteSucceeded:
-            return tslib_1.__assign({}, errors, { executeError: undefined, executeMethodId: undefined });
-        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteFailed:
-            return tslib_1.__assign({}, errors, { executeError: action.payload, executeMethodId: action.meta && action.meta.methodId });
-        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeRequested:
-        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeSucceeded:
-            return tslib_1.__assign({}, errors, { finalizeError: undefined, finalizeMethodId: undefined });
-        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeFailed:
-            return tslib_1.__assign({}, errors, { finalizeError: action.payload, finalizeMethodId: action.meta && action.meta.methodId });
-        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionStarted:
-        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFinished:
-            return tslib_1.__assign({}, errors, { widgetInteractionError: undefined, widgetInteractionMethodId: undefined });
-        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFailed:
-            return tslib_1.__assign({}, errors, { widgetInteractionError: action.payload, widgetInteractionMethodId: action.meta.methodId });
-        default:
-            return errors;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = payment_strategy_state_1.DEFAULT_STATE.statuses; }
-    switch (action.type) {
-        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeRequested:
-            return tslib_1.__assign({}, statuses, { isInitializing: true, initializeMethodId: action.meta && action.meta.methodId });
-        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeFailed:
-        case payment_strategy_actions_1.PaymentStrategyActionType.InitializeSucceeded:
-            return tslib_1.__assign({}, statuses, { isInitializing: false, initializeMethodId: undefined });
-        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeRequested:
-            return tslib_1.__assign({}, statuses, { isDeinitializing: true, deinitializeMethodId: action.meta && action.meta.methodId });
-        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeFailed:
-        case payment_strategy_actions_1.PaymentStrategyActionType.DeinitializeSucceeded:
-            return tslib_1.__assign({}, statuses, { isDeinitializing: false, deinitializeMethodId: undefined });
-        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteRequested:
-            return tslib_1.__assign({}, statuses, { isExecuting: true, executeMethodId: action.meta && action.meta.methodId });
-        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteFailed:
-        case payment_strategy_actions_1.PaymentStrategyActionType.ExecuteSucceeded:
-            return tslib_1.__assign({}, statuses, { isExecuting: false, executeMethodId: undefined });
-        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeRequested:
-            return tslib_1.__assign({}, statuses, { isFinalizing: true, finalizeMethodId: action.meta && action.meta.methodId });
-        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeFailed:
-        case payment_strategy_actions_1.PaymentStrategyActionType.FinalizeSucceeded:
-            return tslib_1.__assign({}, statuses, { isFinalizing: false, finalizeMethodId: undefined });
-        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionStarted:
-            return tslib_1.__assign({}, statuses, { isWidgetInteracting: true, widgetInteractionMethodId: action.meta.methodId });
-        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFinished:
-        case payment_strategy_actions_1.PaymentStrategyActionType.WidgetInteractionFailed:
-            return tslib_1.__assign({}, statuses, { isWidgetInteracting: false, widgetInteractionMethodId: undefined });
-        default:
-            return statuses;
-    }
-}
-
-
-/***/ }),
-/* 188 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var payment_strategy_state_1 = __webpack_require__(72);
-var PaymentStrategySelector = /** @class */ (function () {
-    function PaymentStrategySelector(_paymentStrategies) {
-        if (_paymentStrategies === void 0) { _paymentStrategies = payment_strategy_state_1.DEFAULT_STATE; }
-        this._paymentStrategies = _paymentStrategies;
-    }
-    PaymentStrategySelector.prototype.getInitializeError = function (methodId) {
-        if (methodId && this._paymentStrategies.errors.initializeMethodId !== methodId) {
-            return;
-        }
-        return this._paymentStrategies.errors.initializeError;
-    };
-    PaymentStrategySelector.prototype.getExecuteError = function (methodId) {
-        if (methodId && this._paymentStrategies.errors.executeMethodId !== methodId) {
-            return;
-        }
-        return this._paymentStrategies.errors.executeError;
-    };
-    PaymentStrategySelector.prototype.getFinalizeError = function (methodId) {
-        if (methodId && this._paymentStrategies.errors.finalizeMethodId !== methodId) {
-            return;
-        }
-        return this._paymentStrategies.errors.finalizeError;
-    };
-    PaymentStrategySelector.prototype.getWidgetInteractingError = function (methodId) {
-        if (methodId && this._paymentStrategies.errors.widgetInteractionMethodId !== methodId) {
-            return;
-        }
-        return this._paymentStrategies.errors.widgetInteractionError;
-    };
-    PaymentStrategySelector.prototype.isInitializing = function (methodId) {
-        if (methodId && this._paymentStrategies.statuses.initializeMethodId !== methodId) {
-            return false;
-        }
-        return !!this._paymentStrategies.statuses.isInitializing;
-    };
-    PaymentStrategySelector.prototype.isExecuting = function (methodId) {
-        if (methodId && this._paymentStrategies.statuses.executeMethodId !== methodId) {
-            return false;
-        }
-        return !!this._paymentStrategies.statuses.isExecuting;
-    };
-    PaymentStrategySelector.prototype.isFinalizing = function (methodId) {
-        if (methodId && this._paymentStrategies.statuses.finalizeMethodId !== methodId) {
-            return false;
-        }
-        return !!this._paymentStrategies.statuses.isFinalizing;
-    };
-    PaymentStrategySelector.prototype.isWidgetInteracting = function (methodId) {
-        if (methodId && this._paymentStrategies.statuses.widgetInteractionMethodId !== methodId) {
-            return false;
-        }
-        return !!this._paymentStrategies.statuses.isWidgetInteracting;
-    };
-    PaymentStrategySelector = tslib_1.__decorate([
-        selector_1.selector
-    ], PaymentStrategySelector);
-    return PaymentStrategySelector;
-}());
-exports.default = PaymentStrategySelector;
-
-
-/***/ }),
-/* 189 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var amazon_pay_customer_strategy_1 = __webpack_require__(190);
-exports.AmazonPayCustomerStrategy = amazon_pay_customer_strategy_1.default;
-var customer_strategy_1 = __webpack_require__(24);
-exports.CustomerStrategy = customer_strategy_1.default;
-var default_customer_strategy_1 = __webpack_require__(191);
-exports.DefaultCustomerStrategy = default_customer_strategy_1.default;
-var braintree_visacheckout_customer_strategy_1 = __webpack_require__(192);
-exports.BraintreeVisaCheckoutCustomerStrategy = braintree_visacheckout_customer_strategy_1.default;
-
-
-/***/ }),
-/* 190 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var customer_strategy_1 = __webpack_require__(24);
-var AmazonPayCustomerStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(AmazonPayCustomerStrategy, _super);
-    function AmazonPayCustomerStrategy(store, _paymentMethodActionCreator, _remoteCheckoutActionCreator, _remoteCheckoutRequestSender, _scriptLoader) {
-        var _this = _super.call(this, store) || this;
-        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
-        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
-        _this._remoteCheckoutRequestSender = _remoteCheckoutRequestSender;
-        _this._scriptLoader = _scriptLoader;
-        _this._window = window;
-        return _this;
-    }
-    AmazonPayCustomerStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        if (this._isInitialized) {
-            return _super.prototype.initialize.call(this, options);
-        }
-        var amazonOptions = options.amazon, methodId = options.methodId;
-        if (!amazonOptions || !methodId) {
-            throw new errors_1.InvalidArgumentError('Unable to proceed because "options.amazon" argument is not provided.');
-        }
-        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
-            .then(function (state) { return new Promise(function (resolve, reject) {
-            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
-            if (!_this._paymentMethod) {
-                throw new errors_1.MissingDataError("Unable to initialize because \"paymentMethod (" + methodId + ")\" data is missing.");
-            }
-            var _a = amazonOptions.onError, onError = _a === void 0 ? function () { } : _a;
-            var onReady = function () {
-                _this._createSignInButton(tslib_1.__assign({}, amazonOptions, { onError: function (error) {
-                        reject(error);
-                        onError(error);
-                    } }));
-                resolve();
-            };
-            _this._scriptLoader.loadWidget(_this._paymentMethod, onReady)
-                .catch(reject);
-        }); })
-            .then(function () { return _super.prototype.initialize.call(_this, options); });
-    };
-    AmazonPayCustomerStrategy.prototype.deinitialize = function (options) {
-        if (!this._isInitialized) {
-            return _super.prototype.deinitialize.call(this, options);
-        }
-        this._paymentMethod = undefined;
-        return _super.prototype.deinitialize.call(this, options);
-    };
-    AmazonPayCustomerStrategy.prototype.signIn = function (credentials, options) {
-        throw new errors_1.NotImplementedError('In order to sign in via AmazonPay, the shopper must click on "Login with Amazon" button.');
-    };
-    AmazonPayCustomerStrategy.prototype.signOut = function (options) {
-        var state = this._store.getState();
-        var payment = state.checkout.getHostedPayment();
-        if (!payment) {
-            return Promise.resolve(this._store.getState());
-        }
-        return this._store.dispatch(this._remoteCheckoutActionCreator.signOut(payment.providerId, options));
-    };
-    AmazonPayCustomerStrategy.prototype._createSignInButton = function (options) {
-        var _this = this;
-        if (!this._paymentMethod || !this._paymentMethod.config.merchantId || !this._window.OffAmazonPayments) {
-            throw new errors_1.MissingDataError('Unable to create sign-in button because "paymentMethod.config.merchantId" field is missing.');
-        }
-        var initializationData = this._paymentMethod.initializationData;
-        return new this._window.OffAmazonPayments.Button(options.container, this._paymentMethod.config.merchantId, {
-            color: options.color || 'Gold',
-            size: options.size || 'small',
-            type: 'PwA',
-            useAmazonAddressBook: true,
-            onError: options.onError,
-            authorization: function () {
-                _this._handleAuthorization(initializationData);
-            },
-        });
-    };
-    AmazonPayCustomerStrategy.prototype._handleAuthorization = function (options) {
-        var _this = this;
-        this._remoteCheckoutRequestSender.generateToken()
-            .then(function (_a) {
-            var body = _a.body;
-            if (!_this._window.amazon) {
-                throw new errors_1.NotInitializedError();
-            }
-            _this._window.amazon.Login.authorize({
-                popup: false,
-                scope: 'payments:shipping_address payments:billing_address payments:widget profile',
-                state: "" + options.tokenPrefix + body.token,
-            }, options.redirectUrl);
-            _this._remoteCheckoutRequestSender.trackAuthorizationEvent();
-        });
-    };
-    return AmazonPayCustomerStrategy;
-}(customer_strategy_1.default));
-exports.default = AmazonPayCustomerStrategy;
-
-
-/***/ }),
-/* 191 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var customer_strategy_1 = __webpack_require__(24);
-var DefaultCustomerStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(DefaultCustomerStrategy, _super);
-    function DefaultCustomerStrategy(store, _customerActionCreator) {
-        var _this = _super.call(this, store) || this;
-        _this._customerActionCreator = _customerActionCreator;
-        return _this;
-    }
-    DefaultCustomerStrategy.prototype.signIn = function (credentials, options) {
-        return this._store.dispatch(this._customerActionCreator.signInCustomer(credentials, options));
-    };
-    DefaultCustomerStrategy.prototype.signOut = function (options) {
-        return this._store.dispatch(this._customerActionCreator.signOutCustomer(options));
-    };
-    return DefaultCustomerStrategy;
-}(customer_strategy_1.default));
-exports.default = DefaultCustomerStrategy;
-
-
-/***/ }),
-/* 192 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
-var customer_strategy_1 = __webpack_require__(24);
-var BraintreeVisaCheckoutCustomerStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(BraintreeVisaCheckoutCustomerStrategy, _super);
-    function BraintreeVisaCheckoutCustomerStrategy(store, _checkoutActionCreator, _paymentMethodActionCreator, _customerStrategyActionCreator, _remoteCheckoutActionCreator, _braintreeVisaCheckoutPaymentProcessor, _visaCheckoutScriptLoader) {
-        var _this = _super.call(this, store) || this;
-        _this._checkoutActionCreator = _checkoutActionCreator;
-        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
-        _this._customerStrategyActionCreator = _customerStrategyActionCreator;
-        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
-        _this._braintreeVisaCheckoutPaymentProcessor = _braintreeVisaCheckoutPaymentProcessor;
-        _this._visaCheckoutScriptLoader = _visaCheckoutScriptLoader;
-        _this._buttonClassName = 'visa-checkout-wrapper';
-        return _this;
-    }
-    BraintreeVisaCheckoutCustomerStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        var visaCheckoutOptions = options.braintreevisacheckout, methodId = options.methodId;
-        if (!visaCheckoutOptions || !methodId) {
-            throw new errors_1.InvalidArgumentError('Unable to proceed because "options.braintreevisacheckout" argument is not provided.');
-        }
-        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
-            .then(function (state) {
-            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
-            var cart = state.cart.getCart();
-            var storeConfig = state.config.getStoreConfig();
-            if (!cart || !storeConfig || !_this._paymentMethod || !_this._paymentMethod.clientToken) {
-                throw new errors_1.MissingDataError('Unable to prepare payment data because "cart", "config" or "paymentMethod (Visa Checkout)" data is missing.');
-            }
-            var container = visaCheckoutOptions.container, _a = visaCheckoutOptions.onError, onError = _a === void 0 ? function () { } : _a;
-            var initOptions = {
-                locale: storeConfig.storeProfile.storeLanguage,
-                collectShipping: true,
-                subtotal: cart.subtotal.amount,
-                currencyCode: storeConfig.currency.code,
-            };
-            return Promise.all([
-                _this._visaCheckoutScriptLoader.load(_this._paymentMethod.config.testMode),
-                _this._braintreeVisaCheckoutPaymentProcessor.initialize(_this._paymentMethod.clientToken, initOptions),
-            ])
-                .then(function (_a) {
-                var visaCheckout = _a[0], initOptions = _a[1];
-                var signInButton = _this._createSignInButton(container, _this._buttonClassName);
-                visaCheckout.init(initOptions);
-                visaCheckout.on('payment.success', function (paymentSuccessPayload) {
-                    return _this._paymentInstrumentSelected(paymentSuccessPayload)
-                        .catch(function (error) { return onError(error); });
-                });
-                visaCheckout.on('payment.error', function (payment, error) { return onError(error); });
-                return signInButton;
-            })
-                .then(function (signInButton) { signInButton.style.visibility = 'visible'; });
-        })
-            .then(function () { return _super.prototype.initialize.call(_this, options); });
-    };
-    BraintreeVisaCheckoutCustomerStrategy.prototype.signIn = function (credentials, options) {
-        throw new errors_1.NotImplementedError('In order to sign in via VisaCheckout, the shopper must click on "Visa Checkout" button.');
-    };
-    BraintreeVisaCheckoutCustomerStrategy.prototype.signOut = function (options) {
-        var state = this._store.getState();
-        var _a = (state.customer.getCustomer() || {}).remote, remote = _a === void 0 ? { provider: undefined } : _a;
-        if (!remote.provider) {
-            return Promise.resolve(this._store.getState());
-        }
-        return this._store.dispatch(this._remoteCheckoutActionCreator.signOut(remote.provider, options));
-    };
-    BraintreeVisaCheckoutCustomerStrategy.prototype.deinitialize = function (options) {
-        var _this = this;
-        if (!this._isInitialized) {
-            return _super.prototype.deinitialize.call(this, options);
-        }
-        this._paymentMethod = undefined;
-        return this._braintreeVisaCheckoutPaymentProcessor.deinitialize()
-            .then(function () { return _super.prototype.deinitialize.call(_this, options); });
-    };
-    BraintreeVisaCheckoutCustomerStrategy.prototype._paymentInstrumentSelected = function (paymentSuccessPayload) {
-        var _this = this;
-        var state = this._store.getState();
-        if (!this._paymentMethod) {
-            throw new Error('Payment method not initialized');
-        }
-        var methodId = this._paymentMethod.id;
-        return this._store.dispatch(this._customerStrategyActionCreator.widgetInteraction(function () {
-            return _this._braintreeVisaCheckoutPaymentProcessor.handleSuccess(paymentSuccessPayload, state.shippingAddress.getShippingAddress(), state.billingAddress.getBillingAddress())
-                .then(function () { return _this._store.dispatch(_this._checkoutActionCreator.loadCurrentCheckout()); });
-        }, { methodId: methodId }), { queueId: 'widgetInteraction' });
-    };
-    BraintreeVisaCheckoutCustomerStrategy.prototype._createSignInButton = function (containerId, buttonClass) {
-        var container = document.querySelector("#" + containerId);
-        if (!container) {
-            throw new Error('Need a container to place the button');
-        }
-        return container.querySelector('.' + buttonClass) ||
-            this._insertVisaCheckoutButton(container, buttonClass);
-    };
-    BraintreeVisaCheckoutCustomerStrategy.prototype._insertVisaCheckoutButton = function (container, buttonClass) {
-        var buttonSource = 'https://secure.checkout.visa.com/wallet-services-web/xo/button.png?acceptCanadianVisaDebit=false&cobrand=true&size=154';
-        var buttonTemplate = "\n            <img\n                alt=\"Visa Checkout\"\n                class=\"v-button\"\n                role=\"button\"\n                src=\"" + buttonSource + "\"\n                />\n            <a class=\"v-learn v-learn-default\" style=\"text-align: right; display: block; font-size: 10px; color: #003366;\" href=\"#\" data-locale=\"en_US\">Tell Me More</a>";
-        var visaCheckoutButton = document.createElement('div');
-        visaCheckoutButton.style.visibility = 'hidden';
-        visaCheckoutButton.className = buttonClass;
-        visaCheckoutButton.innerHTML = buttonTemplate;
-        container.appendChild(visaCheckoutButton);
-        return visaCheckoutButton;
-    };
-    return BraintreeVisaCheckoutCustomerStrategy;
-}(customer_strategy_1.default));
-exports.default = BraintreeVisaCheckoutCustomerStrategy;
-
-
-/***/ }),
-/* 193 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var billing_address_actions_1 = __webpack_require__(17);
-var checkout_1 = __webpack_require__(6);
-var order_1 = __webpack_require__(16);
-var customer_actions_1 = __webpack_require__(40);
-var map_to_internal_customer_1 = __webpack_require__(74);
-var DEFAULT_STATE = {};
-function customerReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = customerReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-        case billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, map_to_internal_customer_1.default(action.payload)) : data;
-        case customer_actions_1.CustomerActionType.SignInCustomerSucceeded:
-        case customer_actions_1.CustomerActionType.SignOutCustomerSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, action.payload.customer) : data;
-        case order_1.OrderActionType.LoadOrderSucceeded:
-        case order_1.OrderActionType.FinalizeOrderSucceeded:
-        case order_1.OrderActionType.SubmitOrderSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, action.payload.customer) : data;
-        default:
-            return data;
-    }
-}
-
-
-/***/ }),
-/* 194 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var CustomerRequestSender = /** @class */ (function () {
-    function CustomerRequestSender(_requestSender) {
-        this._requestSender = _requestSender;
-    }
-    CustomerRequestSender.prototype.signInCustomer = function (credentials, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = '/internalapi/v1/checkout/customer';
-        var params = {
-            includes: ['cart', 'quote', 'shippingOptions'].join(','),
-        };
-        return this._requestSender.post(url, { params: params, timeout: timeout, body: credentials });
-    };
-    CustomerRequestSender.prototype.signOutCustomer = function (_a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = '/internalapi/v1/checkout/customer';
-        var params = {
-            includes: ['cart', 'quote', 'shippingOptions'].join(','),
-        };
-        return this._requestSender.delete(url, { params: params, timeout: timeout });
-    };
-    return CustomerRequestSender;
-}());
-exports.default = CustomerRequestSender;
-
-
-/***/ }),
-/* 195 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var CustomerSelector = /** @class */ (function () {
-    function CustomerSelector(_customer) {
-        this._customer = _customer;
-    }
-    CustomerSelector.prototype.getCustomer = function () {
-        return this._customer.data;
-    };
-    CustomerSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], CustomerSelector);
-    return CustomerSelector;
-}());
-exports.default = CustomerSelector;
-
-
-/***/ }),
-/* 196 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
-var Observable_1 = __webpack_require__(5);
-var customer_strategy_actions_1 = __webpack_require__(75);
-var CustomerStrategyActionCreator = /** @class */ (function () {
-    function CustomerStrategyActionCreator(_strategyRegistry) {
-        this._strategyRegistry = _strategyRegistry;
-    }
-    CustomerStrategyActionCreator.prototype.signIn = function (credentials, options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            var methodId = options && options.methodId;
-            var meta = { methodId: methodId };
-            observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.SignInRequested, undefined, meta));
-            _this._strategyRegistry.get(methodId)
-                .signIn(credentials, options)
-                .then(function () {
-                observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.SignInSucceeded, undefined, meta));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(customer_strategy_actions_1.CustomerStrategyActionType.SignInFailed, error, meta));
-            });
-        });
-    };
-    CustomerStrategyActionCreator.prototype.signOut = function (options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            var methodId = options && options.methodId;
-            var meta = { methodId: methodId };
-            observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.SignOutRequested, undefined, meta));
-            _this._strategyRegistry.get(methodId)
-                .signOut(options)
-                .then(function () {
-                observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.SignOutSucceeded, undefined, meta));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(customer_strategy_actions_1.CustomerStrategyActionType.SignOutFailed, error, meta));
-            });
-        });
-    };
-    CustomerStrategyActionCreator.prototype.initialize = function (options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            var methodId = options && options.methodId;
-            var meta = { methodId: methodId };
-            observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.InitializeRequested, undefined, meta));
-            _this._strategyRegistry.get(methodId)
-                .initialize(options)
-                .then(function () {
-                observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.InitializeSucceeded, undefined, meta));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(customer_strategy_actions_1.CustomerStrategyActionType.InitializeFailed, error, meta));
-            });
-        });
-    };
-    CustomerStrategyActionCreator.prototype.deinitialize = function (options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            var methodId = options && options.methodId;
-            var meta = { methodId: methodId };
-            observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeRequested, undefined, meta));
-            _this._strategyRegistry.get(methodId)
-                .deinitialize(options)
-                .then(function () {
-                observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeSucceeded, undefined, meta));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeFailed, error, meta));
-            });
-        });
-    };
-    CustomerStrategyActionCreator.prototype.widgetInteraction = function (method, options) {
-        return Observable_1.Observable.create(function (observer) {
-            var methodId = options && options.methodId;
-            var meta = { methodId: methodId };
-            observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionStarted, undefined, meta));
-            method().then(function () {
-                observer.next(data_store_1.createAction(customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFinished, undefined, meta));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFailed, error, meta));
-            });
-        });
-    };
-    return CustomerStrategyActionCreator;
-}());
-exports.default = CustomerStrategyActionCreator;
-
-
-/***/ }),
-/* 197 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var CustomerStrategySelector = /** @class */ (function () {
-    function CustomerStrategySelector(_customerStrategies) {
-        this._customerStrategies = _customerStrategies;
-    }
-    CustomerStrategySelector.prototype.getSignInError = function (methodId) {
-        if (methodId && this._customerStrategies.errors.signInMethodId !== methodId) {
-            return;
-        }
-        return this._customerStrategies.errors.signInError;
-    };
-    CustomerStrategySelector.prototype.getSignOutError = function (methodId) {
-        if (methodId && this._customerStrategies.errors.signOutMethodId !== methodId) {
-            return;
-        }
-        return this._customerStrategies.errors.signOutError;
-    };
-    CustomerStrategySelector.prototype.getInitializeError = function (methodId) {
-        if (methodId && this._customerStrategies.errors.initializeMethodId !== methodId) {
-            return;
-        }
-        return this._customerStrategies.errors.initializeError;
-    };
-    CustomerStrategySelector.prototype.getWidgetInteractionError = function (methodId) {
-        if (methodId && this._customerStrategies.errors.widgetInteractionMethodId !== methodId) {
-            return;
-        }
-        return this._customerStrategies.errors.widgetInteractionError;
-    };
-    CustomerStrategySelector.prototype.isSigningIn = function (methodId) {
-        if (methodId && this._customerStrategies.statuses.signInMethodId !== methodId) {
-            return false;
-        }
-        return !!this._customerStrategies.statuses.isSigningIn;
-    };
-    CustomerStrategySelector.prototype.isSigningOut = function (methodId) {
-        if (methodId && this._customerStrategies.statuses.signOutMethodId !== methodId) {
-            return false;
-        }
-        return !!this._customerStrategies.statuses.isSigningOut;
-    };
-    CustomerStrategySelector.prototype.isInitializing = function (methodId) {
-        if (methodId && this._customerStrategies.statuses.initializeMethodId !== methodId) {
-            return false;
-        }
-        return !!this._customerStrategies.statuses.isInitializing;
-    };
-    CustomerStrategySelector.prototype.isWidgetInteracting = function (methodId) {
-        if (methodId && this._customerStrategies.statuses.widgetInteractionMethodId !== methodId) {
-            return false;
-        }
-        return !!this._customerStrategies.statuses.isWidgetInteracting;
-    };
-    return CustomerStrategySelector;
-}());
-exports.default = CustomerStrategySelector;
-
-
-/***/ }),
-/* 198 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var customer_strategy_actions_1 = __webpack_require__(75);
-var customer_strategy_state_1 = __webpack_require__(199);
-function customerStrategyReducer(state, action) {
-    if (state === void 0) { state = customer_strategy_state_1.DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        errors: errorsReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = customerStrategyReducer;
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = customer_strategy_state_1.DEFAULT_STATE.errors; }
-    switch (action.type) {
-        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeRequested:
-        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeSucceeded:
-            return tslib_1.__assign({}, errors, { initializeError: undefined, initializeMethodId: undefined });
-        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeFailed:
-            return tslib_1.__assign({}, errors, { initializeError: action.payload, initializeMethodId: action.meta && action.meta.methodId });
-        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeRequested:
-        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeSucceeded:
-            return tslib_1.__assign({}, errors, { deinitializeError: undefined, deinitializeMethodId: undefined });
-        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeFailed:
-            return tslib_1.__assign({}, errors, { deinitializeError: action.payload, deinitializeMethodId: action.meta && action.meta.methodId });
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignInRequested:
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignInSucceeded:
-            return tslib_1.__assign({}, errors, { signInError: undefined, signInMethodId: undefined });
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignInFailed:
-            return tslib_1.__assign({}, errors, { signInError: action.payload, signInMethodId: action.meta && action.meta.methodId });
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutRequested:
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutSucceeded:
-            return tslib_1.__assign({}, errors, { signOutError: undefined, signOutMethodId: undefined });
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutFailed:
-            return tslib_1.__assign({}, errors, { signOutError: action.payload, signOutMethodId: action.meta && action.meta.methodId });
-        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionStarted:
-        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFinished:
-            return tslib_1.__assign({}, errors, { widgetInteractionError: undefined, widgetInteractionMethodId: undefined });
-        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFailed:
-            return tslib_1.__assign({}, errors, { widgetInteractionError: action.payload, widgetInteractionMethodId: action.meta.methodId });
-        default:
-            return errors;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = customer_strategy_state_1.DEFAULT_STATE.statuses; }
-    switch (action.type) {
-        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeRequested:
-            return tslib_1.__assign({}, statuses, { isInitializing: true, initializeMethodId: action.meta && action.meta.methodId });
-        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeFailed:
-        case customer_strategy_actions_1.CustomerStrategyActionType.InitializeSucceeded:
-            return tslib_1.__assign({}, statuses, { isInitializing: false, initializeMethodId: undefined });
-        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeRequested:
-            return tslib_1.__assign({}, statuses, { isDeinitializing: true, deinitializeMethodId: action.meta && action.meta.methodId });
-        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeFailed:
-        case customer_strategy_actions_1.CustomerStrategyActionType.DeinitializeSucceeded:
-            return tslib_1.__assign({}, statuses, { isDeinitializing: false, deinitializeMethodId: undefined });
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignInRequested:
-            return tslib_1.__assign({}, statuses, { isSigningIn: true, signInMethodId: action.meta && action.meta.methodId });
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignInFailed:
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignInSucceeded:
-            return tslib_1.__assign({}, statuses, { isSigningIn: false, signInMethodId: undefined });
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutRequested:
-            return tslib_1.__assign({}, statuses, { isSigningOut: true, signOutMethodId: action.meta && action.meta.methodId });
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutFailed:
-        case customer_strategy_actions_1.CustomerStrategyActionType.SignOutSucceeded:
-            return tslib_1.__assign({}, statuses, { isSigningOut: false, signOutMethodId: undefined });
-        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionStarted:
-            return tslib_1.__assign({}, statuses, { isWidgetInteracting: true, widgetInteractionMethodId: action.meta.methodId });
-        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFinished:
-        case customer_strategy_actions_1.CustomerStrategyActionType.WidgetInteractionFailed:
-            return tslib_1.__assign({}, statuses, { isWidgetInteracting: false, widgetInteractionMethodId: undefined });
-        default:
-            return statuses;
-    }
-}
-
-
-/***/ }),
-/* 199 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.DEFAULT_STATE = {
-    errors: {},
-    statuses: {},
-};
-
-
-/***/ }),
-/* 200 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var map_to_discount_notifications_1 = __webpack_require__(201);
-exports.mapToDiscountNotifications = map_to_discount_notifications_1.default;
-
-
-/***/ }),
-/* 201 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-function mapToDiscountNotifications(promotions) {
-    var notifications = [];
-    (promotions || []).forEach(function (promotion) {
-        (promotion.banners || []).forEach(function (banner) {
-            notifications.push({
-                placeholders: [],
-                discountType: null,
-                message: '',
-                messageHtml: banner.text,
-            });
-        });
-    });
-    return notifications;
-}
-exports.default = mapToDiscountNotifications;
-
-
-/***/ }),
-/* 202 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-/**
- * @todo Convert this file into TypeScript properly
- */
-var CartRequestSender = /** @class */ (function () {
-    function CartRequestSender(_requestSender) {
-        this._requestSender = _requestSender;
-    }
-    CartRequestSender.prototype.loadCart = function (_a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = '/internalapi/v1/checkout/cart';
-        return this._requestSender.get(url, { timeout: timeout });
-    };
-    return CartRequestSender;
-}());
-exports.default = CartRequestSender;
-
-
-/***/ }),
-/* 203 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var CartSelector = /** @class */ (function () {
-    function CartSelector(_cart) {
-        this._cart = _cart;
-    }
-    CartSelector.prototype.getCart = function () {
-        return this._cart.data;
-    };
-    CartSelector.prototype.getLoadError = function () {
-        return this._cart.errors.loadError;
-    };
-    CartSelector.prototype.isLoading = function () {
-        return !!this._cart.statuses.isLoading;
-    };
-    CartSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], CartSelector);
-    return CartSelector;
-}());
-exports.default = CartSelector;
-
-
-/***/ }),
-/* 204 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var cart_changed_error_1 = __webpack_require__(205);
+var cart_changed_error_1 = __webpack_require__(234);
 exports.CartChangedError = cart_changed_error_1.default;
 
 
 /***/ }),
-/* 205 */
+/* 234 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var errors_1 = __webpack_require__(2);
+var errors_1 = __webpack_require__(1);
 var CartChangedError = /** @class */ (function (_super) {
     tslib_1.__extends(CartChangedError, _super);
     function CartChangedError() {
@@ -9605,15 +11066,15 @@ exports.default = CartChangedError;
 
 
 /***/ }),
-/* 206 */
+/* 235 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
+var data_store_1 = __webpack_require__(2);
 var Observable_1 = __webpack_require__(5);
-var config_actions_1 = __webpack_require__(80);
+var config_actions_1 = __webpack_require__(86);
 var ConfigActionCreator = /** @class */ (function () {
     function ConfigActionCreator(_checkoutClient) {
         this._checkoutClient = _checkoutClient;
@@ -9638,7 +11099,7 @@ exports.default = ConfigActionCreator;
 
 
 /***/ }),
-/* 207 */
+/* 236 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -9674,15 +11135,15 @@ exports.default = ConfigSelector;
 
 
 /***/ }),
-/* 208 */
+/* 237 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var config_actions_1 = __webpack_require__(80);
+var data_store_1 = __webpack_require__(2);
+var config_actions_1 = __webpack_require__(86);
 var DEFAULT_STATE = {
     errors: {},
     statuses: {},
@@ -9731,13 +11192,13 @@ function statusesReducer(statuses, action) {
 
 
 /***/ }),
-/* 209 */
+/* 238 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var http_request_1 = __webpack_require__(15);
+var http_request_1 = __webpack_require__(11);
 var ConfigRequestSender = /** @class */ (function () {
     function ConfigRequestSender(_requestSender) {
         this._requestSender = _requestSender;
@@ -9759,15 +11220,15 @@ exports.default = ConfigRequestSender;
 
 
 /***/ }),
-/* 210 */
+/* 239 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
+var data_store_1 = __webpack_require__(2);
 var Observable_1 = __webpack_require__(5);
-var actionTypes = __webpack_require__(81);
+var actionTypes = __webpack_require__(87);
 /**
  * @todo Convert this file into TypeScript properly
  */
@@ -9795,7 +11256,7 @@ exports.default = CountryActionCreator;
 
 
 /***/ }),
-/* 211 */
+/* 240 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -9820,7 +11281,7 @@ exports.default = CountryRequestSender;
 
 
 /***/ }),
-/* 212 */
+/* 241 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -9850,15 +11311,15 @@ exports.default = CountrySelector;
 
 
 /***/ }),
-/* 213 */
+/* 242 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var actionTypes = __webpack_require__(81);
+var data_store_1 = __webpack_require__(2);
+var actionTypes = __webpack_require__(87);
 var DEFAULT_STATE = {
     errors: {},
     statuses: {},
@@ -9912,991 +11373,30 @@ function statusesReducer(statuses, action) {
 
 
 /***/ }),
-/* 214 */
+/* 243 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var billing_address_actions_1 = __webpack_require__(17);
-var checkout_1 = __webpack_require__(6);
-var customer_1 = __webpack_require__(11);
-var consignment_actions_1 = __webpack_require__(21);
-var map_to_internal_quote_1 = __webpack_require__(82);
-var DEFAULT_STATE = {
-    errors: {},
-    meta: {},
-    statuses: {},
-};
-function quoteReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-        errors: errorsReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = quoteReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressSucceeded:
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-        case consignment_actions_1.ConsignmentActionTypes.CreateConsignmentsSucceeded:
-        case consignment_actions_1.ConsignmentActionTypes.UpdateConsignmentSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, map_to_internal_quote_1.default(action.payload)) : data;
-        case customer_1.CustomerActionType.SignInCustomerSucceeded:
-        case customer_1.CustomerActionType.SignOutCustomerSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, action.payload.quote) : data;
-        default:
-            return data;
-    }
-}
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return tslib_1.__assign({}, errors, { loadError: undefined });
-        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
-            return tslib_1.__assign({}, errors, { loadError: action.payload });
-        case billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressRequested:
-        case billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressSucceeded:
-            return tslib_1.__assign({}, errors, { updateBillingAddressError: undefined });
-        case billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressFailed:
-            return tslib_1.__assign({}, errors, { updateBillingAddressError: action.payload });
-        default:
-            return errors;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
-            return tslib_1.__assign({}, statuses, { isLoading: true });
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
-            return tslib_1.__assign({}, statuses, { isLoading: false });
-        case billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressRequested:
-            return tslib_1.__assign({}, statuses, { isUpdatingBillingAddress: true });
-        case billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressFailed:
-        case billing_address_actions_1.BillingAddressActionTypes.UpdateBillingAddressSucceeded:
-            return tslib_1.__assign({}, statuses, { isUpdatingBillingAddress: false });
-        default:
-            return statuses;
-    }
-}
-
-
-/***/ }),
-/* 215 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-/**
- * @todo Convert this file into TypeScript properly
- */
-var QuoteRequestSender = /** @class */ (function () {
-    function QuoteRequestSender(_requestSender) {
-        this._requestSender = _requestSender;
-    }
-    QuoteRequestSender.prototype.loadQuote = function (_a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = '/internalapi/v1/checkout/quote';
-        var params = {
-            includes: ['cart', 'customer', 'shippingOptions', 'order'].join(','),
-        };
-        return this._requestSender.get(url, { params: params, timeout: timeout });
-    };
-    return QuoteRequestSender;
-}());
-exports.default = QuoteRequestSender;
-
-
-/***/ }),
-/* 216 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var QuoteSelector = /** @class */ (function () {
-    function QuoteSelector(_quote, _shippingAddressSelector) {
-        this._quote = _quote;
-        this._shippingAddressSelector = _shippingAddressSelector;
-    }
-    QuoteSelector.prototype.getQuote = function () {
-        if (!this._quote.data) {
-            return;
-        }
-        return tslib_1.__assign({}, this._quote.data, { shippingAddress: this._shippingAddressSelector.getShippingAddress() });
-    };
-    QuoteSelector.prototype.getLoadError = function () {
-        return this._quote.errors.loadError;
-    };
-    QuoteSelector.prototype.isLoading = function () {
-        return !!this._quote.statuses.isLoading;
-    };
-    QuoteSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], QuoteSelector);
-    return QuoteSelector;
-}());
-exports.default = QuoteSelector;
-
-
-/***/ }),
-/* 217 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var request_sender_1 = __webpack_require__(13);
-var script_loader_1 = __webpack_require__(33);
-var checkout_request_sender_1 = __webpack_require__(30);
-var registry_1 = __webpack_require__(34);
-var payment_1 = __webpack_require__(12);
-var remote_checkout_1 = __webpack_require__(20);
-var amazon_pay_1 = __webpack_require__(37);
-var consignment_action_creator_1 = __webpack_require__(83);
-var strategies_1 = __webpack_require__(218);
-function createShippingStrategyRegistry(store, client) {
-    var requestSender = request_sender_1.createRequestSender();
-    var registry = new registry_1.Registry();
-    var checkoutRequestSender = new checkout_request_sender_1.default(requestSender);
-    registry.register('amazon', function () {
-        return new strategies_1.AmazonPayShippingStrategy(store, new consignment_action_creator_1.default(client, checkoutRequestSender), new payment_1.PaymentMethodActionCreator(client), new remote_checkout_1.RemoteCheckoutActionCreator(new remote_checkout_1.RemoteCheckoutRequestSender(requestSender)), new amazon_pay_1.AmazonPayScriptLoader(script_loader_1.getScriptLoader()));
-    });
-    registry.register('default', function () {
-        return new strategies_1.DefaultShippingStrategy(store, new consignment_action_creator_1.default(client, checkoutRequestSender));
-    });
-    return registry;
-}
-exports.default = createShippingStrategyRegistry;
-
-
-/***/ }),
-/* 218 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var amazon_pay_shipping_strategy_1 = __webpack_require__(219);
-exports.AmazonPayShippingStrategy = amazon_pay_shipping_strategy_1.default;
-var default_shipping_strategy_1 = __webpack_require__(220);
-exports.DefaultShippingStrategy = default_shipping_strategy_1.default;
-var shipping_strategy_1 = __webpack_require__(44);
-exports.ShippingStrategy = shipping_strategy_1.default;
-
-
-/***/ }),
-/* 219 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var address_1 = __webpack_require__(23);
-var errors_1 = __webpack_require__(2);
-var errors_2 = __webpack_require__(64);
-var shipping_strategy_actions_1 = __webpack_require__(43);
-var shipping_strategy_1 = __webpack_require__(44);
-var AmazonPayShippingStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(AmazonPayShippingStrategy, _super);
-    function AmazonPayShippingStrategy(store, _consignmentActionCreator, _paymentMethodActionCreator, _remoteCheckoutActionCreator, _scriptLoader) {
-        var _this = _super.call(this, store) || this;
-        _this._consignmentActionCreator = _consignmentActionCreator;
-        _this._paymentMethodActionCreator = _paymentMethodActionCreator;
-        _this._remoteCheckoutActionCreator = _remoteCheckoutActionCreator;
-        _this._scriptLoader = _scriptLoader;
-        _this._window = window;
-        return _this;
-    }
-    AmazonPayShippingStrategy.prototype.initialize = function (options) {
-        var _this = this;
-        if (this._isInitialized) {
-            return _super.prototype.initialize.call(this, options);
-        }
-        var amazonOptions = options.amazon, methodId = options.methodId;
-        if (!amazonOptions || !methodId) {
-            throw new errors_1.InvalidArgumentError('Unable to proceed because "options.amazon" argument is not provided.');
-        }
-        return this._store.dispatch(this._paymentMethodActionCreator.loadPaymentMethod(methodId))
-            .then(function (state) { return new Promise(function (resolve, reject) {
-            _this._paymentMethod = state.paymentMethods.getPaymentMethod(methodId);
-            if (!_this._paymentMethod) {
-                throw new errors_1.MissingDataError("Unable to initialize because \"paymentMethod (" + methodId + ")\" data is missing.");
-            }
-            var onReady = function () {
-                _this._createAddressBook(amazonOptions)
-                    .then(resolve)
-                    .catch(reject);
-            };
-            _this._scriptLoader.loadWidget(_this._paymentMethod, onReady)
-                .catch(reject);
-        }); })
-            .then(function () { return _super.prototype.initialize.call(_this, options); });
-    };
-    AmazonPayShippingStrategy.prototype.deinitialize = function (options) {
-        if (!this._isInitialized) {
-            return _super.prototype.deinitialize.call(this, options);
-        }
-        this._paymentMethod = undefined;
-        return _super.prototype.deinitialize.call(this, options);
-    };
-    AmazonPayShippingStrategy.prototype.updateAddress = function (address, options) {
-        return Promise.resolve(this._store.getState());
-    };
-    AmazonPayShippingStrategy.prototype.selectOption = function (optionId, options) {
-        return this._store.dispatch(this._consignmentActionCreator.selectShippingOption(optionId, options));
-    };
-    AmazonPayShippingStrategy.prototype._createAddressBook = function (options) {
-        var _this = this;
-        return new Promise(function (resolve, reject) {
-            var container = options.container, _a = options.onAddressSelect, onAddressSelect = _a === void 0 ? function () { } : _a, _b = options.onError, onError = _b === void 0 ? function () { } : _b, _c = options.onReady, onReady = _c === void 0 ? function () { } : _c;
-            var merchantId = _this._paymentMethod && _this._paymentMethod.config.merchantId;
-            if (!merchantId || !document.getElementById(container) || !_this._window.OffAmazonPayments) {
-                return reject(new errors_1.NotInitializedError('Unable to create AmazonPay AddressBook widget without valid merchant ID or container ID.'));
-            }
-            var widget = new _this._window.OffAmazonPayments.Widgets.AddressBook({
-                design: {
-                    designMode: 'responsive',
-                },
-                scope: 'payments:billing_address payments:shipping_address payments:widget profile',
-                sellerId: merchantId,
-                onAddressSelect: function (orderReference) {
-                    _this._synchronizeShippingAddress()
-                        .then(function () { return onAddressSelect(orderReference); })
-                        .catch(onError);
-                },
-                onError: function (error) {
-                    reject(error);
-                    onError(error);
-                },
-                onOrderReferenceCreate: function (orderReference) {
-                    _this._handleOrderReferenceCreate(orderReference);
-                },
-                onReady: function () {
-                    resolve();
-                    onReady();
-                },
-            });
-            widget.bind(container);
-            return widget;
-        });
-    };
-    AmazonPayShippingStrategy.prototype._synchronizeShippingAddress = function () {
-        var _this = this;
-        var methodId = this._paymentMethod && this._paymentMethod.id;
-        var amazon = this._store.getState().remoteCheckout.getCheckout('amazon');
-        var referenceId = amazon ? amazon.referenceId : undefined;
-        if (!methodId || !referenceId) {
-            throw new errors_1.NotInitializedError();
-        }
-        return this._store.dispatch(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressRequested, undefined, { methodId: methodId }))
-            .then(function () { return _this._store.dispatch(_this._remoteCheckoutActionCreator.initializeShipping(methodId, { referenceId: referenceId })); })
-            .then(function (state) {
-            var amazon = state.remoteCheckout.getCheckout('amazon');
-            var remoteAddress = amazon && amazon.shipping && amazon.shipping.address;
-            var address = state.shippingAddress.getShippingAddress();
-            if (remoteAddress === false) {
-                throw new errors_2.RemoteCheckoutSynchronizationError();
-            }
-            if (!remoteAddress || address_1.isAddressEqual(remoteAddress, address || {})) {
-                return _this._store.getState();
-            }
-            return _this._store.dispatch(_this._consignmentActionCreator.updateAddress(address_1.mapFromInternalAddress(remoteAddress)));
-        })
-            .then(function () { return _this._store.dispatch(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressSucceeded, undefined, { methodId: methodId })); })
-            .catch(function (error) { return _this._store.dispatch(data_store_1.createErrorAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressFailed, error, { methodId: methodId })); });
-    };
-    AmazonPayShippingStrategy.prototype._handleOrderReferenceCreate = function (orderReference) {
-        if (!this._paymentMethod) {
-            throw new errors_1.NotInitializedError();
-        }
-        this._store.dispatch(this._remoteCheckoutActionCreator.updateCheckout(this._paymentMethod.id, {
-            referenceId: orderReference.getAmazonOrderReferenceId(),
-        }));
-    };
-    return AmazonPayShippingStrategy;
-}(shipping_strategy_1.default));
-exports.default = AmazonPayShippingStrategy;
-
-
-/***/ }),
-/* 220 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var shipping_strategy_1 = __webpack_require__(44);
-var DefaultShippingStrategy = /** @class */ (function (_super) {
-    tslib_1.__extends(DefaultShippingStrategy, _super);
-    function DefaultShippingStrategy(store, _consignmentActionCreator) {
-        var _this = _super.call(this, store) || this;
-        _this._consignmentActionCreator = _consignmentActionCreator;
-        return _this;
-    }
-    DefaultShippingStrategy.prototype.updateAddress = function (address, options) {
-        return this._store.dispatch(this._consignmentActionCreator.updateAddress(address, options));
-    };
-    DefaultShippingStrategy.prototype.selectOption = function (optionId, options) {
-        return this._store.dispatch(this._consignmentActionCreator.selectShippingOption(optionId, options));
-    };
-    return DefaultShippingStrategy;
-}(shipping_strategy_1.default));
-exports.default = DefaultShippingStrategy;
-
-
-/***/ }),
-/* 221 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
-var checkout_1 = __webpack_require__(6);
-var consignment_actions_1 = __webpack_require__(21);
-var DEFAULT_STATE = {};
-function shippingReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = shippingReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-        case consignment_actions_1.ConsignmentActionTypes.CreateConsignmentsSucceeded:
-        case consignment_actions_1.ConsignmentActionTypes.UpdateConsignmentSucceeded:
-            return action.payload ? action.payload.consignments : data;
-        default:
-            return data;
-    }
-}
-
-
-/***/ }),
-/* 222 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var http_request_1 = __webpack_require__(15);
-var DEFAULT_PARAMS = {
-    include: [
-        'consignments.availableShippingOptions',
-        'cart.lineItems.physicalItems.options',
-        'cart.lineItems.digitalItems.options',
-        'customer',
-        'promotions.banners',
-    ].join(','),
-};
-var ConsignmentRequestSender = /** @class */ (function () {
-    function ConsignmentRequestSender(_requestSender) {
-        this._requestSender = _requestSender;
-    }
-    ConsignmentRequestSender.prototype.createConsignments = function (checkoutId, consignments, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = "/api/storefront/checkouts/" + checkoutId + "/consignments";
-        var headers = { Accept: http_request_1.ContentType.JsonV1 };
-        return this._requestSender.post(url, { body: consignments, params: DEFAULT_PARAMS, headers: headers, timeout: timeout });
-    };
-    ConsignmentRequestSender.prototype.updateConsignment = function (checkoutId, consignment, _a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var id = consignment.id, body = tslib_1.__rest(consignment, ["id"]);
-        var url = "/api/storefront/checkouts/" + checkoutId + "/consignments/" + id;
-        var headers = { Accept: http_request_1.ContentType.JsonV1 };
-        return this._requestSender.put(url, { params: DEFAULT_PARAMS, body: body, headers: headers, timeout: timeout });
-    };
-    return ConsignmentRequestSender;
-}());
-exports.default = ConsignmentRequestSender;
-
-
-/***/ }),
-/* 223 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var ShippingAddressSelector = /** @class */ (function () {
-    function ShippingAddressSelector(_quote, _config) {
-        this._quote = _quote;
-        this._config = _config;
-    }
-    ShippingAddressSelector.prototype.getShippingAddress = function () {
-        var quote = this._quote.data;
-        var context = this._config.data && this._config.data.context;
-        if (quote
-            && !quote.shippingAddress
-            && context
-            && context.geoCountryCode) {
-            return {
-                firstName: '',
-                lastName: '',
-                company: '',
-                addressLine1: '',
-                addressLine2: '',
-                city: '',
-                province: '',
-                provinceCode: '',
-                postCode: '',
-                country: '',
-                phone: '',
-                customFields: [],
-                countryCode: context.geoCountryCode,
-            };
-        }
-        return quote && quote.shippingAddress;
-    };
-    ShippingAddressSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], ShippingAddressSelector);
-    return ShippingAddressSelector;
-}());
-exports.default = ShippingAddressSelector;
-
-
-/***/ }),
-/* 224 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
-var Observable_1 = __webpack_require__(5);
-var actionTypes = __webpack_require__(84);
-/**
- * @todo Convert this file into TypeScript properly
- * i.e.: Action<T>
- */
-var ShippingCountryActionCreator = /** @class */ (function () {
-    function ShippingCountryActionCreator(_checkoutClient) {
-        this._checkoutClient = _checkoutClient;
-    }
-    ShippingCountryActionCreator.prototype.loadCountries = function (options) {
-        var _this = this;
-        return Observable_1.Observable.create(function (observer) {
-            observer.next(data_store_1.createAction(actionTypes.LOAD_SHIPPING_COUNTRIES_REQUESTED));
-            _this._checkoutClient.loadShippingCountries(options)
-                .then(function (response) {
-                observer.next(data_store_1.createAction(actionTypes.LOAD_SHIPPING_COUNTRIES_SUCCEEDED, response.body.data));
-                observer.complete();
-            })
-                .catch(function (response) {
-                observer.error(data_store_1.createErrorAction(actionTypes.LOAD_SHIPPING_COUNTRIES_FAILED, response));
-            });
-        });
-    };
-    return ShippingCountryActionCreator;
-}());
-exports.default = ShippingCountryActionCreator;
-
-
-/***/ }),
-/* 225 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var ShippingCountryRequestSender = /** @class */ (function () {
-    function ShippingCountryRequestSender(_requestSender, _config) {
-        this._requestSender = _requestSender;
-        this._config = _config;
-    }
-    ShippingCountryRequestSender.prototype.loadCountries = function (_a) {
-        var timeout = (_a === void 0 ? {} : _a).timeout;
-        var url = '/internalapi/v1/shipping/countries';
-        var headers = {
-            'Accept-Language': this._config.locale,
-        };
-        return this._requestSender.get(url, { headers: headers, timeout: timeout });
-    };
-    return ShippingCountryRequestSender;
-}());
-exports.default = ShippingCountryRequestSender;
-
-
-/***/ }),
-/* 226 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var ShippingCountrySelector = /** @class */ (function () {
-    function ShippingCountrySelector(_shippingCountries) {
-        this._shippingCountries = _shippingCountries;
-    }
-    ShippingCountrySelector.prototype.getShippingCountries = function () {
-        return this._shippingCountries.data;
-    };
-    ShippingCountrySelector.prototype.getLoadError = function () {
-        return this._shippingCountries.errors.loadError;
-    };
-    ShippingCountrySelector.prototype.isLoading = function () {
-        return !!this._shippingCountries.statuses.isLoading;
-    };
-    ShippingCountrySelector = tslib_1.__decorate([
-        selector_1.selector
-    ], ShippingCountrySelector);
-    return ShippingCountrySelector;
-}());
-exports.default = ShippingCountrySelector;
-
-
-/***/ }),
-/* 227 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var actionTypes = __webpack_require__(84);
-var DEFAULT_STATE = {
-    errors: {},
-    statuses: {},
-};
-/**
- * @todo Convert this file into TypeScript properly
- * i.e.: Action
- */
-function shippingCountryReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        errors: errorsReducer,
-        data: dataReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = shippingCountryReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case actionTypes.LOAD_SHIPPING_COUNTRIES_SUCCEEDED:
-            return action.payload || [];
-        default:
-            return data;
-    }
-}
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
-    switch (action.type) {
-        case actionTypes.LOAD_SHIPPING_COUNTRIES_REQUESTED:
-        case actionTypes.LOAD_SHIPPING_COUNTRIES_SUCCEEDED:
-            return tslib_1.__assign({}, errors, { loadError: undefined });
-        case actionTypes.LOAD_SHIPPING_COUNTRIES_FAILED:
-            return tslib_1.__assign({}, errors, { loadError: action.payload });
-        default:
-            return errors;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
-    switch (action.type) {
-        case actionTypes.LOAD_SHIPPING_COUNTRIES_REQUESTED:
-            return tslib_1.__assign({}, statuses, { isLoading: true });
-        case actionTypes.LOAD_SHIPPING_COUNTRIES_SUCCEEDED:
-        case actionTypes.LOAD_SHIPPING_COUNTRIES_FAILED:
-            return tslib_1.__assign({}, statuses, { isLoading: false });
-        default:
-            return statuses;
-    }
-}
-
-
-/***/ }),
-/* 228 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var lodash_1 = __webpack_require__(4);
-var selector_1 = __webpack_require__(3);
-var ShippingOptionSelector = /** @class */ (function () {
-    function ShippingOptionSelector(_shippingOptions, _quote) {
-        this._shippingOptions = _shippingOptions;
-        this._quote = _quote;
-    }
-    ShippingOptionSelector.prototype.getShippingOptions = function () {
-        return this._shippingOptions.data;
-    };
-    ShippingOptionSelector.prototype.getSelectedShippingOption = function () {
-        var _a = this._quote.data || {}, _b = _a.shippingAddress, shippingAddress = _b === void 0 ? null : _b, _c = _a.shippingOption, optionId = _c === void 0 ? null : _c;
-        var shippingOptions = this.getShippingOptions();
-        if (!shippingAddress || !shippingOptions || !optionId) {
-            return;
-        }
-        return shippingAddress.id ? lodash_1.find(shippingOptions[shippingAddress.id], { id: optionId }) : undefined;
-    };
-    ShippingOptionSelector.prototype.getLoadError = function () {
-        return this._shippingOptions.errors.loadError;
-    };
-    ShippingOptionSelector.prototype.isLoading = function () {
-        return !!this._shippingOptions.statuses.isLoading;
-    };
-    ShippingOptionSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], ShippingOptionSelector);
-    return ShippingOptionSelector;
-}());
-exports.default = ShippingOptionSelector;
-
-
-/***/ }),
-/* 229 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var checkout_1 = __webpack_require__(6);
-var customer_1 = __webpack_require__(11);
-var consignment_actions_1 = __webpack_require__(21);
-var map_to_internal_shipping_options_1 = __webpack_require__(85);
-var DEFAULT_STATE = {
-    errors: {},
-    statuses: {},
-};
-function shippingOptionReducer(state, action) {
-    if (state === void 0) { state = DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        data: dataReducer,
-        errors: errorsReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = shippingOptionReducer;
-function dataReducer(data, action) {
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-        case consignment_actions_1.ConsignmentActionTypes.CreateConsignmentsSucceeded:
-        case consignment_actions_1.ConsignmentActionTypes.UpdateConsignmentSucceeded:
-            return action.payload ? tslib_1.__assign({}, data, map_to_internal_shipping_options_1.default(action.payload.consignments)) : data;
-        case customer_1.CustomerActionType.SignOutCustomerSucceeded:
-            return action.payload ? action.payload.shippingOptions : data;
-        default:
-            return data;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
-            return tslib_1.__assign({}, statuses, { isLoading: true });
-        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return tslib_1.__assign({}, statuses, { isLoading: false });
-        default:
-            return statuses;
-    }
-}
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
-    switch (action.type) {
-        case checkout_1.CheckoutActionType.LoadCheckoutRequested:
-        case checkout_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return tslib_1.__assign({}, errors, { loadError: undefined });
-        case checkout_1.CheckoutActionType.LoadCheckoutFailed:
-            return tslib_1.__assign({}, errors, { loadError: action.payload });
-        default:
-            return errors;
-    }
-}
-
-
-/***/ }),
-/* 230 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var Observable_1 = __webpack_require__(5);
-var shipping_strategy_actions_1 = __webpack_require__(43);
-var ShippingStrategyActionCreator = /** @class */ (function () {
-    function ShippingStrategyActionCreator(_strategyRegistry) {
-        this._strategyRegistry = _strategyRegistry;
-    }
-    ShippingStrategyActionCreator.prototype.updateAddress = function (address, options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var payment = store.getState().checkout.getHostedPayment();
-            var methodId = options && options.methodId || payment && payment.providerId;
-            observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressRequested, undefined, { methodId: methodId }));
-            _this._strategyRegistry.get(methodId)
-                .updateAddress(address, tslib_1.__assign({}, options, { methodId: methodId }))
-                .then(function () {
-                observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressSucceeded, undefined, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressFailed, error, { methodId: methodId }));
-            });
-        }); };
-    };
-    ShippingStrategyActionCreator.prototype.selectOption = function (shippingOptionId, options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var payment = store.getState().checkout.getHostedPayment();
-            var methodId = options && options.methodId || payment && payment.providerId;
-            observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionRequested, undefined, { methodId: methodId }));
-            _this._strategyRegistry.get(methodId)
-                .selectOption(shippingOptionId, tslib_1.__assign({}, options, { methodId: methodId }))
-                .then(function () {
-                observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionSucceeded, undefined, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionFailed, error, { methodId: methodId }));
-            });
-        }); };
-    };
-    ShippingStrategyActionCreator.prototype.initialize = function (options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var payment = store.getState().checkout.getHostedPayment();
-            var methodId = options && options.methodId || payment && payment.providerId;
-            var mergedOptions = tslib_1.__assign({}, options, { methodId: methodId });
-            observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.InitializeRequested, undefined, { methodId: methodId }));
-            _this._strategyRegistry.get(methodId)
-                .initialize(mergedOptions)
-                .then(function () {
-                observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.InitializeSucceeded, undefined, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(shipping_strategy_actions_1.ShippingStrategyActionType.InitializeFailed, error, { methodId: methodId }));
-            });
-        }); };
-    };
-    ShippingStrategyActionCreator.prototype.deinitialize = function (options) {
-        var _this = this;
-        return function (store) { return Observable_1.Observable.create(function (observer) {
-            var payment = store.getState().checkout.getHostedPayment();
-            var methodId = options && options.methodId || payment && payment.providerId;
-            observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeRequested, undefined, { methodId: methodId }));
-            _this._strategyRegistry.get(methodId)
-                .deinitialize(tslib_1.__assign({}, options, { methodId: methodId }))
-                .then(function () {
-                observer.next(data_store_1.createAction(shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeSucceeded, undefined, { methodId: methodId }));
-                observer.complete();
-            })
-                .catch(function (error) {
-                observer.error(data_store_1.createErrorAction(shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeFailed, error, { methodId: methodId }));
-            });
-        }); };
-    };
-    return ShippingStrategyActionCreator;
-}());
-exports.default = ShippingStrategyActionCreator;
-
-
-/***/ }),
-/* 231 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var selector_1 = __webpack_require__(3);
-var ShippingStrategySelector = /** @class */ (function () {
-    function ShippingStrategySelector(_shippingStrategies) {
-        this._shippingStrategies = _shippingStrategies;
-    }
-    ShippingStrategySelector.prototype.getUpdateAddressError = function (methodId) {
-        if (methodId && this._shippingStrategies.errors.updateAddressMethodId !== methodId) {
-            return;
-        }
-        return this._shippingStrategies.errors.updateAddressError;
-    };
-    ShippingStrategySelector.prototype.getSelectOptionError = function (methodId) {
-        if (methodId && this._shippingStrategies.errors.selectOptionMethodId !== methodId) {
-            return;
-        }
-        return this._shippingStrategies.errors.selectOptionError;
-    };
-    ShippingStrategySelector.prototype.getInitializeError = function (methodId) {
-        if (methodId && this._shippingStrategies.errors.initializeMethodId !== methodId) {
-            return;
-        }
-        return this._shippingStrategies.errors.initializeError;
-    };
-    ShippingStrategySelector.prototype.isUpdatingAddress = function (methodId) {
-        if (methodId && this._shippingStrategies.statuses.updateAddressMethodId !== methodId) {
-            return false;
-        }
-        return !!this._shippingStrategies.statuses.isUpdatingAddress;
-    };
-    ShippingStrategySelector.prototype.isSelectingOption = function (methodId) {
-        if (methodId && this._shippingStrategies.statuses.selectOptionMethodId !== methodId) {
-            return false;
-        }
-        return !!this._shippingStrategies.statuses.isSelectingOption;
-    };
-    ShippingStrategySelector.prototype.isInitializing = function (methodId) {
-        if (methodId && this._shippingStrategies.statuses.initializeMethodId !== methodId) {
-            return false;
-        }
-        return !!this._shippingStrategies.statuses.isInitializing;
-    };
-    ShippingStrategySelector = tslib_1.__decorate([
-        selector_1.selector
-    ], ShippingStrategySelector);
-    return ShippingStrategySelector;
-}());
-exports.default = ShippingStrategySelector;
-
-
-/***/ }),
-/* 232 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var shipping_strategy_actions_1 = __webpack_require__(43);
-var shipping_strategy_state_1 = __webpack_require__(233);
-function shippingStrategyReducer(state, action) {
-    if (state === void 0) { state = shipping_strategy_state_1.DEFAULT_STATE; }
-    var reducer = data_store_1.combineReducers({
-        errors: errorsReducer,
-        statuses: statusesReducer,
-    });
-    return reducer(state, action);
-}
-exports.default = shippingStrategyReducer;
-function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = shipping_strategy_state_1.DEFAULT_STATE.errors; }
-    switch (action.type) {
-        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeRequested:
-        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeSucceeded:
-            return tslib_1.__assign({}, errors, { initializeError: undefined, initializeMethodId: undefined });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeFailed:
-            return tslib_1.__assign({}, errors, { initializeError: action.payload, initializeMethodId: action.meta && action.meta.methodId });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeRequested:
-        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeSucceeded:
-            return tslib_1.__assign({}, errors, { deinitializeError: undefined, deinitializeMethodId: undefined });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeFailed:
-            return tslib_1.__assign({}, errors, { deinitializeError: action.payload, deinitializeMethodId: action.meta && action.meta.methodId });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressRequested:
-        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressSucceeded:
-            return tslib_1.__assign({}, errors, { updateAddressError: undefined, updateAddressMethodId: undefined });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressFailed:
-            return tslib_1.__assign({}, errors, { updateAddressError: action.payload, updateAddressMethodId: action.meta && action.meta.methodId });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionRequested:
-        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionSucceeded:
-            return tslib_1.__assign({}, errors, { selectOptionError: undefined, selectOptionMethodId: undefined });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionFailed:
-            return tslib_1.__assign({}, errors, { selectOptionError: action.payload, selectOptionMethodId: action.meta && action.meta.methodId });
-        default:
-            return errors;
-    }
-}
-function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = shipping_strategy_state_1.DEFAULT_STATE.statuses; }
-    switch (action.type) {
-        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeRequested:
-            return tslib_1.__assign({}, statuses, { isInitializing: true, initializeMethodId: action.meta && action.meta.methodId });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeFailed:
-        case shipping_strategy_actions_1.ShippingStrategyActionType.InitializeSucceeded:
-            return tslib_1.__assign({}, statuses, { isInitializing: false, initializeMethodId: undefined });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeRequested:
-            return tslib_1.__assign({}, statuses, { isDeinitializing: true, deinitializeMethodId: action.meta && action.meta.methodId });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeFailed:
-        case shipping_strategy_actions_1.ShippingStrategyActionType.DeinitializeSucceeded:
-            return tslib_1.__assign({}, statuses, { isDeinitializing: false, deinitializeMethodId: undefined });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressRequested:
-            return tslib_1.__assign({}, statuses, { isUpdatingAddress: true, updateAddressMethodId: action.meta && action.meta.methodId });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressFailed:
-        case shipping_strategy_actions_1.ShippingStrategyActionType.UpdateAddressSucceeded:
-            return tslib_1.__assign({}, statuses, { isUpdatingAddress: false, updateAddressMethodId: undefined });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionRequested:
-            return tslib_1.__assign({}, statuses, { isSelectingOption: true, selectOptionMethodId: action.meta && action.meta.methodId });
-        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionFailed:
-        case shipping_strategy_actions_1.ShippingStrategyActionType.SelectOptionSucceeded:
-            return tslib_1.__assign({}, statuses, { isSelectingOption: false, selectOptionMethodId: undefined });
-        default:
-            return statuses;
-    }
-}
-
-
-/***/ }),
-/* 233 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.DEFAULT_STATE = {
-    errors: {},
-    statuses: {},
-};
-
-
-/***/ }),
-/* 234 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var request_sender_1 = __webpack_require__(13);
-var billing_1 = __webpack_require__(22);
-var log_1 = __webpack_require__(87);
+var request_sender_1 = __webpack_require__(19);
+var billing_1 = __webpack_require__(21);
+var log_1 = __webpack_require__(92);
 var utility_1 = __webpack_require__(8);
-var config_1 = __webpack_require__(25);
-var coupon_1 = __webpack_require__(18);
-var customer_1 = __webpack_require__(11);
-var geography_1 = __webpack_require__(26);
-var order_1 = __webpack_require__(16);
-var payment_1 = __webpack_require__(12);
-var instrument_1 = __webpack_require__(45);
-var shipping_1 = __webpack_require__(27);
-var checkout_action_creator_1 = __webpack_require__(47);
-var checkout_request_sender_1 = __webpack_require__(30);
-var checkout_service_1 = __webpack_require__(50);
-var checkout_validator_1 = __webpack_require__(52);
-var create_checkout_client_1 = __webpack_require__(79);
-var create_checkout_store_1 = __webpack_require__(90);
+var config_1 = __webpack_require__(29);
+var coupon_1 = __webpack_require__(16);
+var customer_1 = __webpack_require__(14);
+var geography_1 = __webpack_require__(30);
+var order_1 = __webpack_require__(10);
+var payment_1 = __webpack_require__(13);
+var instrument_1 = __webpack_require__(43);
+var shipping_1 = __webpack_require__(17);
+var checkout_action_creator_1 = __webpack_require__(45);
+var checkout_request_sender_1 = __webpack_require__(33);
+var checkout_service_1 = __webpack_require__(52);
+var checkout_validator_1 = __webpack_require__(84);
+var create_checkout_client_1 = __webpack_require__(85);
+var create_checkout_store_1 = __webpack_require__(89);
 /**
  * Creates an instance of `CheckoutService`.
  *
@@ -10933,7 +11433,7 @@ exports.default = createCheckoutService;
 
 
 /***/ }),
-/* 235 */
+/* 244 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -10995,7 +11495,7 @@ exports.default = ConsoleLogger;
 
 
 /***/ }),
-/* 236 */
+/* 245 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -11015,17 +11515,17 @@ exports.default = NoopLogger;
 
 
 /***/ }),
-/* 237 */
+/* 246 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
+var data_store_1 = __webpack_require__(2);
 var Observable_1 = __webpack_require__(5);
-var date_time_1 = __webpack_require__(238);
-var errors_1 = __webpack_require__(2);
+var date_time_1 = __webpack_require__(247);
+var errors_1 = __webpack_require__(1);
 var actionTypes = __webpack_require__(88);
 var InstrumentActionCreator = /** @class */ (function () {
     function InstrumentActionCreator(_instrumentRequestSender) {
@@ -11109,11 +11609,14 @@ var InstrumentActionCreator = /** @class */ (function () {
     InstrumentActionCreator.prototype._getSessionContext = function (store) {
         var state = store.getState();
         var config = state.config.getStoreConfig();
-        var customer = state.customer.getCustomer();
-        if (!config || !customer) {
-            throw new errors_1.MissingDataError('Unable to proceed because "config" or "customer" data is missing.');
+        var cart = state.cart.getCart();
+        if (!config) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCheckoutConfig);
         }
-        var customerId = customer.customerId;
+        if (!cart) {
+            throw new errors_1.MissingDataError(errors_1.MissingDataErrorType.MissingCart);
+        }
+        var customerId = cart.customerId;
         var storeId = config.storeProfile.storeId;
         return {
             customerId: customerId,
@@ -11126,20 +11629,20 @@ exports.default = InstrumentActionCreator;
 
 
 /***/ }),
-/* 238 */
+/* 247 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var add_minutes_1 = __webpack_require__(239);
+var add_minutes_1 = __webpack_require__(248);
 exports.addMinutes = add_minutes_1.default;
-var is_future_1 = __webpack_require__(240);
+var is_future_1 = __webpack_require__(249);
 exports.isFuture = is_future_1.default;
 
 
 /***/ }),
-/* 239 */
+/* 248 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -11154,7 +11657,7 @@ exports.default = addMinutes;
 
 
 /***/ }),
-/* 240 */
+/* 249 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -11167,13 +11670,14 @@ exports.default = isFuture;
 
 
 /***/ }),
-/* 241 */
+/* 250 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
+var address_1 = __webpack_require__(15);
 var InstrumentRequestSender = /** @class */ (function () {
     function InstrumentRequestSender(_client, _requestSender) {
         this._client = _client;
@@ -11218,7 +11722,7 @@ var InstrumentRequestSender = /** @class */ (function () {
     };
     InstrumentRequestSender.prototype._loadInstrumentsWithAddress = function (requestContext, shippingAddress) {
         var _this = this;
-        var payload = tslib_1.__assign({}, requestContext, { shippingAddress: shippingAddress });
+        var payload = tslib_1.__assign({}, requestContext, { shippingAddress: address_1.mapToInternalAddress(shippingAddress) });
         return new Promise(function (resolve, reject) {
             _this._client.loadInstrumentsWithAddress(payload, function (error, response) {
                 if (error) {
@@ -11245,16 +11749,14 @@ exports.default = InstrumentRequestSender;
 
 
 /***/ }),
-/* 242 */
+/* 251 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var instrument_state_1 = __webpack_require__(89);
 var InstrumentSelector = /** @class */ (function () {
     function InstrumentSelector(_instruments) {
-        if (_instruments === void 0) { _instruments = instrument_state_1.DEFAULT_STATE; }
         this._instruments = _instruments;
     }
     InstrumentSelector.prototype.getInstruments = function () {
@@ -11287,18 +11789,22 @@ exports.default = InstrumentSelector;
 
 
 /***/ }),
-/* 243 */
+/* 252 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
+var data_store_1 = __webpack_require__(2);
 var actionTypes = __webpack_require__(88);
-var instrument_state_1 = __webpack_require__(89);
+var DEFAULT_STATE = {
+    data: [],
+    errors: {},
+    statuses: {},
+};
 function instrumentReducer(state, action) {
-    if (state === void 0) { state = instrument_state_1.DEFAULT_STATE; }
+    if (state === void 0) { state = DEFAULT_STATE; }
     var reducer = data_store_1.combineReducers({
         data: dataReducer,
         errors: errorsReducer,
@@ -11309,12 +11815,12 @@ function instrumentReducer(state, action) {
 }
 exports.default = instrumentReducer;
 function dataReducer(data, action) {
-    if (data === void 0) { data = instrument_state_1.DEFAULT_STATE.data; }
+    if (data === void 0) { data = DEFAULT_STATE.data; }
     switch (action.type) {
         case actionTypes.LOAD_INSTRUMENTS_SUCCEEDED:
             return action.payload.vaulted_instruments || [];
         case actionTypes.DELETE_INSTRUMENT_SUCCEEDED:
-            return (data || []).filter(function (instrument) {
+            return data.filter(function (instrument) {
                 return instrument.bigpay_token !== action.meta.instrumentId;
             });
         default:
@@ -11331,7 +11837,7 @@ function metaReducer(meta, action) {
     }
 }
 function errorsReducer(errors, action) {
-    if (errors === void 0) { errors = instrument_state_1.DEFAULT_STATE.errors; }
+    if (errors === void 0) { errors = DEFAULT_STATE.errors; }
     switch (action.type) {
         case actionTypes.LOAD_INSTRUMENTS_REQUESTED:
         case actionTypes.LOAD_INSTRUMENTS_SUCCEEDED:
@@ -11348,7 +11854,7 @@ function errorsReducer(errors, action) {
     }
 }
 function statusesReducer(statuses, action) {
-    if (statuses === void 0) { statuses = instrument_state_1.DEFAULT_STATE.statuses; }
+    if (statuses === void 0) { statuses = DEFAULT_STATE.statuses; }
     switch (action.type) {
         case actionTypes.LOAD_INSTRUMENTS_REQUESTED:
             return tslib_1.__assign({}, statuses, { isLoading: true });
@@ -11367,65 +11873,15 @@ function statusesReducer(statuses, action) {
 
 
 /***/ }),
-/* 244 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var create_request_error_factory_1 = __webpack_require__(245);
-exports.createRequestErrorFactory = create_request_error_factory_1.default;
-var request_error_factory_1 = __webpack_require__(91);
-exports.RequestErrorFactory = request_error_factory_1.default;
-
-
-/***/ }),
-/* 245 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var errors_1 = __webpack_require__(10);
-var errors_2 = __webpack_require__(2);
-var request_error_factory_1 = __webpack_require__(91);
-function createRequestErrorFactory() {
-    var factory = new request_error_factory_1.default();
-    var unrecoverableErrorTypes = [
-        'catalog_only',
-        'empty_cart',
-        'invalid_order_id',
-        'invalid_order_token',
-        'missing_order_token',
-        'missing_provider_token',
-        'missing_shipping_method',
-        'order_completion_error',
-        'order_could_not_be_finalized_error',
-        'order_create_failed',
-        'provider_fatal_error',
-        'provider_setup_error',
-        'stock_too_low',
-    ];
-    unrecoverableErrorTypes.forEach(function (type) {
-        factory.register(type, function (response, message) { return new errors_2.UnrecoverableError(response, message); });
-    });
-    factory.register('invalid_payment_provider', function (response) { return new errors_1.PaymentMethodInvalidError(response); });
-    factory.register('payment_config_not_found', function (response) { return new errors_1.PaymentMethodInvalidError(response); });
-    return factory;
-}
-exports.default = createRequestErrorFactory;
-
-
-/***/ }),
-/* 246 */
+/* 253 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var from_1 = __webpack_require__(247);
-var operators_1 = __webpack_require__(248);
+var from_1 = __webpack_require__(78);
+var operators_1 = __webpack_require__(254);
 function createActionTransformer(requestErrorFactory) {
     return function (action$) { return from_1.from(action$).pipe(operators_1.catchError(function (action) {
         if (action instanceof Error || action.payload instanceof Error) {
@@ -11449,39 +11905,34 @@ function isResponse(object) {
 
 
 /***/ }),
-/* 247 */
-/***/ (function(module, exports) {
-
-module.exports = require("rxjs/observable/from");
-
-/***/ }),
-/* 248 */
+/* 254 */
 /***/ (function(module, exports) {
 
 module.exports = require("rxjs/operators");
 
 /***/ }),
-/* 249 */
+/* 255 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var data_store_1 = __webpack_require__(1);
+var data_store_1 = __webpack_require__(2);
+var billing_1 = __webpack_require__(21);
 var cart_1 = __webpack_require__(9);
-var config_1 = __webpack_require__(25);
-var coupon_1 = __webpack_require__(18);
-var customer_1 = __webpack_require__(11);
-var geography_1 = __webpack_require__(26);
-var order_1 = __webpack_require__(16);
-var payment_1 = __webpack_require__(12);
-var instrument_1 = __webpack_require__(45);
-var quote_1 = __webpack_require__(42);
-var remote_checkout_1 = __webpack_require__(20);
-var shipping_1 = __webpack_require__(27);
-var checkout_reducer_1 = __webpack_require__(250);
+var config_1 = __webpack_require__(29);
+var coupon_1 = __webpack_require__(16);
+var customer_1 = __webpack_require__(14);
+var geography_1 = __webpack_require__(30);
+var order_1 = __webpack_require__(10);
+var payment_1 = __webpack_require__(13);
+var instrument_1 = __webpack_require__(43);
+var remote_checkout_1 = __webpack_require__(25);
+var shipping_1 = __webpack_require__(17);
+var checkout_reducer_1 = __webpack_require__(256);
 function createCheckoutStoreReducer() {
     return data_store_1.combineReducers({
+        billingAddress: billing_1.billingAddressReducer,
         cart: cart_1.cartReducer,
         checkout: checkout_reducer_1.default,
         config: config_1.configReducer,
@@ -11496,10 +11947,8 @@ function createCheckoutStoreReducer() {
         payment: payment_1.paymentReducer,
         paymentMethods: payment_1.paymentMethodReducer,
         paymentStrategies: payment_1.paymentStrategyReducer,
-        quote: quote_1.quoteReducer,
         remoteCheckout: remote_checkout_1.remoteCheckoutReducer,
         shippingCountries: shipping_1.shippingCountryReducer,
-        shippingOptions: shipping_1.shippingOptionReducer,
         shippingStrategies: shipping_1.shippingStrategyReducer,
     });
 }
@@ -11507,15 +11956,20 @@ exports.default = createCheckoutStoreReducer;
 
 
 /***/ }),
-/* 250 */
+/* 256 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
 var tslib_1 = __webpack_require__(0);
-var data_store_1 = __webpack_require__(1);
-var checkout_actions_1 = __webpack_require__(28);
+var data_store_1 = __webpack_require__(2);
+var lodash_1 = __webpack_require__(4);
+var billing_1 = __webpack_require__(21);
+var coupon_1 = __webpack_require__(16);
+var order_1 = __webpack_require__(10);
+var shipping_1 = __webpack_require__(17);
+var checkout_actions_1 = __webpack_require__(31);
 var DEFAULT_STATE = {
     errors: {},
     statuses: {},
@@ -11533,7 +11987,19 @@ exports.default = checkoutReducer;
 function dataReducer(data, action) {
     switch (action.type) {
         case checkout_actions_1.CheckoutActionType.LoadCheckoutSucceeded:
-            return action.payload ? action.payload : data;
+        case billing_1.BillingAddressActionType.UpdateBillingAddressSucceeded:
+        case coupon_1.CouponActionType.ApplyCouponSucceeded:
+        case coupon_1.CouponActionType.RemoveCouponSucceeded:
+        case shipping_1.ConsignmentActionType.CreateConsignmentsSucceeded:
+        case shipping_1.ConsignmentActionType.UpdateConsignmentSucceeded:
+        case coupon_1.GiftCertificateActionType.ApplyGiftCertificateSucceeded:
+        case coupon_1.GiftCertificateActionType.RemoveGiftCertificateSucceeded:
+            return action.payload
+                ? lodash_1.omit(tslib_1.__assign({}, data, action.payload), ['billingAddress', 'cart', 'consignments', 'customer', 'coupons', 'giftCertifcates'])
+                : data;
+        case order_1.OrderActionType.SubmitOrderSucceeded:
+            return action.payload && data
+                ? tslib_1.__assign({}, data, { orderId: action.payload.order.orderId }) : data;
         default:
             return data;
     }
@@ -11565,89 +12031,18 @@ function statusesReducer(statuses, action) {
 
 
 /***/ }),
-/* 251 */
+/* 257 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var billing_1 = __webpack_require__(22);
-var cart_1 = __webpack_require__(9);
-var utility_1 = __webpack_require__(8);
-var config_1 = __webpack_require__(25);
-var coupon_1 = __webpack_require__(18);
-var customer_1 = __webpack_require__(11);
-var form_1 = __webpack_require__(252);
-var geography_1 = __webpack_require__(26);
-var order_1 = __webpack_require__(16);
-var payment_1 = __webpack_require__(12);
-var instrument_1 = __webpack_require__(45);
-var quote_1 = __webpack_require__(42);
-var remote_checkout_1 = __webpack_require__(20);
-var shipping_1 = __webpack_require__(27);
-var checkout_selector_1 = __webpack_require__(254);
-function createInternalCheckoutSelectors(state, options) {
-    if (options === void 0) { options = {}; }
-    var billingAddress = new billing_1.BillingAddressSelector(state.quote);
-    var cart = new cart_1.CartSelector(state.cart);
-    var checkout = new checkout_selector_1.default(state.checkout);
-    var config = new config_1.ConfigSelector(state.config);
-    var countries = new geography_1.CountrySelector(state.countries);
-    var coupons = new coupon_1.CouponSelector(state.coupons);
-    var customer = new customer_1.CustomerSelector(state.customer);
-    var customerStrategies = new customer_1.CustomerStrategySelector(state.customerStrategies);
-    var form = new form_1.FormSelector(state.config);
-    var giftCertificates = new coupon_1.GiftCertificateSelector(state.giftCertificates);
-    var instruments = new instrument_1.InstrumentSelector(state.instruments);
-    var order = new order_1.OrderSelector(state.order, state.customer, state.cart);
-    var paymentMethods = new payment_1.PaymentMethodSelector(state.paymentMethods, state.order);
-    var paymentStrategies = new payment_1.PaymentStrategySelector(state.paymentStrategies);
-    var shippingAddress = new shipping_1.ShippingAddressSelector(state.quote, state.config);
-    var quote = new quote_1.QuoteSelector(state.quote, shippingAddress);
-    var remoteCheckout = new remote_checkout_1.RemoteCheckoutSelector(state.remoteCheckout);
-    var shippingCountries = new shipping_1.ShippingCountrySelector(state.shippingCountries);
-    var shippingOptions = new shipping_1.ShippingOptionSelector(state.shippingOptions, state.quote);
-    var shippingStrategies = new shipping_1.ShippingStrategySelector(state.shippingStrategies);
-    var selectors = {
-        billingAddress: billingAddress,
-        cart: cart,
-        checkout: checkout,
-        config: config,
-        countries: countries,
-        coupons: coupons,
-        customer: customer,
-        customerStrategies: customerStrategies,
-        form: form,
-        giftCertificates: giftCertificates,
-        instruments: instruments,
-        order: order,
-        paymentMethods: paymentMethods,
-        paymentStrategies: paymentStrategies,
-        quote: quote,
-        remoteCheckout: remoteCheckout,
-        shippingAddress: shippingAddress,
-        shippingCountries: shippingCountries,
-        shippingOptions: shippingOptions,
-        shippingStrategies: shippingStrategies,
-    };
-    return options.shouldWarnMutation ? utility_1.createFreezeProxies(selectors) : selectors;
-}
-exports.default = createInternalCheckoutSelectors;
-
-
-/***/ }),
-/* 252 */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-Object.defineProperty(exports, "__esModule", { value: true });
-var form_selector_1 = __webpack_require__(253);
+var form_selector_1 = __webpack_require__(258);
 exports.FormSelector = form_selector_1.default;
 
 
 /***/ }),
-/* 253 */
+/* 258 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -11731,63 +12126,195 @@ exports.default = FormSelector;
 
 
 /***/ }),
-/* 254 */
+/* 259 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var tslib_1 = __webpack_require__(0);
+/// <reference path="./messageformat.d.ts" />
 var lodash_1 = __webpack_require__(4);
-var selector_1 = __webpack_require__(3);
-var payment_method_types_1 = __webpack_require__(35);
-var CheckoutSelector = /** @class */ (function () {
-    function CheckoutSelector(_checkout) {
-        this._checkout = _checkout;
+var MessageFormat = __webpack_require__(263);
+var DEFAULT_LOCALE = 'en';
+var KEY_PREFIX = 'optimized_checkout';
+/**
+ * Responsible for getting language strings.
+ *
+ * This object can be used to retrieve language strings that are most
+ * appropriate for a given locale.
+ *
+ * The language strings provided to the object should follow [ICU
+ * MessageFormat](http://userguide.icu-project.org/formatparse/messages) syntax.
+ */
+var LanguageService = /** @class */ (function () {
+    /**
+     * @internal
+     */
+    function LanguageService(config, _logger) {
+        this._logger = _logger;
+        var _a = this._transformConfig(config), locale = _a.locale, locales = _a.locales, translations = _a.translations;
+        this._locale = locale;
+        this._locales = locales;
+        this._translations = translations;
+        this._formatters = {};
     }
-    CheckoutSelector.prototype.getCheckout = function () {
-        return this._checkout.data;
+    /**
+     * Remaps a set of language strings with a different set of keys.
+     *
+     * ```js
+     * service.mapKeys({
+     *     'new_key': 'existing_key',
+     * });
+     *
+     * console.log(service.translate('new_key'));
+     * ```
+     *
+     * @param maps - The set of language strings.
+     */
+    LanguageService.prototype.mapKeys = function (maps) {
+        var _this = this;
+        Object.keys(maps).forEach(function (key) {
+            var translationKey = KEY_PREFIX + "." + maps[key];
+            _this._translations[KEY_PREFIX + "." + key] = _this._translations[translationKey];
+        });
     };
-    CheckoutSelector.prototype.getHostedPayment = function () {
-        var payments = this._checkout.data && this._checkout.data.payments;
-        return lodash_1.find(payments, { providerType: payment_method_types_1.HOSTED });
+    /**
+     * Gets the preferred locale of the current customer.
+     *
+     * @returns The preferred locale code.
+     */
+    LanguageService.prototype.getLocale = function () {
+        return this._hasTranslations() ? this._locale : DEFAULT_LOCALE;
     };
-    CheckoutSelector.prototype.getLoadError = function () {
-        return this._checkout.errors.loadError;
+    /**
+     * Gets a language string by a key.
+     *
+     * ```js
+     * service.translate('language_key');
+     * ```
+     *
+     * If the language string contains a placeholder, you can replace it by
+     * providing a second argument.
+     *
+     * ```js
+     * service.translate('language_key', { placeholder: 'Hello' });
+     * ```
+     *
+     * @param key - The language key.
+     * @param data - Data for replacing placeholders in the language string.
+     * @returns The translated language string.
+     */
+    LanguageService.prototype.translate = function (key, data) {
+        if (data === void 0) { data = {}; }
+        var prefixedKey = KEY_PREFIX + "." + key;
+        if (typeof this._translations[prefixedKey] !== 'string') {
+            this._logger.warn("Translation key \"" + prefixedKey + "\" is missing");
+            return prefixedKey;
+        }
+        if (!this._formatters[prefixedKey]) {
+            var messageFormat = new MessageFormat(this._locales[prefixedKey]);
+            this._formatters[prefixedKey] = messageFormat.compile(this._translations[prefixedKey] || '');
+        }
+        return this._formatters[prefixedKey](this._transformData(data));
     };
-    CheckoutSelector.prototype.isLoading = function () {
-        return this._checkout.statuses.isLoading === true;
+    LanguageService.prototype._transformConfig = function (config) {
+        if (config === void 0) { config = {}; }
+        var output = {
+            defaultTranslations: {},
+            translations: {},
+            locales: {},
+            locale: config.locale || DEFAULT_LOCALE,
+        };
+        var locales = config.locales || {};
+        var translations = this._flattenObject(config.translations || {});
+        var defaultTranslations = this._flattenObject(config.defaultTranslations || {});
+        var translationKeys = lodash_1.union(Object.keys(defaultTranslations), Object.keys(translations));
+        translationKeys.forEach(function (key) {
+            if (translations && translations[key]) {
+                output.translations[key] = translations[key];
+                output.locales[key] = locales[key] || output.locale;
+            }
+            else {
+                output.translations[key] = defaultTranslations[key];
+                output.locales[key] = DEFAULT_LOCALE;
+            }
+        });
+        return output;
     };
-    CheckoutSelector = tslib_1.__decorate([
-        selector_1.selector
-    ], CheckoutSelector);
-    return CheckoutSelector;
+    LanguageService.prototype._flattenObject = function (object, result, parentKey) {
+        var _this = this;
+        if (result === void 0) { result = {}; }
+        if (parentKey === void 0) { parentKey = ''; }
+        try {
+            Object.keys(object).forEach(function (key) {
+                var value = object[key];
+                var resultKey = parentKey ? parentKey + "." + key : key;
+                if (lodash_1.isObject(value)) {
+                    return _this._flattenObject(value, result, resultKey);
+                }
+                result[resultKey] = value;
+            });
+        }
+        catch (err) {
+            this._logger.warn("Unable to parse object: " + err);
+        }
+        return result;
+    };
+    LanguageService.prototype._transformData = function (data) {
+        return Object.keys(data).reduce(function (result, key) {
+            var value = data[key];
+            result[key] = value === null || value === undefined ? '' : value;
+            return result;
+        }, {});
+    };
+    LanguageService.prototype._hasTranslations = function () {
+        var _this = this;
+        return Object.keys(this._locales).map(function (key) { return _this._locales[key]; })
+            .filter(function (code) { return code.split('-')[0] === _this._locale.split('-')[0]; })
+            .length > 0;
+    };
+    return LanguageService;
 }());
-exports.default = CheckoutSelector;
+exports.default = LanguageService;
 
 
 /***/ }),
-/* 255 */
+/* 260 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var create_language_service_1 = __webpack_require__(256);
+var request_sender_1 = __webpack_require__(19);
+exports.createTimeout = request_sender_1.createTimeout;
+var checkout_1 = __webpack_require__(7);
+exports.createCheckoutService = checkout_1.createCheckoutService;
+var locale_1 = __webpack_require__(261);
+exports.createLanguageService = locale_1.createLanguageService;
+
+
+/***/ }),
+/* 261 */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+var create_language_service_1 = __webpack_require__(262);
 exports.createLanguageService = create_language_service_1.default;
-var language_service_1 = __webpack_require__(92);
+var language_service_1 = __webpack_require__(259);
 exports.LanguageService = language_service_1.default;
 
 
 /***/ }),
-/* 256 */
+/* 262 */
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
 
 Object.defineProperty(exports, "__esModule", { value: true });
-var log_1 = __webpack_require__(87);
-var language_service_1 = __webpack_require__(92);
+var log_1 = __webpack_require__(92);
+var language_service_1 = __webpack_require__(259);
 /**
  * Creates an instance of `LanguageService`.
  *
@@ -11809,7 +12336,7 @@ exports.default = createLanguageService;
 
 
 /***/ }),
-/* 257 */
+/* 263 */
 /***/ (function(module, exports) {
 
 module.exports = require("messageformat");

@@ -8,6 +8,10 @@
 
 **↳ Address**
 
+↳  [BillingAddress](billingaddress.md)
+
+↳  [CustomerAddress](customeraddress.md)
+
 ## Index
 
 ### Properties
@@ -19,9 +23,7 @@
 * [country](address.md#country)
 * [countryCode](address.md#countrycode)
 * [customFields](address.md#customfields)
-* [email](address.md#email)
 * [firstName](address.md#firstname)
-* [id](address.md#id)
 * [lastName](address.md#lastname)
 * [phone](address.md#phone)
 * [postalCode](address.md#postalcode)
@@ -81,27 +83,11 @@ ___
 **● customFields**: *`Array`<`object`>*
 
 ___
-<a id="email"></a>
-
-### `<Optional>` email
-
-**● email**: * `undefined` &#124; `string`
-*
-
-___
 <a id="firstname"></a>
 
 ###  firstName
 
 **● firstName**: *`string`*
-
-___
-<a id="id"></a>
-
-### `<Optional>` id
-
-**● id**: * `undefined` &#124; `string`
-*
 
 ___
 <a id="lastname"></a>

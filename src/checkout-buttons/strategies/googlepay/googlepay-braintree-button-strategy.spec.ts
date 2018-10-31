@@ -1,6 +1,7 @@
 import { createFormPoster, FormPoster } from '@bigcommerce/form-poster';
 import { createRequestSender, RequestSender } from '@bigcommerce/request-sender';
 
+import { createScriptLoader } from '../../../../node_modules/@bigcommerce/script-loader';
 import { getCartState } from '../../../cart/carts.mock';
 import { createCheckoutStore, CheckoutActionCreator, CheckoutRequestSender, CheckoutStore } from '../../../checkout';
 import { getCheckoutState } from '../../../checkout/checkouts.mock';
@@ -10,15 +11,20 @@ import { getConfigState } from '../../../config/configs.mock';
 import { getCustomerState } from '../../../customer/customers.mock';
 import { PaymentMethod } from '../../../payment';
 import { getPaymentMethodsState } from '../../../payment/payment-methods.mock';
-import { createGooglePayPaymentProcessor, ButtonType, GooglePaymentData, GooglePayPaymentProcessor } from '../../../payment/strategies/googlepay';
+import { BraintreeScriptLoader, BraintreeSDKCreator } from '../../../payment/strategies/braintree';
+import {
+    createGooglePayPaymentProcessor,
+    GooglePaymentData,
+    GooglePayBraintreeInitializer,
+    GooglePayPaymentProcessor
+} from '../../../payment/strategies/googlepay';
 import { getGooglePaymentDataMock } from '../../../payment/strategies/googlepay/googlepay.mock';
 import { CheckoutButtonInitializeOptions } from '../../checkout-button-options';
-import { CheckoutButtonMethodType } from '../checkout-button-method-type';
 
-import GooglePayBraintreeButtonStrategy from './googlepay-braintree-button-strategy';
-import { getCheckoutButtonOptions, getPaymentMethod, Mode } from './googlepay-braintree-button.mock';
+import GooglePayButtonStrategy from './googlepay-button-strategy';
+import { getCheckoutButtonOptions, getPaymentMethod, Mode } from './googlepay-button.mock';
 
-describe('GooglePayBraintreeCheckoutButtonStrategy', () => {
+describe('GooglePayCheckoutButtonStrategy', () => {
     let container: HTMLDivElement;
     let formPoster: FormPoster;
     let checkoutButtonOptions: CheckoutButtonInitializeOptions;
@@ -27,7 +33,7 @@ describe('GooglePayBraintreeCheckoutButtonStrategy', () => {
     let checkoutActionCreator: CheckoutActionCreator;
     let requestSender: RequestSender;
     let store: CheckoutStore;
-    let strategy: GooglePayBraintreeButtonStrategy;
+    let strategy: GooglePayButtonStrategy;
     let walletButton: HTMLAnchorElement;
 
     beforeEach(() => {
@@ -48,11 +54,18 @@ describe('GooglePayBraintreeCheckoutButtonStrategy', () => {
             new ConfigActionCreator(new ConfigRequestSender(requestSender))
         );
 
-        paymentProcessor = createGooglePayPaymentProcessor(store);
+        paymentProcessor = createGooglePayPaymentProcessor(
+            store,
+            new GooglePayBraintreeInitializer(
+                new BraintreeSDKCreator(
+                    new BraintreeScriptLoader(createScriptLoader())
+                )
+            )
+        );
 
         formPoster = createFormPoster();
 
-        strategy = new GooglePayBraintreeButtonStrategy(
+        strategy = new GooglePayButtonStrategy(
             store,
             formPoster,
             checkoutActionCreator,
@@ -89,8 +102,8 @@ describe('GooglePayBraintreeCheckoutButtonStrategy', () => {
         document.body.removeChild(container);
     });
 
-    it('creates an instance of GooglePayBraintreeButtonStrategy', () => {
-        expect(strategy).toBeInstanceOf(GooglePayBraintreeButtonStrategy);
+    it('creates an instance of GooglePayButtonStrategy', () => {
+        expect(strategy).toBeInstanceOf(GooglePayButtonStrategy);
     });
 
     describe('#initialize()', () => {
@@ -145,7 +158,7 @@ describe('GooglePayBraintreeCheckoutButtonStrategy', () => {
         let checkoutButtonOptions: CheckoutButtonInitializeOptions;
 
         beforeEach(() => {
-            checkoutButtonOptions = getCheckoutButtonOptions();
+            checkoutButtonOptions = getCheckoutButtonOptions(Mode.GooglePayBraintree);
         });
 
         it('check if googlepay payment processor deinitialize is called', async () => {
@@ -161,7 +174,7 @@ describe('GooglePayBraintreeCheckoutButtonStrategy', () => {
 
             strategy.deinitialize();
 
-            if (checkoutButtonOptions.googlepaybraintree) {
+            if (checkoutButtonOptions.containerId) {
                 const button = document.getElementById(checkoutButtonOptions.containerId);
 
                 if (button) {
@@ -176,7 +189,7 @@ describe('GooglePayBraintreeCheckoutButtonStrategy', () => {
         it('Validates if strategy is loaded before call deinitialize', async () => {
             await strategy.deinitialize();
 
-            if (checkoutButtonOptions.googlepaybraintree) {
+            if (checkoutButtonOptions.containerId) {
                 const button = document.getElementById(checkoutButtonOptions.containerId);
 
                 if (button) {
@@ -194,13 +207,7 @@ describe('GooglePayBraintreeCheckoutButtonStrategy', () => {
         let paymentData: GooglePaymentData;
 
         beforeEach(() => {
-            googlePayOptions = {
-                methodId: CheckoutButtonMethodType.GOOGLEPAY_BRAINTREE,
-                containerId: 'googlePayCheckoutButton',
-                googlepaybraintree: {
-                    buttonType: ButtonType.Short,
-                },
-            };
+            googlePayOptions = getCheckoutButtonOptions(Mode.GooglePayBraintree);
 
             paymentData = getGooglePaymentDataMock();
         });

@@ -1,23 +1,25 @@
 import { createFormPoster, FormPoster } from '@bigcommerce/form-poster/';
 import { createRequestSender, RequestSender } from '@bigcommerce/request-sender';
+import { createScriptLoader } from '@bigcommerce/script-loader';
 
 import { getCartState } from '../../../cart/carts.mock';
 import { createCheckoutStore, CheckoutStore } from '../../../checkout';
 import { getCheckoutState } from '../../../checkout/checkouts.mock';
-import { InvalidArgumentError, MissingDataError } from '../../../common/error/errors';
+import { InvalidArgumentError } from '../../../common/error/errors';
 import { getConfigState } from '../../../config/configs.mock';
 import PaymentMethod from '../../../payment/payment-method';
 import { getPaymentMethod, getPaymentMethodsState } from '../../../payment/payment-methods.mock';
-import { createGooglePayPaymentProcessor, GooglePayPaymentProcessor } from '../../../payment/strategies/googlepay';
+import { BraintreeScriptLoader, BraintreeSDKCreator } from '../../../payment/strategies/braintree';
+import { createGooglePayPaymentProcessor, GooglePayBraintreeInitializer, GooglePayPaymentProcessor } from '../../../payment/strategies/googlepay';
 import { getGooglePaymentDataMock } from '../../../payment/strategies/googlepay/googlepay.mock';
 import { RemoteCheckoutActionCreator, RemoteCheckoutRequestSender } from '../../../remote-checkout';
 import { CustomerInitializeOptions } from '../../customer-request-options';
 import { getCustomerState } from '../../customers.mock';
 
-import { getCustomerInitializeOptions, Mode } from './googlepay-braintree-customer-mock';
-import GooglePayBraintreeCustomerStrategy from './googlepay-braintree-customer-strategy';
+import { getBraintreeCustomerInitializeOptions, Mode } from './googlepay-customer-mock';
+import GooglePayCustomerStrategy from './googlepay-customer-strategy';
 
-describe('GooglePayBraintreeCustomerStrategy', () => {
+describe('GooglePayCustomerStrategy', () => {
     let container: HTMLDivElement;
     let formPoster: FormPoster;
     let customerInitializeOptions: CustomerInitializeOptions;
@@ -26,7 +28,7 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
     let remoteCheckoutActionCreator: RemoteCheckoutActionCreator;
     let requestSender: RequestSender;
     let store: CheckoutStore;
-    let strategy: GooglePayBraintreeCustomerStrategy;
+    let strategy: GooglePayCustomerStrategy;
     let walletButton: HTMLAnchorElement;
 
     beforeEach(() => {
@@ -46,11 +48,18 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
             new RemoteCheckoutRequestSender(requestSender)
         );
 
-        paymentProcessor = createGooglePayPaymentProcessor(store);
+        paymentProcessor = createGooglePayPaymentProcessor(
+            store,
+            new GooglePayBraintreeInitializer(
+                new BraintreeSDKCreator(
+                    new BraintreeScriptLoader(createScriptLoader())
+                )
+            )
+        );
 
         formPoster = createFormPoster();
 
-        strategy = new GooglePayBraintreeCustomerStrategy(
+        strategy = new GooglePayCustomerStrategy(
             store,
             remoteCheckoutActionCreator,
             paymentProcessor,
@@ -85,8 +94,8 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
         document.body.removeChild(container);
     });
 
-    it('creates an instance of GooglePayBraintreeCustomerStrategy', () => {
-        expect(strategy).toBeInstanceOf(GooglePayBraintreeCustomerStrategy);
+    it('creates an instance of GooglePayCustomerStrategy', () => {
+        expect(strategy).toBeInstanceOf(GooglePayCustomerStrategy);
     });
 
     describe('#initialize()', () => {
@@ -94,7 +103,7 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
         describe('Payment method exist', () => {
 
             it('Creates the button', async () => {
-                customerInitializeOptions = getCustomerInitializeOptions();
+                customerInitializeOptions = getBraintreeCustomerInitializeOptions();
 
                 await strategy.initialize(customerInitializeOptions);
 
@@ -102,7 +111,7 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
             });
 
             it('Validates if strategy is been initialized', async () => {
-                customerInitializeOptions = getCustomerInitializeOptions();
+                customerInitializeOptions = getBraintreeCustomerInitializeOptions();
 
                 await strategy.initialize(customerInitializeOptions);
 
@@ -115,28 +124,28 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
                 expect(paymentProcessor.initialize).toHaveBeenCalledTimes(1);
             });
 
-            it('fails to initialize the strategy if no GooglePayBraintreeCustomerInitializeOptions is provided ', async () => {
-                customerInitializeOptions = getCustomerInitializeOptions(Mode.Incomplete);
+            it('fails to initialize the strategy if no GooglePayCustomerInitializeOptions is provided ', async () => {
+                customerInitializeOptions = getBraintreeCustomerInitializeOptions(Mode.Incomplete);
 
                 try {
                     await strategy.initialize(customerInitializeOptions);
                 } catch (e) {
-                    expect(e).toBeInstanceOf(MissingDataError);
+                    expect(e).toBeInstanceOf(InvalidArgumentError);
                 }
             });
 
             it('fails to initialize the strategy if no methodid is supplied', async () => {
-                customerInitializeOptions = getCustomerInitializeOptions(Mode.UndefinedMethodId);
+                customerInitializeOptions = getBraintreeCustomerInitializeOptions(Mode.UndefinedMethodId);
 
                 try {
                     await strategy.initialize(customerInitializeOptions);
                 } catch (e) {
-                    expect(e).toBeInstanceOf(MissingDataError);
+                    expect(e).toBeInstanceOf(InvalidArgumentError);
                 }
             });
 
             it('fails to initialize the strategy if no valid container id is supplied', async () => {
-                customerInitializeOptions = getCustomerInitializeOptions(Mode.InvalidContainer);
+                customerInitializeOptions = getBraintreeCustomerInitializeOptions(Mode.InvalidContainer);
 
                 try {
                     await strategy.initialize(customerInitializeOptions);
@@ -151,7 +160,7 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
         let customerInitializeOptions: CustomerInitializeOptions;
 
         beforeEach(() => {
-            customerInitializeOptions = getCustomerInitializeOptions();
+            customerInitializeOptions = getBraintreeCustomerInitializeOptions();
         });
 
         it('succesfully deinitializes the strategy', async () => {
@@ -192,7 +201,7 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
     describe('#signIn()', () => {
 
         it('throws error if trying to sign in programmatically', async () => {
-            customerInitializeOptions = getCustomerInitializeOptions();
+            customerInitializeOptions = getBraintreeCustomerInitializeOptions();
 
             await strategy.initialize(customerInitializeOptions);
 
@@ -202,14 +211,14 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
 
     describe('#signOut()', () => {
         beforeEach(async () => {
-            customerInitializeOptions = getCustomerInitializeOptions();
+            customerInitializeOptions = getBraintreeCustomerInitializeOptions();
 
             await strategy.initialize(customerInitializeOptions);
         });
 
         it('throws error if trying to sign out programmatically', async () => {
             const paymentId = {
-                providerId: 'googlepaybraintre',
+                providerId: 'googlepaybraintree',
             };
 
             jest.spyOn(store.getState().payment, 'getPaymentId')
@@ -219,12 +228,12 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
                 .mockReturnValue('data');
 
             const options = {
-                methodId: 'googlepaybraintre',
+                methodId: 'googlepaybraintree',
             };
 
             await strategy.signOut(options);
 
-            expect(remoteCheckoutActionCreator.signOut).toHaveBeenCalledWith('googlepaybraintre', options);
+            expect(remoteCheckoutActionCreator.signOut).toHaveBeenCalledWith('googlepaybraintree', options);
             expect(store.dispatch).toHaveBeenCalled();
         });
 
@@ -236,7 +245,7 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
                 .mockReturnValue(paymentId);
 
             const options = {
-                methodId: 'googlepaybraintre',
+                methodId: 'googlepaybraintree',
             };
 
             await strategy.signOut(options);
@@ -250,7 +259,7 @@ describe('GooglePayBraintreeCustomerStrategy', () => {
 
         beforeEach(() => {
             googlePayOptions = {
-                methodId: 'googlepaybraintre',
+                methodId: 'googlepaybraintree',
                 googlepaybraintree: {
                     container: 'googlePayCheckoutButton',
                 },

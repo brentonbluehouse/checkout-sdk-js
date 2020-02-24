@@ -4,7 +4,9 @@
 
 ## Hierarchy
 
-**AdyenThreeDS2Options**
+ [AdditionalActionCallbacks](additionalactioncallbacks.md)
+
+**↳ AdyenThreeDS2Options**
 
 ## Index
 
@@ -14,6 +16,7 @@
 
 ### Methods
 
+* [onBeforeLoad](adyenthreeds2options.md#onbeforeload)
 * [onComplete](adyenthreeds2options.md#oncomplete)
 * [onLoad](adyenthreeds2options.md#onload)
 
@@ -30,13 +33,32 @@
 
 Specify Three3DS2Challenge Widget Size
 
+Values '01' = 250px x 400px '02' = 390px x 400px '03' = 500px x 600px '04' = 600px x 400px '05' = 100% x 100%
+
 ___
 
 ## Methods
 
+<a id="onbeforeload"></a>
+
+### `<Optional>` onBeforeLoad
+
+▸ **onBeforeLoad**(shopperInteraction?: * `undefined` &#124; `false` &#124; `true`*): `void`
+
+A callback that gets called before adyen component is loaded
+
+**Parameters:**
+
+| Param | Type |
+| ------ | ------ |
+| `Optional` shopperInteraction |  `undefined` &#124; `false` &#124; `true`|
+
+**Returns:** `void`
+
+___
 <a id="oncomplete"></a>
 
-###  onComplete
+### `<Optional>` onComplete
 
 ▸ **onComplete**(): `void`
 
@@ -47,17 +69,17 @@ A callback that gets called when adyen component verification is completed
 ___
 <a id="onload"></a>
 
-###  onLoad
+### `<Optional>` onLoad
 
-▸ **onLoad**(cancel: *`function`*): `void`
+▸ **onLoad**(cancel?: * `undefined` &#124; `function`*): `void`
 
-A callback that gets called when adyen component is mounted
+A callback that gets called when adyen component is loaded
 
 **Parameters:**
 
 | Param | Type |
 | ------ | ------ |
-| cancel | `function` |
+| `Optional` cancel |  `undefined` &#124; `function`|
 
 **Returns:** `void`
 

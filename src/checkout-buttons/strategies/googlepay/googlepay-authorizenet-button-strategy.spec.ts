@@ -13,6 +13,7 @@ import { getPaymentMethodsState } from '../../../payment/payment-methods.mock';
 import { createGooglePayPaymentProcessor, GooglePayAuthorizeNetInitializer, GooglePayPaymentProcessor } from '../../../payment/strategies/googlepay';
 import { getGooglePaymentDataMock } from '../../../payment/strategies/googlepay/googlepay.mock';
 import { CheckoutButtonInitializeOptions } from '../../checkout-button-options';
+import CheckoutButtonMethodType from '../checkout-button-method-type';
 
 import GooglePayButtonStrategy from './googlepay-button-strategy';
 import { getCheckoutButtonOptions, getPaymentMethod, Mode } from './googlepay-button.mock';
@@ -85,39 +86,38 @@ describe('GooglePayCheckoutButtonStrategy', () => {
         document.body.removeChild(container);
     });
 
-    it('creates an instance of GooglePayButtonStrategy', () => {
-        expect(strategy).toBeInstanceOf(GooglePayButtonStrategy);
-    });
-
     describe('#initialize()', () => {
-        describe('Payment method exist', () => {
-            it('Creates the button', async () => {
-                checkoutButtonOptions = getCheckoutButtonOptions();
+        it('Creates the button', async () => {
+            checkoutButtonOptions = getCheckoutButtonOptions(CheckoutButtonMethodType.GOOGLEPAY_AUTHORIZENET);
 
+            await strategy.initialize(checkoutButtonOptions);
+
+            expect(paymentProcessor.createButton).toHaveBeenCalled();
+        });
+
+        it('Validates if strategy has been initialized', async () => {
+            checkoutButtonOptions = getCheckoutButtonOptions(CheckoutButtonMethodType.GOOGLEPAY_AUTHORIZENET);
+
+            await strategy.initialize(checkoutButtonOptions);
+
+            expect(paymentProcessor.initialize).toHaveBeenCalledTimes(1);
+        });
+
+        it('fails to initialize the strategy if no container id is supplied', async () => {
+            checkoutButtonOptions = getCheckoutButtonOptions(CheckoutButtonMethodType.GOOGLEPAY_AUTHORIZENET, Mode.UndefinedContainer);
+
+            try {
                 await strategy.initialize(checkoutButtonOptions);
+            } catch (error) {
+                expect(error).toBeInstanceOf(InvalidArgumentError);
+            }
+        });
 
-                expect(paymentProcessor.createButton).toHaveBeenCalled();
-            });
+        it('fails to initialize the strategy if no valid container id is supplied', async () => {
+            checkoutButtonOptions = getCheckoutButtonOptions(CheckoutButtonMethodType.GOOGLEPAY_AUTHORIZENET, Mode.InvalidContainer);
 
-            it('Validates if strategy has been initialized', async () => {
-                checkoutButtonOptions = getCheckoutButtonOptions();
-
-                await strategy.initialize(checkoutButtonOptions);
-
-                expect(paymentProcessor.initialize).toHaveBeenCalledTimes(1);
-            });
-
-            it('fails to initialize the strategy if no container id is supplied', () => {
-                checkoutButtonOptions = getCheckoutButtonOptions(Mode.UndefinedContainer);
-
-                expect(() => strategy.initialize(checkoutButtonOptions)).toThrow(InvalidArgumentError);
-            });
-
-            it('fails to initialize the strategy if no valid container id is supplied', () => {
-                checkoutButtonOptions = getCheckoutButtonOptions(Mode.InvalidContainer);
-
-                return expect(strategy.initialize(checkoutButtonOptions)).rejects.toThrow(InvalidArgumentError);
-            });
+            await expect(strategy.initialize(checkoutButtonOptions))
+                .rejects.toThrow(InvalidArgumentError);
         });
     });
 
@@ -125,7 +125,7 @@ describe('GooglePayCheckoutButtonStrategy', () => {
         let containerId: string;
 
         beforeAll(() => {
-            checkoutButtonOptions = getCheckoutButtonOptions(Mode.GooglePayAuthorizeNet);
+            checkoutButtonOptions = getCheckoutButtonOptions(CheckoutButtonMethodType.GOOGLEPAY_AUTHORIZENET, Mode.GooglePayAuthorizeNet);
             containerId = checkoutButtonOptions.containerId;
         });
 
@@ -156,17 +156,17 @@ describe('GooglePayCheckoutButtonStrategy', () => {
 
     describe('#handleWalletButtonClick', () => {
         it('handles wallet button event', async () => {
-            checkoutButtonOptions = getCheckoutButtonOptions(Mode.GooglePayAuthorizeNet);
+            checkoutButtonOptions = getCheckoutButtonOptions(CheckoutButtonMethodType.GOOGLEPAY_AUTHORIZENET, Mode.GooglePayAuthorizeNet);
 
             jest.spyOn(paymentProcessor, 'displayWallet').mockReturnValue(Promise.resolve(getGooglePaymentDataMock()));
             jest.spyOn(paymentProcessor, 'handleSuccess').mockReturnValue(Promise.resolve());
             jest.spyOn(paymentProcessor, 'updateShippingAddress').mockReturnValue(Promise.resolve());
 
+            expect(paymentProcessor.initialize).not.toHaveBeenCalled();
             await strategy.initialize(checkoutButtonOptions);
 
             walletButton.click();
-
-            expect(paymentProcessor.initialize).toHaveBeenCalled();
+            expect(paymentProcessor.initialize).toHaveBeenCalledWith(CheckoutButtonMethodType.GOOGLEPAY_AUTHORIZENET);
         });
     });
 });

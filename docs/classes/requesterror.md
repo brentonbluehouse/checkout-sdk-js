@@ -97,7 +97,7 @@ ___
 
 *Implementation of [CustomError](../interfaces/customerror.md).[name](../interfaces/customerror.md#name)*
 
-*Inherited from [RequestError](requesterror.md).[name](requesterror.md#name)*
+*Inherited from [CartChangedError](cartchangederror.md).[name](cartchangederror.md#name)*
 
 *Overrides [AmazonPayWidgetError](../interfaces/amazonpaywidgeterror.md).[name](../interfaces/amazonpaywidgeterror.md#name)*
 
@@ -125,4 +125,4 @@ ___
 
 *Implementation of [CustomError](../interfaces/customerror.md).[type](../interfaces/customerror.md#type)*
 
-*Inherited from [RequestError](requesterror.md).[type](requesterror.md#type)*
+*Inherited from [CartChangedError](cartchangederror.md).[type](cartchangederror.md#type)*

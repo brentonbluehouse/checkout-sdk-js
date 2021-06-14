@@ -3,7 +3,7 @@ import { round } from 'lodash';
 import { Checkout } from '../../../checkout';
 import PaymentMethod from '../../payment-method';
 
-import { BillingAddressFormat, GooglePaymentData, GooglePayInitializer, GooglePayPaymentDataRequestV2, TokenizePayload, TokenizeType } from './googlepay';
+import { BillingAddressFormat, GooglePaymentData, GooglePayInitializer, GooglePayPaymentDataRequestV2, TokenizePayload } from './googlepay';
 
 export default class GooglePayCybersourceV2Initializer implements GooglePayInitializer {
     initialize(
@@ -36,7 +36,7 @@ export default class GooglePayCybersourceV2Initializer implements GooglePayIniti
 
         return Promise.resolve({
             nonce: btoa(token),
-            type: type as TokenizeType,
+            type,
             details: {
                 cardType,
                 lastFour,

@@ -1,24 +1,25 @@
-[@bigcommerce/checkout-sdk](../README.md) › [BraintreePaypalButtonInitializeOptions](braintreepaypalbuttoninitializeoptions.md)
+[@bigcommerce/checkout-sdk](../README.md) › [BraintreePaypalV1ButtonInitializeOptions](braintreepaypalv1buttoninitializeoptions.md)
 
-# Interface: BraintreePaypalButtonInitializeOptions
+# Interface: BraintreePaypalV1ButtonInitializeOptions
 
 ## Hierarchy
 
-* **BraintreePaypalButtonInitializeOptions**
+* **BraintreePaypalV1ButtonInitializeOptions**
 
 ## Index
 
 ### Properties
 
-* [allowCredit](braintreepaypalbuttoninitializeoptions.md#optional-allowcredit)
-* [messagingContainerId](braintreepaypalbuttoninitializeoptions.md#optional-messagingcontainerid)
-* [shippingAddress](braintreepaypalbuttoninitializeoptions.md#optional-shippingaddress)
-* [style](braintreepaypalbuttoninitializeoptions.md#optional-style)
+* [allowCredit](braintreepaypalv1buttoninitializeoptions.md#optional-allowcredit)
+* [messagingContainerId](braintreepaypalv1buttoninitializeoptions.md#optional-messagingcontainerid)
+* [shippingAddress](braintreepaypalv1buttoninitializeoptions.md#optional-shippingaddress)
+* [style](braintreepaypalv1buttoninitializeoptions.md#optional-style)
 
 ### Methods
 
-* [onAuthorizeError](braintreepaypalbuttoninitializeoptions.md#optional-onauthorizeerror)
-* [onPaymentError](braintreepaypalbuttoninitializeoptions.md#optional-onpaymenterror)
+* [onAuthorizeError](braintreepaypalv1buttoninitializeoptions.md#optional-onauthorizeerror)
+* [onError](braintreepaypalv1buttoninitializeoptions.md#optional-onerror)
+* [onPaymentError](braintreepaypalv1buttoninitializeoptions.md#optional-onpaymenterror)
 
 ## Properties
 
@@ -60,6 +61,22 @@ A set of styling options for the checkout button.
 ▸ **onAuthorizeError**(`error`: [BraintreeError](braintreeerror.md) | [StandardError](../classes/standarderror.md)): *void*
 
 A callback that gets called if unable to authorize and tokenize payment.
+
+**Parameters:**
+
+Name | Type | Description |
+------ | ------ | ------ |
+`error` | [BraintreeError](braintreeerror.md) &#124; [StandardError](../classes/standarderror.md) | The error object describing the failure.  |
+
+**Returns:** *void*
+
+___
+
+### `Optional` onError
+
+▸ **onError**(`error`: [BraintreeError](braintreeerror.md) | [StandardError](../classes/standarderror.md)): *void*
+
+A callback that gets called on any error instead of submit payment or authorization errors.
 
 **Parameters:**
 

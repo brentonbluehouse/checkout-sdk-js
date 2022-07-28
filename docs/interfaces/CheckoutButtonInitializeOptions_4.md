@@ -1,39 +1,39 @@
-[@bigcommerce/checkout-sdk](../README.md) / CheckoutButtonInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / CheckoutButtonInitializeOptions_4
 
-# Interface: CheckoutButtonInitializeOptions
+# Interface: CheckoutButtonInitializeOptions\_4
 
 ## Hierarchy
 
-- [`CheckoutButtonOptions`](CheckoutButtonOptions.md)
+- [`CheckoutButtonOptions_2`](CheckoutButtonOptions_2.md)
 
-  ↳ **`CheckoutButtonInitializeOptions`**
+  ↳ **`CheckoutButtonInitializeOptions_4`**
 
 ## Table of contents
 
 ### Properties
 
-- [amazonpay](CheckoutButtonInitializeOptions.md#amazonpay)
-- [applepay](CheckoutButtonInitializeOptions.md#applepay)
-- [braintreepaypal](CheckoutButtonInitializeOptions.md#braintreepaypal)
-- [braintreepaypalcredit](CheckoutButtonInitializeOptions.md#braintreepaypalcredit)
-- [braintreevenmo](CheckoutButtonInitializeOptions.md#braintreevenmo)
-- [containerId](CheckoutButtonInitializeOptions.md#containerid)
-- [googlepayadyenv2](CheckoutButtonInitializeOptions.md#googlepayadyenv2)
-- [googlepayadyenv3](CheckoutButtonInitializeOptions.md#googlepayadyenv3)
-- [googlepayauthorizenet](CheckoutButtonInitializeOptions.md#googlepayauthorizenet)
-- [googlepaybraintree](CheckoutButtonInitializeOptions.md#googlepaybraintree)
-- [googlepaycheckoutcom](CheckoutButtonInitializeOptions.md#googlepaycheckoutcom)
-- [googlepaycybersourcev2](CheckoutButtonInitializeOptions.md#googlepaycybersourcev2)
-- [googlepayorbital](CheckoutButtonInitializeOptions.md#googlepayorbital)
-- [googlepaystripe](CheckoutButtonInitializeOptions.md#googlepaystripe)
-- [googlepaystripeupe](CheckoutButtonInitializeOptions.md#googlepaystripeupe)
-- [methodId](CheckoutButtonInitializeOptions.md#methodid)
-- [params](CheckoutButtonInitializeOptions.md#params)
-- [paypal](CheckoutButtonInitializeOptions.md#paypal)
-- [paypalCommerce](CheckoutButtonInitializeOptions.md#paypalcommerce)
-- [paypalcommercealternativemethods](CheckoutButtonInitializeOptions.md#paypalcommercealternativemethods)
-- [paypalcommercevenmo](CheckoutButtonInitializeOptions.md#paypalcommercevenmo)
-- [timeout](CheckoutButtonInitializeOptions.md#timeout)
+- [amazonpay](CheckoutButtonInitializeOptions_4.md#amazonpay)
+- [applepay](CheckoutButtonInitializeOptions_4.md#applepay)
+- [braintreepaypal](CheckoutButtonInitializeOptions_4.md#braintreepaypal)
+- [braintreepaypalcredit](CheckoutButtonInitializeOptions_4.md#braintreepaypalcredit)
+- [braintreevenmo](CheckoutButtonInitializeOptions_4.md#braintreevenmo)
+- [containerId](CheckoutButtonInitializeOptions_4.md#containerid)
+- [googlepayadyenv2](CheckoutButtonInitializeOptions_4.md#googlepayadyenv2)
+- [googlepayadyenv3](CheckoutButtonInitializeOptions_4.md#googlepayadyenv3)
+- [googlepayauthorizenet](CheckoutButtonInitializeOptions_4.md#googlepayauthorizenet)
+- [googlepaybraintree](CheckoutButtonInitializeOptions_4.md#googlepaybraintree)
+- [googlepaycheckoutcom](CheckoutButtonInitializeOptions_4.md#googlepaycheckoutcom)
+- [googlepaycybersourcev2](CheckoutButtonInitializeOptions_4.md#googlepaycybersourcev2)
+- [googlepayorbital](CheckoutButtonInitializeOptions_4.md#googlepayorbital)
+- [googlepaystripe](CheckoutButtonInitializeOptions_4.md#googlepaystripe)
+- [googlepaystripeupe](CheckoutButtonInitializeOptions_4.md#googlepaystripeupe)
+- [methodId](CheckoutButtonInitializeOptions_4.md#methodid)
+- [params](CheckoutButtonInitializeOptions_4.md#params)
+- [paypal](CheckoutButtonInitializeOptions_4.md#paypal)
+- [paypalCommerce](CheckoutButtonInitializeOptions_4.md#paypalcommerce)
+- [paypalcommercealternativemethods](CheckoutButtonInitializeOptions_4.md#paypalcommercealternativemethods)
+- [paypalcommercevenmo](CheckoutButtonInitializeOptions_4.md#paypalcommercevenmo)
+- [timeout](CheckoutButtonInitializeOptions_4.md#timeout)
 
 ## Properties
 
@@ -48,7 +48,7 @@ ___
 
 ### applepay
 
-• `Optional` **applepay**: [`ApplePayButtonInitializeOptions`](ApplePayButtonInitializeOptions.md)
+• `Optional` **applepay**: [`ApplePayButtonInitializeOptions_2`](ApplePayButtonInitializeOptions_2.md)
 
 The options that are required to initialize the ApplePay payment method.
 They can be omitted unless you need to support ApplePay in cart.
@@ -179,7 +179,7 @@ The identifier of the payment method.
 
 #### Inherited from
 
-[CheckoutButtonOptions](CheckoutButtonOptions.md).[methodId](CheckoutButtonOptions.md#methodid)
+[CheckoutButtonOptions_2](CheckoutButtonOptions_2.md).[methodId](CheckoutButtonOptions_2.md#methodid)
 
 ___
 
@@ -191,7 +191,7 @@ The parameters of the request, if required.
 
 #### Inherited from
 
-[CheckoutButtonOptions](CheckoutButtonOptions.md).[params](CheckoutButtonOptions.md#params)
+[CheckoutButtonOptions_2](CheckoutButtonOptions_2.md).[params](CheckoutButtonOptions_2.md#params)
 
 ___
 
@@ -241,4 +241,4 @@ cancelled.
 
 #### Inherited from
 
-[CheckoutButtonOptions](CheckoutButtonOptions.md).[timeout](CheckoutButtonOptions.md#timeout)
+[CheckoutButtonOptions_2](CheckoutButtonOptions_2.md).[timeout](CheckoutButtonOptions_2.md#timeout)

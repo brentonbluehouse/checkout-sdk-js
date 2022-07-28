@@ -1,57 +1,57 @@
-[@bigcommerce/checkout-sdk](../README.md) / PaymentInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / PaymentInitializeOptions_4
 
-# Interface: PaymentInitializeOptions
+# Interface: PaymentInitializeOptions\_4
 
 A set of options that are required to initialize the payment step of the
 current checkout flow.
 
 ## Hierarchy
 
-- [`PaymentRequestOptions`](PaymentRequestOptions.md)
+- [`PaymentRequestOptions_2`](PaymentRequestOptions_2.md)
 
-  ↳ **`PaymentInitializeOptions`**
+  ↳ **`PaymentInitializeOptions_4`**
 
 ## Table of contents
 
 ### Properties
 
-- [adyenv2](PaymentInitializeOptions.md#adyenv2)
-- [adyenv3](PaymentInitializeOptions.md#adyenv3)
-- [amazon](PaymentInitializeOptions.md#amazon)
-- [amazonpay](PaymentInitializeOptions.md#amazonpay)
-- [applepay](PaymentInitializeOptions.md#applepay)
-- [bluesnapv2](PaymentInitializeOptions.md#bluesnapv2)
-- [bolt](PaymentInitializeOptions.md#bolt)
-- [braintree](PaymentInitializeOptions.md#braintree)
-- [braintreevisacheckout](PaymentInitializeOptions.md#braintreevisacheckout)
-- [chasepay](PaymentInitializeOptions.md#chasepay)
-- [creditCard](PaymentInitializeOptions.md#creditcard)
-- [digitalriver](PaymentInitializeOptions.md#digitalriver)
-- [gatewayId](PaymentInitializeOptions.md#gatewayid)
-- [googlepayadyenv2](PaymentInitializeOptions.md#googlepayadyenv2)
-- [googlepayadyenv3](PaymentInitializeOptions.md#googlepayadyenv3)
-- [googlepayauthorizenet](PaymentInitializeOptions.md#googlepayauthorizenet)
-- [googlepaybraintree](PaymentInitializeOptions.md#googlepaybraintree)
-- [googlepaycheckoutcom](PaymentInitializeOptions.md#googlepaycheckoutcom)
-- [googlepaycybersourcev2](PaymentInitializeOptions.md#googlepaycybersourcev2)
-- [googlepayorbital](PaymentInitializeOptions.md#googlepayorbital)
-- [googlepaystripe](PaymentInitializeOptions.md#googlepaystripe)
-- [googlepaystripeupe](PaymentInitializeOptions.md#googlepaystripeupe)
-- [klarna](PaymentInitializeOptions.md#klarna)
-- [klarnav2](PaymentInitializeOptions.md#klarnav2)
-- [masterpass](PaymentInitializeOptions.md#masterpass)
-- [methodId](PaymentInitializeOptions.md#methodid)
-- [mollie](PaymentInitializeOptions.md#mollie)
-- [moneris](PaymentInitializeOptions.md#moneris)
-- [opy](PaymentInitializeOptions.md#opy)
-- [params](PaymentInitializeOptions.md#params)
-- [paypalcommerce](PaymentInitializeOptions.md#paypalcommerce)
-- [paypalexpress](PaymentInitializeOptions.md#paypalexpress)
-- [square](PaymentInitializeOptions.md#square)
-- [stripeupe](PaymentInitializeOptions.md#stripeupe)
-- [stripev3](PaymentInitializeOptions.md#stripev3)
-- [timeout](PaymentInitializeOptions.md#timeout)
-- [worldpay](PaymentInitializeOptions.md#worldpay)
+- [adyenv2](PaymentInitializeOptions_4.md#adyenv2)
+- [adyenv3](PaymentInitializeOptions_4.md#adyenv3)
+- [amazon](PaymentInitializeOptions_4.md#amazon)
+- [amazonpay](PaymentInitializeOptions_4.md#amazonpay)
+- [applepay](PaymentInitializeOptions_4.md#applepay)
+- [bluesnapv2](PaymentInitializeOptions_4.md#bluesnapv2)
+- [bolt](PaymentInitializeOptions_4.md#bolt)
+- [braintree](PaymentInitializeOptions_4.md#braintree)
+- [braintreevisacheckout](PaymentInitializeOptions_4.md#braintreevisacheckout)
+- [chasepay](PaymentInitializeOptions_4.md#chasepay)
+- [creditCard](PaymentInitializeOptions_4.md#creditcard)
+- [digitalriver](PaymentInitializeOptions_4.md#digitalriver)
+- [gatewayId](PaymentInitializeOptions_4.md#gatewayid)
+- [googlepayadyenv2](PaymentInitializeOptions_4.md#googlepayadyenv2)
+- [googlepayadyenv3](PaymentInitializeOptions_4.md#googlepayadyenv3)
+- [googlepayauthorizenet](PaymentInitializeOptions_4.md#googlepayauthorizenet)
+- [googlepaybraintree](PaymentInitializeOptions_4.md#googlepaybraintree)
+- [googlepaycheckoutcom](PaymentInitializeOptions_4.md#googlepaycheckoutcom)
+- [googlepaycybersourcev2](PaymentInitializeOptions_4.md#googlepaycybersourcev2)
+- [googlepayorbital](PaymentInitializeOptions_4.md#googlepayorbital)
+- [googlepaystripe](PaymentInitializeOptions_4.md#googlepaystripe)
+- [googlepaystripeupe](PaymentInitializeOptions_4.md#googlepaystripeupe)
+- [klarna](PaymentInitializeOptions_4.md#klarna)
+- [klarnav2](PaymentInitializeOptions_4.md#klarnav2)
+- [masterpass](PaymentInitializeOptions_4.md#masterpass)
+- [methodId](PaymentInitializeOptions_4.md#methodid)
+- [mollie](PaymentInitializeOptions_4.md#mollie)
+- [moneris](PaymentInitializeOptions_4.md#moneris)
+- [opy](PaymentInitializeOptions_4.md#opy)
+- [params](PaymentInitializeOptions_4.md#params)
+- [paypalcommerce](PaymentInitializeOptions_4.md#paypalcommerce)
+- [paypalexpress](PaymentInitializeOptions_4.md#paypalexpress)
+- [square](PaymentInitializeOptions_4.md#square)
+- [stripeupe](PaymentInitializeOptions_4.md#stripeupe)
+- [stripev3](PaymentInitializeOptions_4.md#stripev3)
+- [timeout](PaymentInitializeOptions_4.md#timeout)
+- [worldpay](PaymentInitializeOptions_4.md#worldpay)
 
 ## Properties
 
@@ -93,7 +93,7 @@ ___
 
 ### applepay
 
-• `Optional` **applepay**: [`ApplePayPaymentInitializeOptions`](ApplePayPaymentInitializeOptions.md)
+• `Optional` **applepay**: [`ApplePayPaymentInitializeOptions_2`](ApplePayPaymentInitializeOptions_2.md)
 
 The options that are required to initialize the Apple Pay payment
 method. They can be omitted unless you need to support AmazonPay.
@@ -176,7 +176,7 @@ i.e.: Adyen and Klarna.
 
 #### Inherited from
 
-[PaymentRequestOptions](PaymentRequestOptions.md).[gatewayId](PaymentRequestOptions.md#gatewayid)
+[PaymentRequestOptions_2](PaymentRequestOptions_2.md).[gatewayId](PaymentRequestOptions_2.md#gatewayid)
 
 ___
 
@@ -296,7 +296,7 @@ The identifier of the payment method.
 
 #### Inherited from
 
-[PaymentRequestOptions](PaymentRequestOptions.md).[methodId](PaymentRequestOptions.md#methodid)
+[PaymentRequestOptions_2](PaymentRequestOptions_2.md).[methodId](PaymentRequestOptions_2.md#methodid)
 
 ___
 
@@ -335,7 +335,7 @@ The parameters of the request, if required.
 
 #### Inherited from
 
-[PaymentRequestOptions](PaymentRequestOptions.md).[params](PaymentRequestOptions.md#params)
+[PaymentRequestOptions_2](PaymentRequestOptions_2.md).[params](PaymentRequestOptions_2.md#params)
 
 ___
 
@@ -394,7 +394,7 @@ cancelled.
 
 #### Inherited from
 
-[PaymentRequestOptions](PaymentRequestOptions.md).[timeout](PaymentRequestOptions.md#timeout)
+[PaymentRequestOptions_2](PaymentRequestOptions_2.md).[timeout](PaymentRequestOptions_2.md#timeout)
 
 ___
 

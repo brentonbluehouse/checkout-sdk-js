@@ -1,6 +1,6 @@
-[@bigcommerce/checkout-sdk](../README.md) / CustomerInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / CustomerInitializeOptions_4
 
-# Interface: CustomerInitializeOptions
+# Interface: CustomerInitializeOptions\_4
 
 A set of options that are required to initialize the customer step of the
 current checkout flow.
@@ -12,33 +12,33 @@ information in order to initialize the customer step of checkout.
 
 ## Hierarchy
 
-- [`CustomerRequestOptions`](CustomerRequestOptions.md)
+- [`CustomerRequestOptions_2`](CustomerRequestOptions_2.md)
 
-  ↳ **`CustomerInitializeOptions`**
+  ↳ **`CustomerInitializeOptions_4`**
 
 ## Table of contents
 
 ### Properties
 
-- [amazon](CustomerInitializeOptions.md#amazon)
-- [amazonpay](CustomerInitializeOptions.md#amazonpay)
-- [applepay](CustomerInitializeOptions.md#applepay)
-- [bolt](CustomerInitializeOptions.md#bolt)
-- [braintreevisacheckout](CustomerInitializeOptions.md#braintreevisacheckout)
-- [chasepay](CustomerInitializeOptions.md#chasepay)
-- [googlepayadyenv2](CustomerInitializeOptions.md#googlepayadyenv2)
-- [googlepayadyenv3](CustomerInitializeOptions.md#googlepayadyenv3)
-- [googlepayauthorizenet](CustomerInitializeOptions.md#googlepayauthorizenet)
-- [googlepaybraintree](CustomerInitializeOptions.md#googlepaybraintree)
-- [googlepaycheckoutcom](CustomerInitializeOptions.md#googlepaycheckoutcom)
-- [googlepaycybersourcev2](CustomerInitializeOptions.md#googlepaycybersourcev2)
-- [googlepayorbital](CustomerInitializeOptions.md#googlepayorbital)
-- [googlepaystripe](CustomerInitializeOptions.md#googlepaystripe)
-- [googlepaystripeupe](CustomerInitializeOptions.md#googlepaystripeupe)
-- [masterpass](CustomerInitializeOptions.md#masterpass)
-- [methodId](CustomerInitializeOptions.md#methodid)
-- [params](CustomerInitializeOptions.md#params)
-- [timeout](CustomerInitializeOptions.md#timeout)
+- [amazon](CustomerInitializeOptions_4.md#amazon)
+- [amazonpay](CustomerInitializeOptions_4.md#amazonpay)
+- [applepay](CustomerInitializeOptions_4.md#applepay)
+- [bolt](CustomerInitializeOptions_4.md#bolt)
+- [braintreevisacheckout](CustomerInitializeOptions_4.md#braintreevisacheckout)
+- [chasepay](CustomerInitializeOptions_4.md#chasepay)
+- [googlepayadyenv2](CustomerInitializeOptions_4.md#googlepayadyenv2)
+- [googlepayadyenv3](CustomerInitializeOptions_4.md#googlepayadyenv3)
+- [googlepayauthorizenet](CustomerInitializeOptions_4.md#googlepayauthorizenet)
+- [googlepaybraintree](CustomerInitializeOptions_4.md#googlepaybraintree)
+- [googlepaycheckoutcom](CustomerInitializeOptions_4.md#googlepaycheckoutcom)
+- [googlepaycybersourcev2](CustomerInitializeOptions_4.md#googlepaycybersourcev2)
+- [googlepayorbital](CustomerInitializeOptions_4.md#googlepayorbital)
+- [googlepaystripe](CustomerInitializeOptions_4.md#googlepaystripe)
+- [googlepaystripeupe](CustomerInitializeOptions_4.md#googlepaystripeupe)
+- [masterpass](CustomerInitializeOptions_4.md#masterpass)
+- [methodId](CustomerInitializeOptions_4.md#methodid)
+- [params](CustomerInitializeOptions_4.md#params)
+- [timeout](CustomerInitializeOptions_4.md#timeout)
 
 ## Properties
 
@@ -62,7 +62,7 @@ ___
 
 ### applepay
 
-• `Optional` **applepay**: [`ApplePayCustomerInitializeOptions`](ApplePayCustomerInitializeOptions.md)
+• `Optional` **applepay**: [`ApplePayCustomerInitializeOptions_2`](ApplePayCustomerInitializeOptions_2.md)
 
 The options that are required to initialize the customer step of checkout
 when using ApplePay.
@@ -192,7 +192,7 @@ ___
 
 #### Inherited from
 
-[CustomerRequestOptions](CustomerRequestOptions.md).[methodId](CustomerRequestOptions.md#methodid)
+[CustomerRequestOptions_2](CustomerRequestOptions_2.md).[methodId](CustomerRequestOptions_2.md#methodid)
 
 ___
 
@@ -204,7 +204,7 @@ The parameters of the request, if required.
 
 #### Inherited from
 
-[CustomerRequestOptions](CustomerRequestOptions.md).[params](CustomerRequestOptions.md#params)
+[CustomerRequestOptions_2](CustomerRequestOptions_2.md).[params](CustomerRequestOptions_2.md#params)
 
 ___
 
@@ -218,4 +218,4 @@ cancelled.
 
 #### Inherited from
 
-[CustomerRequestOptions](CustomerRequestOptions.md).[timeout](CustomerRequestOptions.md#timeout)
+[CustomerRequestOptions_2](CustomerRequestOptions_2.md).[timeout](CustomerRequestOptions_2.md#timeout)

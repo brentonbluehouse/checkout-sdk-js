@@ -1,6 +1,6 @@
-[@bigcommerce/checkout-sdk](../README.md) / PaymentInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / BasePaymentInitializeOptions
 
-# Interface: PaymentInitializeOptions
+# Interface: BasePaymentInitializeOptions
 
 A set of options that are required to initialize the payment step of the
 current checkout flow.
@@ -9,49 +9,48 @@ current checkout flow.
 
 - [`PaymentRequestOptions`](PaymentRequestOptions.md)
 
-  ↳ **`PaymentInitializeOptions`**
+  ↳ **`BasePaymentInitializeOptions`**
 
 ## Table of contents
 
 ### Properties
 
-- [adyenv2](PaymentInitializeOptions.md#adyenv2)
-- [adyenv3](PaymentInitializeOptions.md#adyenv3)
-- [amazon](PaymentInitializeOptions.md#amazon)
-- [amazonpay](PaymentInitializeOptions.md#amazonpay)
-- [applepay](PaymentInitializeOptions.md#applepay)
-- [bluesnapv2](PaymentInitializeOptions.md#bluesnapv2)
-- [bolt](PaymentInitializeOptions.md#bolt)
-- [braintree](PaymentInitializeOptions.md#braintree)
-- [braintreevisacheckout](PaymentInitializeOptions.md#braintreevisacheckout)
-- [chasepay](PaymentInitializeOptions.md#chasepay)
-- [creditCard](PaymentInitializeOptions.md#creditcard)
-- [digitalriver](PaymentInitializeOptions.md#digitalriver)
-- [gatewayId](PaymentInitializeOptions.md#gatewayid)
-- [googlepayadyenv2](PaymentInitializeOptions.md#googlepayadyenv2)
-- [googlepayadyenv3](PaymentInitializeOptions.md#googlepayadyenv3)
-- [googlepayauthorizenet](PaymentInitializeOptions.md#googlepayauthorizenet)
-- [googlepaybraintree](PaymentInitializeOptions.md#googlepaybraintree)
-- [googlepaycheckoutcom](PaymentInitializeOptions.md#googlepaycheckoutcom)
-- [googlepaycybersourcev2](PaymentInitializeOptions.md#googlepaycybersourcev2)
-- [googlepayorbital](PaymentInitializeOptions.md#googlepayorbital)
-- [googlepaystripe](PaymentInitializeOptions.md#googlepaystripe)
-- [googlepaystripeupe](PaymentInitializeOptions.md#googlepaystripeupe)
-- [klarna](PaymentInitializeOptions.md#klarna)
-- [klarnav2](PaymentInitializeOptions.md#klarnav2)
-- [masterpass](PaymentInitializeOptions.md#masterpass)
-- [methodId](PaymentInitializeOptions.md#methodid)
-- [mollie](PaymentInitializeOptions.md#mollie)
-- [moneris](PaymentInitializeOptions.md#moneris)
-- [opy](PaymentInitializeOptions.md#opy)
-- [params](PaymentInitializeOptions.md#params)
-- [paypalcommerce](PaymentInitializeOptions.md#paypalcommerce)
-- [paypalexpress](PaymentInitializeOptions.md#paypalexpress)
-- [square](PaymentInitializeOptions.md#square)
-- [stripeupe](PaymentInitializeOptions.md#stripeupe)
-- [stripev3](PaymentInitializeOptions.md#stripev3)
-- [timeout](PaymentInitializeOptions.md#timeout)
-- [worldpay](PaymentInitializeOptions.md#worldpay)
+- [adyenv2](BasePaymentInitializeOptions.md#adyenv2)
+- [adyenv3](BasePaymentInitializeOptions.md#adyenv3)
+- [amazon](BasePaymentInitializeOptions.md#amazon)
+- [amazonpay](BasePaymentInitializeOptions.md#amazonpay)
+- [bluesnapv2](BasePaymentInitializeOptions.md#bluesnapv2)
+- [bolt](BasePaymentInitializeOptions.md#bolt)
+- [braintree](BasePaymentInitializeOptions.md#braintree)
+- [braintreevisacheckout](BasePaymentInitializeOptions.md#braintreevisacheckout)
+- [chasepay](BasePaymentInitializeOptions.md#chasepay)
+- [creditCard](BasePaymentInitializeOptions.md#creditcard)
+- [digitalriver](BasePaymentInitializeOptions.md#digitalriver)
+- [gatewayId](BasePaymentInitializeOptions.md#gatewayid)
+- [googlepayadyenv2](BasePaymentInitializeOptions.md#googlepayadyenv2)
+- [googlepayadyenv3](BasePaymentInitializeOptions.md#googlepayadyenv3)
+- [googlepayauthorizenet](BasePaymentInitializeOptions.md#googlepayauthorizenet)
+- [googlepaybraintree](BasePaymentInitializeOptions.md#googlepaybraintree)
+- [googlepaycheckoutcom](BasePaymentInitializeOptions.md#googlepaycheckoutcom)
+- [googlepaycybersourcev2](BasePaymentInitializeOptions.md#googlepaycybersourcev2)
+- [googlepayorbital](BasePaymentInitializeOptions.md#googlepayorbital)
+- [googlepaystripe](BasePaymentInitializeOptions.md#googlepaystripe)
+- [googlepaystripeupe](BasePaymentInitializeOptions.md#googlepaystripeupe)
+- [klarna](BasePaymentInitializeOptions.md#klarna)
+- [klarnav2](BasePaymentInitializeOptions.md#klarnav2)
+- [masterpass](BasePaymentInitializeOptions.md#masterpass)
+- [methodId](BasePaymentInitializeOptions.md#methodid)
+- [mollie](BasePaymentInitializeOptions.md#mollie)
+- [moneris](BasePaymentInitializeOptions.md#moneris)
+- [opy](BasePaymentInitializeOptions.md#opy)
+- [params](BasePaymentInitializeOptions.md#params)
+- [paypalcommerce](BasePaymentInitializeOptions.md#paypalcommerce)
+- [paypalexpress](BasePaymentInitializeOptions.md#paypalexpress)
+- [square](BasePaymentInitializeOptions.md#square)
+- [stripeupe](BasePaymentInitializeOptions.md#stripeupe)
+- [stripev3](BasePaymentInitializeOptions.md#stripev3)
+- [timeout](BasePaymentInitializeOptions.md#timeout)
+- [worldpay](BasePaymentInitializeOptions.md#worldpay)
 
 ## Properties
 
@@ -88,15 +87,6 @@ ___
 
 The options that are required to initialize the AmazonPayV2 payment
 method. They can be omitted unless you need to support AmazonPayV2.
-
-___
-
-### applepay
-
-• `Optional` **applepay**: [`ApplePayPaymentInitializeOptions`](ApplePayPaymentInitializeOptions.md)
-
-The options that are required to initialize the Apple Pay payment
-method. They can be omitted unless you need to support AmazonPay.
 
 ___
 

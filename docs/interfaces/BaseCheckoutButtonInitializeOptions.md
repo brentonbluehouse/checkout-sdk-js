@@ -1,39 +1,39 @@
-[@bigcommerce/checkout-sdk](../README.md) / CheckoutButtonInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / BaseCheckoutButtonInitializeOptions
 
-# Interface: CheckoutButtonInitializeOptions
+# Interface: BaseCheckoutButtonInitializeOptions
 
 ## Hierarchy
 
 - [`CheckoutButtonOptions`](CheckoutButtonOptions.md)
 
-  ↳ **`CheckoutButtonInitializeOptions`**
+  ↳ **`BaseCheckoutButtonInitializeOptions`**
 
 ## Table of contents
 
 ### Properties
 
-- [amazonpay](CheckoutButtonInitializeOptions.md#amazonpay)
-- [applepay](CheckoutButtonInitializeOptions.md#applepay)
-- [braintreepaypal](CheckoutButtonInitializeOptions.md#braintreepaypal)
-- [braintreepaypalcredit](CheckoutButtonInitializeOptions.md#braintreepaypalcredit)
-- [braintreevenmo](CheckoutButtonInitializeOptions.md#braintreevenmo)
-- [containerId](CheckoutButtonInitializeOptions.md#containerid)
-- [googlepayadyenv2](CheckoutButtonInitializeOptions.md#googlepayadyenv2)
-- [googlepayadyenv3](CheckoutButtonInitializeOptions.md#googlepayadyenv3)
-- [googlepayauthorizenet](CheckoutButtonInitializeOptions.md#googlepayauthorizenet)
-- [googlepaybraintree](CheckoutButtonInitializeOptions.md#googlepaybraintree)
-- [googlepaycheckoutcom](CheckoutButtonInitializeOptions.md#googlepaycheckoutcom)
-- [googlepaycybersourcev2](CheckoutButtonInitializeOptions.md#googlepaycybersourcev2)
-- [googlepayorbital](CheckoutButtonInitializeOptions.md#googlepayorbital)
-- [googlepaystripe](CheckoutButtonInitializeOptions.md#googlepaystripe)
-- [googlepaystripeupe](CheckoutButtonInitializeOptions.md#googlepaystripeupe)
-- [methodId](CheckoutButtonInitializeOptions.md#methodid)
-- [params](CheckoutButtonInitializeOptions.md#params)
-- [paypal](CheckoutButtonInitializeOptions.md#paypal)
-- [paypalCommerce](CheckoutButtonInitializeOptions.md#paypalcommerce)
-- [paypalcommercealternativemethods](CheckoutButtonInitializeOptions.md#paypalcommercealternativemethods)
-- [paypalcommercevenmo](CheckoutButtonInitializeOptions.md#paypalcommercevenmo)
-- [timeout](CheckoutButtonInitializeOptions.md#timeout)
+- [amazonpay](BaseCheckoutButtonInitializeOptions.md#amazonpay)
+- [applepay](BaseCheckoutButtonInitializeOptions.md#applepay)
+- [braintreepaypal](BaseCheckoutButtonInitializeOptions.md#braintreepaypal)
+- [braintreepaypalcredit](BaseCheckoutButtonInitializeOptions.md#braintreepaypalcredit)
+- [braintreevenmo](BaseCheckoutButtonInitializeOptions.md#braintreevenmo)
+- [containerId](BaseCheckoutButtonInitializeOptions.md#containerid)
+- [googlepayadyenv2](BaseCheckoutButtonInitializeOptions.md#googlepayadyenv2)
+- [googlepayadyenv3](BaseCheckoutButtonInitializeOptions.md#googlepayadyenv3)
+- [googlepayauthorizenet](BaseCheckoutButtonInitializeOptions.md#googlepayauthorizenet)
+- [googlepaybraintree](BaseCheckoutButtonInitializeOptions.md#googlepaybraintree)
+- [googlepaycheckoutcom](BaseCheckoutButtonInitializeOptions.md#googlepaycheckoutcom)
+- [googlepaycybersourcev2](BaseCheckoutButtonInitializeOptions.md#googlepaycybersourcev2)
+- [googlepayorbital](BaseCheckoutButtonInitializeOptions.md#googlepayorbital)
+- [googlepaystripe](BaseCheckoutButtonInitializeOptions.md#googlepaystripe)
+- [googlepaystripeupe](BaseCheckoutButtonInitializeOptions.md#googlepaystripeupe)
+- [methodId](BaseCheckoutButtonInitializeOptions.md#methodid)
+- [params](BaseCheckoutButtonInitializeOptions.md#params)
+- [paypal](BaseCheckoutButtonInitializeOptions.md#paypal)
+- [paypalCommerce](BaseCheckoutButtonInitializeOptions.md#paypalcommerce)
+- [paypalcommercealternativemethods](BaseCheckoutButtonInitializeOptions.md#paypalcommercealternativemethods)
+- [paypalcommercevenmo](BaseCheckoutButtonInitializeOptions.md#paypalcommercevenmo)
+- [timeout](BaseCheckoutButtonInitializeOptions.md#timeout)
 
 ## Properties
 

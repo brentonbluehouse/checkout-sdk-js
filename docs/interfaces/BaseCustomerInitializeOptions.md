@@ -1,6 +1,6 @@
-[@bigcommerce/checkout-sdk](../README.md) / CustomerInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / BaseCustomerInitializeOptions
 
-# Interface: CustomerInitializeOptions
+# Interface: BaseCustomerInitializeOptions
 
 A set of options that are required to initialize the customer step of the
 current checkout flow.
@@ -14,31 +14,30 @@ information in order to initialize the customer step of checkout.
 
 - [`CustomerRequestOptions`](CustomerRequestOptions.md)
 
-  ↳ **`CustomerInitializeOptions`**
+  ↳ **`BaseCustomerInitializeOptions`**
 
 ## Table of contents
 
 ### Properties
 
-- [amazon](CustomerInitializeOptions.md#amazon)
-- [amazonpay](CustomerInitializeOptions.md#amazonpay)
-- [applepay](CustomerInitializeOptions.md#applepay)
-- [bolt](CustomerInitializeOptions.md#bolt)
-- [braintreevisacheckout](CustomerInitializeOptions.md#braintreevisacheckout)
-- [chasepay](CustomerInitializeOptions.md#chasepay)
-- [googlepayadyenv2](CustomerInitializeOptions.md#googlepayadyenv2)
-- [googlepayadyenv3](CustomerInitializeOptions.md#googlepayadyenv3)
-- [googlepayauthorizenet](CustomerInitializeOptions.md#googlepayauthorizenet)
-- [googlepaybraintree](CustomerInitializeOptions.md#googlepaybraintree)
-- [googlepaycheckoutcom](CustomerInitializeOptions.md#googlepaycheckoutcom)
-- [googlepaycybersourcev2](CustomerInitializeOptions.md#googlepaycybersourcev2)
-- [googlepayorbital](CustomerInitializeOptions.md#googlepayorbital)
-- [googlepaystripe](CustomerInitializeOptions.md#googlepaystripe)
-- [googlepaystripeupe](CustomerInitializeOptions.md#googlepaystripeupe)
-- [masterpass](CustomerInitializeOptions.md#masterpass)
-- [methodId](CustomerInitializeOptions.md#methodid)
-- [params](CustomerInitializeOptions.md#params)
-- [timeout](CustomerInitializeOptions.md#timeout)
+- [amazon](BaseCustomerInitializeOptions.md#amazon)
+- [amazonpay](BaseCustomerInitializeOptions.md#amazonpay)
+- [bolt](BaseCustomerInitializeOptions.md#bolt)
+- [braintreevisacheckout](BaseCustomerInitializeOptions.md#braintreevisacheckout)
+- [chasepay](BaseCustomerInitializeOptions.md#chasepay)
+- [googlepayadyenv2](BaseCustomerInitializeOptions.md#googlepayadyenv2)
+- [googlepayadyenv3](BaseCustomerInitializeOptions.md#googlepayadyenv3)
+- [googlepayauthorizenet](BaseCustomerInitializeOptions.md#googlepayauthorizenet)
+- [googlepaybraintree](BaseCustomerInitializeOptions.md#googlepaybraintree)
+- [googlepaycheckoutcom](BaseCustomerInitializeOptions.md#googlepaycheckoutcom)
+- [googlepaycybersourcev2](BaseCustomerInitializeOptions.md#googlepaycybersourcev2)
+- [googlepayorbital](BaseCustomerInitializeOptions.md#googlepayorbital)
+- [googlepaystripe](BaseCustomerInitializeOptions.md#googlepaystripe)
+- [googlepaystripeupe](BaseCustomerInitializeOptions.md#googlepaystripeupe)
+- [masterpass](BaseCustomerInitializeOptions.md#masterpass)
+- [methodId](BaseCustomerInitializeOptions.md#methodid)
+- [params](BaseCustomerInitializeOptions.md#params)
+- [timeout](BaseCustomerInitializeOptions.md#timeout)
 
 ## Properties
 
@@ -57,15 +56,6 @@ ___
 
 The options that are required to initialize the customer step of checkout
 when using AmazonPayV2.
-
-___
-
-### applepay
-
-• `Optional` **applepay**: [`ApplePayCustomerInitializeOptions`](ApplePayCustomerInitializeOptions.md)
-
-The options that are required to initialize the customer step of checkout
-when using ApplePay.
 
 ___
 

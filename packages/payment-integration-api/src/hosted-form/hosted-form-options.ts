@@ -28,14 +28,14 @@ type HostedFieldValidateEventData = HostedInputValidateEvent['payload'];
 
 type HostedFieldOptionsMap = HostedCardFieldOptionsMap | HostedStoredCardFieldOptionsMap;
 
-export interface HostedCardFieldOptionsMap {
+interface HostedCardFieldOptionsMap {
     [HostedFieldType.CardCode]?: HostedCardFieldOptions;
     [HostedFieldType.CardExpiry]: HostedCardFieldOptions;
     [HostedFieldType.CardName]: HostedCardFieldOptions;
     [HostedFieldType.CardNumber]: HostedCardFieldOptions;
 }
 
-export interface HostedStoredCardFieldOptionsMap {
+interface HostedStoredCardFieldOptionsMap {
     [HostedFieldType.CardCodeVerification]?: HostedStoredCardFieldOptions;
     [HostedFieldType.CardNumberVerification]?: HostedStoredCardFieldOptions;
 }
@@ -50,7 +50,7 @@ interface HostedStoredCardFieldOptions extends HostedCardFieldOptions {
     instrumentId: string;
 }
 
-export interface HostedFieldStylesMap {
+interface HostedFieldStylesMap {
     default?: HostedFieldStyles;
     error?: HostedFieldStyles;
     focus?: HostedFieldStyles;

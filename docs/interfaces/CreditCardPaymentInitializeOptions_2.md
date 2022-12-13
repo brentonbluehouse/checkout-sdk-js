@@ -1,6 +1,6 @@
-[@bigcommerce/checkout-sdk](../README.md) / CreditCardPaymentInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / CreditCardPaymentInitializeOptions_2
 
-# Interface: CreditCardPaymentInitializeOptions
+# Interface: CreditCardPaymentInitializeOptions\_2
 
 A set of options to initialize credit card payment methods, unless those
 methods require provider-specific configuration. If the initialization is
@@ -82,10 +82,10 @@ service.initializePayment({
 
 ### Properties
 
-- [form](CreditCardPaymentInitializeOptions.md#form)
+- [form](CreditCardPaymentInitializeOptions_2.md#form)
 
 ## Properties
 
 ### form
 
-• **form**: [`HostedFormOptions`](HostedFormOptions.md)
+• **form**: `default`

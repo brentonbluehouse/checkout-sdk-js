@@ -1,19 +1,19 @@
-[@bigcommerce/checkout-sdk](../README.md) / PaypalButtonStyleOptions
+[@bigcommerce/checkout-sdk](../README.md) / PaypalStyleOptions
 
-# Interface: PaypalButtonStyleOptions
+# Interface: PaypalStyleOptions
 
 ## Table of contents
 
 ### Properties
 
-- [color](PaypalButtonStyleOptions.md#color)
-- [fundingicons](PaypalButtonStyleOptions.md#fundingicons)
-- [height](PaypalButtonStyleOptions.md#height)
-- [label](PaypalButtonStyleOptions.md#label)
-- [layout](PaypalButtonStyleOptions.md#layout)
-- [shape](PaypalButtonStyleOptions.md#shape)
-- [size](PaypalButtonStyleOptions.md#size)
-- [tagline](PaypalButtonStyleOptions.md#tagline)
+- [color](PaypalStyleOptions.md#color)
+- [fundingicons](PaypalStyleOptions.md#fundingicons)
+- [height](PaypalStyleOptions.md#height)
+- [label](PaypalStyleOptions.md#label)
+- [layout](PaypalStyleOptions.md#layout)
+- [shape](PaypalStyleOptions.md#shape)
+- [size](PaypalStyleOptions.md#size)
+- [tagline](PaypalStyleOptions.md#tagline)
 
 ## Properties
 

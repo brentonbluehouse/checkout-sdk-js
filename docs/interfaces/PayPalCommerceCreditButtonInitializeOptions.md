@@ -1,20 +1,20 @@
-[@bigcommerce/checkout-sdk](../README.md) / PaypalCommerceCreditButtonInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / PayPalCommerceCreditButtonInitializeOptions
 
-# Interface: PaypalCommerceCreditButtonInitializeOptions
+# Interface: PayPalCommerceCreditButtonInitializeOptions
 
 ## Table of contents
 
 ### Properties
 
-- [buyNowInitializeOptions](PaypalCommerceCreditButtonInitializeOptions.md#buynowinitializeoptions)
-- [currencyCode](PaypalCommerceCreditButtonInitializeOptions.md#currencycode)
-- [initializesOnCheckoutPage](PaypalCommerceCreditButtonInitializeOptions.md#initializesoncheckoutpage)
-- [messagingContainerId](PaypalCommerceCreditButtonInitializeOptions.md#messagingcontainerid)
-- [style](PaypalCommerceCreditButtonInitializeOptions.md#style)
+- [buyNowInitializeOptions](PayPalCommerceCreditButtonInitializeOptions.md#buynowinitializeoptions)
+- [currencyCode](PayPalCommerceCreditButtonInitializeOptions.md#currencycode)
+- [initializesOnCheckoutPage](PayPalCommerceCreditButtonInitializeOptions.md#initializesoncheckoutpage)
+- [messagingContainerId](PayPalCommerceCreditButtonInitializeOptions.md#messagingcontainerid)
+- [style](PayPalCommerceCreditButtonInitializeOptions.md#style)
 
 ### Methods
 
-- [onComplete](PaypalCommerceCreditButtonInitializeOptions.md#oncomplete)
+- [onComplete](PayPalCommerceCreditButtonInitializeOptions.md#oncomplete)
 
 ## Properties
 
@@ -28,7 +28,7 @@ The options that are required to initialize Buy Now functionality.
 
 | Name | Type |
 | :------ | :------ |
-| `getBuyNowCartRequestBody?` | () => `void` \| [`BuyNowCartRequestBody`](BuyNowCartRequestBody.md) |
+| `getBuyNowCartRequestBody?` | () => `void` \| `default` |
 
 ___
 
@@ -58,7 +58,7 @@ ___
 
 ### style
 
-• `Optional` **style**: [`PaypalStyleOptions_2`](PaypalStyleOptions_2.md)
+• `Optional` **style**: [`PayPalButtonStyleOptions`](PayPalButtonStyleOptions.md)
 
 A set of styling options for the checkout button.
 

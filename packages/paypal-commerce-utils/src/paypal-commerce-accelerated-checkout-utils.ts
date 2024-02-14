@@ -23,6 +23,7 @@ import {
     PayPalConnectProfileToBcCustomerDataMappingResult,
 } from './paypal-commerce-types';
 
+// TODO: remove this file when PPCP AXO strategies will be moved to PayPal Fastlane
 export default class PayPalCommerceAcceleratedCheckoutUtils {
     private window: PayPalCommerceHostWindow;
 

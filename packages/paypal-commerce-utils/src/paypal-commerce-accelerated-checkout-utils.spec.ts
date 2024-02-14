@@ -9,6 +9,7 @@ import {
     PayPalCommerceHostWindow,
 } from './paypal-commerce-types';
 
+// TODO: remove this file when PPCP AXO strategies will be moved to PayPal Fastlane
 describe('PayPalCommerceAcceleratedCheckoutUtils', () => {
     let browserStorage: BrowserStorage;
     let paypalAxoSdk: PayPalAxoSdk;

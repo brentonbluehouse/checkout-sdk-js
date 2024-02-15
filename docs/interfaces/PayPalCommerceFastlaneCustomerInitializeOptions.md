@@ -1,14 +1,14 @@
-[@bigcommerce/checkout-sdk](../README.md) / PayPalCommerceAcceleratedCheckoutCustomerInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / PayPalCommerceFastlaneCustomerInitializeOptions
 
-# Interface: PayPalCommerceAcceleratedCheckoutCustomerInitializeOptions
+# Interface: PayPalCommerceFastlaneCustomerInitializeOptions
 
-A set of options that are optional to initialize the PayPalCommerce Accelerated Checkout customer strategy
-that are responsible for PayPalCommerce Accelerated Checkout components styling and initialization
+A set of options that are optional to initialize the PayPalCommerce Fastlane customer strategy
+that are responsible for PayPalCommerce Fastlane components styling and initialization
 
 ```js
 service.initializeCustomer({
-    methodId: 'paypalcommerceacceleratedcheckout',
-    paypalcommerceacceleratedcheckout: {
+    methodId: 'paypalcommerceacceleratedcheckout', // PayPalCommerce Fastlane has 'paypalcommerceacceleratedcheckout' method id
+    paypalcommercefastlane: {
         styles: {
              root: {
                  backgroundColorPrimary: 'transparent',
@@ -44,16 +44,16 @@ service.initializeCustomer({
 
 ### Properties
 
-- [styles](PayPalCommerceAcceleratedCheckoutCustomerInitializeOptions.md#styles)
+- [styles](PayPalCommerceFastlaneCustomerInitializeOptions.md#styles)
 
 ## Properties
 
 ### styles
 
-• `Optional` **styles**: `PayPalCommerceConnectStylesOption`
+• `Optional` **styles**: `PayPalFastlaneStylesOption`
 
-Is a stylisation options for customizing PayPal Connect components
+Is a stylisation options for customizing PayPal Fastlane components
 
-Note: the styles for all PayPalCommerce Accelerated Checkout strategies should be the same,
+Note: the styles for all PayPalCommerce Fastlane strategies should be the same,
 because they will be provided to PayPal library only for the first strategy initialization
-no matter what strategy was initialised first
+no matter which strategy was initialised first

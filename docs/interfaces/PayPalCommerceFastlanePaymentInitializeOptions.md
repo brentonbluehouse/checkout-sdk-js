@@ -1,21 +1,21 @@
-[@bigcommerce/checkout-sdk](../README.md) / PayPalCommerceAcceleratedCheckoutPaymentInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / PayPalCommerceFastlanePaymentInitializeOptions
 
-# Interface: PayPalCommerceAcceleratedCheckoutPaymentInitializeOptions
+# Interface: PayPalCommerceFastlanePaymentInitializeOptions
 
 A set of options that are required to initialize the PayPalCommerce Accelerated Checkout payment
 method for presenting on the page.
 
-Also, PayPalCommerce requires specific options to initialize PayPalCommerce Accelerated Checkout Credit Card Component
+Also, PayPalCommerce requires specific options to initialize PayPal Fastlane Card Component
 ```html
-<!-- This is where the PayPalCommerce Credit Card Component will be inserted -->
+<!-- This is where the PayPal Fastlane Card Component will be inserted -->
 <div id="container"></div>
 ```
 ```js
 service.initializePayment({
-    methodId: 'paypalcommerceacceleratedcheckout',
-    paypalcommerceacceleratedcheckout: {
-        onInit: (renderPayPalComponentMethod) => renderPayPalComponentMethod('#container-id'),
-        onChange: (showPayPalConnectCardSelector) => showPayPalConnectCardSelector(),
+    methodId: 'paypalcommerceacceleratedcheckout', // PayPal Fastlane has 'paypalcommerceacceleratedcheckout' method id
+    paypalcommercefastlane: {
+        onInit: (renderPayPalCardComponent) => renderPayPalCardComponent('#container-id'),
+        onChange: (showPayPalCardSelector) => showPayPalCardSelector(),
         styles: {
              root: {
                  backgroundColorPrimary: 'transparent',
@@ -51,22 +51,22 @@ service.initializePayment({
 
 ### Properties
 
-- [styles](PayPalCommerceAcceleratedCheckoutPaymentInitializeOptions.md#styles)
+- [styles](PayPalCommerceFastlanePaymentInitializeOptions.md#styles)
 
 ### Methods
 
-- [onChange](PayPalCommerceAcceleratedCheckoutPaymentInitializeOptions.md#onchange)
-- [onInit](PayPalCommerceAcceleratedCheckoutPaymentInitializeOptions.md#oninit)
+- [onChange](PayPalCommerceFastlanePaymentInitializeOptions.md#onchange)
+- [onInit](PayPalCommerceFastlanePaymentInitializeOptions.md#oninit)
 
 ## Properties
 
 ### styles
 
-• `Optional` **styles**: `PayPalCommerceConnectStylesOption`
+• `Optional` **styles**: `PayPalFastlaneStylesOption`
 
-Is a stylisation options for customizing PayPal Connect components
+Is a stylisation options for customizing PayPal Fastlane components
 
-Note: the styles for all PayPalCommerce Accelerated Checkout strategies should be the same,
+Note: the styles for all PayPalCommerceFastlane strategies should be the same,
 because they will be provided to PayPal library only for the first strategy initialization
 no matter what strategy was initialised first
 
@@ -74,7 +74,7 @@ no matter what strategy was initialised first
 
 ### onChange
 
-▸ `Optional` **onChange**(`showPayPalConnectCardSelector`): `void`
+▸ `Optional` **onChange**(`showPayPalCardSelector`): `void`
 
 Is a callback that shows PayPal stored instruments
 when get triggered
@@ -83,7 +83,7 @@ when get triggered
 
 | Name | Type |
 | :------ | :------ |
-| `showPayPalConnectCardSelector` | () => `Promise`<`undefined` \| `CardInstrument`\> |
+| `showPayPalCardSelector` | () => `Promise`<`undefined` \| `CardInstrument`\> |
 
 #### Returns
 
@@ -93,16 +93,16 @@ ___
 
 ### onInit
 
-▸ `Optional` **onInit**(`renderPayPalConnectCardComponent`): `void`
+▸ `Optional` **onInit**(`renderPayPalCardComponent`): `void`
 
 Is a callback that takes the CSS selector of a container
-where the PayPal Connect form should be inserted into.
+where the PayPal Fastlane form should be inserted into.
 
 #### Parameters
 
 | Name | Type |
 | :------ | :------ |
-| `renderPayPalConnectCardComponent` | (`container`: `string`) => `void` |
+| `renderPayPalCardComponent` | (`container`: `string`) => `void` |
 
 #### Returns
 

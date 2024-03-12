@@ -1,12 +1,12 @@
-[@bigcommerce/checkout-sdk](../README.md) / BraintreePaypalAchInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / BraintreeAchInitializeOptions
 
-# Interface: BraintreePaypalAchInitializeOptions
+# Interface: BraintreeAchInitializeOptions
 
 ## Table of contents
 
 ### Methods
 
-- [getMandateText](BraintreePaypalAchInitializeOptions.md#getmandatetext)
+- [getMandateText](BraintreeAchInitializeOptions.md#getmandatetext)
 
 ## Methods
 

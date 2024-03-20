@@ -1,11 +1,11 @@
-[@bigcommerce/checkout-sdk](../README.md) / BraintreeAcceleratedCheckoutPaymentInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / BraintreeFastlanePaymentInitializeOptions
 
-# Interface: BraintreeAcceleratedCheckoutPaymentInitializeOptions
+# Interface: BraintreeFastlanePaymentInitializeOptions
 
-A set of options that are required to initialize the Braintree Accelerated Checkout payment
+A set of options that are required to initialize the Braintree Fastlane payment
 method for presenting on the page.
 
-Also, Braintree requires specific options to initialize Braintree Accelerated Checkout Credit Card Component
+Also, Braintree requires specific options to initialize Braintree Fastlane Credit Card Component
 ```html
 <!-- This is where the Braintree Credit Card Component will be inserted -->
 <div id="container"></div>
@@ -14,7 +14,7 @@ Also, Braintree requires specific options to initialize Braintree Accelerated Ch
 ```js
 service.initializePayment({
     methodId: 'braintreeacceleratedcheckout',
-    braintreeacceleratedcheckout: {
+    braintreefastlane: {
         onInit: (renderPayPalComponentMethod) => renderPayPalComponentMethod('#container-id'),
         styles: {
              root: {
@@ -51,17 +51,17 @@ service.initializePayment({
 
 ### Properties
 
-- [styles](BraintreeAcceleratedCheckoutPaymentInitializeOptions.md#styles)
+- [styles](BraintreeFastlanePaymentInitializeOptions.md#styles)
 
 ### Methods
 
-- [onInit](BraintreeAcceleratedCheckoutPaymentInitializeOptions.md#oninit)
+- [onInit](BraintreeFastlanePaymentInitializeOptions.md#oninit)
 
 ## Properties
 
 ### styles
 
-• `Optional` **styles**: `BraintreeConnectStylesOption`
+• `Optional` **styles**: `BraintreeFastlaneStylesOption`
 
 Is a stylisation options for customizing PayPal Connect components
 

@@ -1,7 +1,7 @@
-import { bindDecorator as bind } from '../common/utility';
-import { StoreConfig } from '../config';
+import { CurrencyFormatter } from '@bigcommerce/checkout-sdk/payment-integration-api';
+import { bindDecorator as bind } from '@bigcommerce/checkout-sdk/utility';
 
-import CurrencyFormatter from './currency-formatter';
+import { StoreConfig } from '../config';
 
 /**
  * Responsible for formatting and converting currencies.

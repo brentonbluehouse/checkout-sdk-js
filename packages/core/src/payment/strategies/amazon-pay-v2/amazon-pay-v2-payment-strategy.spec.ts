@@ -30,6 +30,7 @@ import { getCheckoutStoreState } from '../../../checkout/checkouts.mock';
 import {
     InvalidArgumentError,
     MissingDataError,
+    MissingDataErrorType,
     NotInitializedError,
     RequestError,
 } from '../../../common/error/errors';
@@ -133,7 +134,7 @@ describe('AmazonPayV2PaymentStrategy', () => {
 
         finalizeOrderAction = of(createAction(OrderActionType.FinalizeOrderRequested));
         submitOrderAction = of(createAction(OrderActionType.SubmitOrderRequested));
-        paymentMethodMock = getAmazonPayV2();
+        paymentMethodMock = getAmazonPayV2('us');
 
         editMethodButton = document.createElement('div');
         editMethodButton.setAttribute('id', 'editButtonId');
@@ -176,6 +177,10 @@ describe('AmazonPayV2PaymentStrategy', () => {
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
         jest.spyOn(paymentActionCreator, 'submitPayment').mockReturnValue(submitPaymentAction);
+
+        jest.spyOn(store.getState().paymentMethods, 'getPaymentMethodOrThrow').mockReturnValue(
+            paymentMethodMock,
+        );
 
         strategy = new AmazonPayV2PaymentStrategy(
             store,
@@ -533,6 +538,13 @@ describe('AmazonPayV2PaymentStrategy', () => {
 
             test('payment method is not found', async () => {
                 orderRequestBody.payment = { methodId: '' };
+
+                jest.spyOn(
+                    store.getState().paymentMethods,
+                    'getPaymentMethodOrThrow',
+                ).mockImplementation(() => {
+                    throw new MissingDataError(MissingDataErrorType.MissingCheckoutConfig);
+                });
 
                 await expect(strategy.execute(orderRequestBody, initializeOptions)).rejects.toThrow(
                     MissingDataError,

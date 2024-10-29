@@ -5,6 +5,7 @@ import {
     toResolvableModule,
 } from '@bigcommerce/checkout-sdk/payment-integration-api';
 
+import StripeUPEIntegrationService from './stripe-upe-integration-service';
 import StripeUPEPaymentStrategy from './stripe-upe-payment-strategy';
 import StripeUPEScriptLoader from './stripe-upe-script-loader';
 
@@ -14,6 +15,7 @@ const createStripeUPEPaymentStrategy: PaymentStrategyFactory<StripeUPEPaymentStr
     return new StripeUPEPaymentStrategy(
         paymentIntegrationService,
         new StripeUPEScriptLoader(getScriptLoader()),
+        new StripeUPEIntegrationService(paymentIntegrationService),
     );
 };
 

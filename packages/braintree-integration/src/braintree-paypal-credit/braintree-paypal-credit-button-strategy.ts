@@ -83,7 +83,6 @@ export default class BraintreePaypalCreditButtonStrategy implements CheckoutButt
             currencyCode = state.getCartOrThrow().currency.code;
         }
 
-        // Should payment method be loaded here?
         const paymentMethod = state.getPaymentMethodOrThrow<BraintreeInitializationData>(methodId);
         const { clientToken, config, initializationData } = paymentMethod;
 
@@ -206,9 +205,6 @@ export default class BraintreePaypalCreditButtonStrategy implements CheckoutButt
 
             this.buyNowCartId = buyNowCart?.id;
 
-            // Should we load checkout once again? Since it was loaded in initialization method
-            // await this.paymentIntegrationService.loadDefaultCheckout();
-            // needed only for non buy now flow
             const state = this.paymentIntegrationService.getState();
             const customer = state.getCustomer();
             const paymentMethod: PaymentMethod<BraintreeInitializationData> =

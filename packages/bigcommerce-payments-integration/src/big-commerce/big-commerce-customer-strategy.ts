@@ -73,14 +73,14 @@ export default class BigCommerceCustomerStrategy implements CustomerStrategy {
             await this.paymentIntegrationService.loadPaymentMethod(methodId);
         }
 
-        const bigCommerceSdk = await this.bigCommerceIntegrationService.loadBigCommerceSdk(
+        const bigcommerceSdk = await this.bigCommerceIntegrationService.loadBigCommerceSdk(
             methodId,
         );
 
         if (
-            !bigCommerceSdk ||
-            !bigCommerceSdk.Buttons ||
-            typeof bigCommerceSdk.Buttons !== 'function'
+            !bigcommerceSdk ||
+            !bigcommerceSdk.Buttons ||
+            typeof bigcommerceSdk.Buttons !== 'function'
         ) {
             // eslint-disable-next-line no-console
             console.error(
@@ -121,7 +121,7 @@ export default class BigCommerceCustomerStrategy implements CustomerStrategy {
     ): void {
         const { container, onClick, onComplete } = bigcommerce;
 
-        const bigCommerceSdk = this.bigCommerceIntegrationService.getBigCommerceSdkOrThrow();
+        const bigcommerceSdk = this.bigCommerceIntegrationService.getBigCommerceSdkOrThrow();
         const state = this.paymentIntegrationService.getState();
         const paymentMethod =
             state.getPaymentMethodOrThrow<BigCommerceInitializationData>(methodId);
@@ -146,7 +146,7 @@ export default class BigCommerceCustomerStrategy implements CustomerStrategy {
         };
 
         const buttonRenderOptions: BigCommerceButtonsOptions = {
-            fundingSource: bigCommerceSdk.FUNDING.BIGCOMMERCE,
+            fundingSource: bigcommerceSdk.FUNDING.BIGCOMMERCE,
             style: this.bigCommerceIntegrationService.getValidButtonStyle({
                 ...checkoutTopButtonStyles,
                 height: DefaultCheckoutButtonHeight,
@@ -155,10 +155,10 @@ export default class BigCommerceCustomerStrategy implements CustomerStrategy {
             ...(isHostedCheckoutEnabled && hostedCheckoutCallbacks),
         };
 
-        const bigCommerceButton = bigCommerceSdk.Buttons(buttonRenderOptions);
+        const bigcommerceButton = bigcommerceSdk.Buttons(buttonRenderOptions);
 
-        if (bigCommerceButton.isEligible()) {
-            bigCommerceButton.render(`#${container}`);
+        if (bigcommerceButton.isEligible()) {
+            bigcommerceButton.render(`#${container}`);
         } else {
             this.bigCommerceIntegrationService.removeElement(container);
         }

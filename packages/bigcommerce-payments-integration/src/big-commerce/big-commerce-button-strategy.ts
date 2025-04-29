@@ -97,7 +97,7 @@ export default class BigCommerceButtonStrategy implements CheckoutButtonStrategy
     ): void {
         const { buyNowInitializeOptions, style, onComplete, onEligibilityFailure } = bigcommerce;
 
-        const bigCommerceSdk = this.bigCommerceIntegrationService.getBigCommerceSdkOrThrow();
+        const bigcommerceSdk = this.bigCommerceIntegrationService.getBigCommerceSdkOrThrow();
         const state = this.paymentIntegrationService.getState();
         const paymentMethod =
             state.getPaymentMethodOrThrow<BigCommerceInitializationData>(methodId);
@@ -124,17 +124,17 @@ export default class BigCommerceButtonStrategy implements CheckoutButtonStrategy
         };
 
         const buttonRenderOptions: BigCommerceButtonsOptions = {
-            fundingSource: bigCommerceSdk.FUNDING.BIGCOMMERCE,
+            fundingSource: bigcommerceSdk.FUNDING.BIGCOMMERCE,
             style: this.bigCommerceIntegrationService.getValidButtonStyle(style),
             ...defaultCallbacks,
             ...(buyNowInitializeOptions && buyNowFlowCallbacks),
             ...(isHostedCheckoutEnabled && hostedCheckoutCallbacks),
         };
 
-        const bigCommerceButton = bigCommerceSdk.Buttons(buttonRenderOptions);
+        const bigcommerceButton = bigcommerceSdk.Buttons(buttonRenderOptions);
 
-        if (bigCommerceButton.isEligible()) {
-            bigCommerceButton.render(`#${containerId}`);
+        if (bigcommerceButton.isEligible()) {
+            bigcommerceButton.render(`#${containerId}`);
         } else if (onEligibilityFailure && typeof onEligibilityFailure === 'function') {
             onEligibilityFailure();
         } else {

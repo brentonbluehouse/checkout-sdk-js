@@ -1,4 +1,4 @@
-import { StripeElementUpdateOptions, StripeUPEAppearanceValues } from './stripe-upe';
+import { StripeElementUpdateOptions, StripeUPEAppearanceValues } from '../stripe-utils';
 
 /**
  * A set of options that are required to initialize the Stripe payment method.
@@ -29,11 +29,6 @@ export default interface StripeUPEPaymentInitializeOptions {
     containerId: string;
 
     /**
-     * Stripe OCS layout options
-     */
-    layout?: Record<string, string | number | boolean>;
-
-    /**
      * Checkout styles from store theme
      */
     style?: Record<string, StripeUPEAppearanceValues>;
@@ -45,10 +40,6 @@ export default interface StripeUPEPaymentInitializeOptions {
     initStripeElementUpdateTrigger?(
         updateTriggerFn: (payload: StripeElementUpdateOptions) => void,
     ): void;
-
-    paymentMethodSelect?(id: string): void;
-
-    handleClosePaymentMethod?(collapseElement: () => void): void;
 }
 
 export interface WithStripeUPEPaymentInitializeOptions {

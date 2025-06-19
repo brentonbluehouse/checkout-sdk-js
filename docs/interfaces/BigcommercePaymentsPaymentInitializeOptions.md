@@ -1,29 +1,29 @@
-[@bigcommerce/checkout-sdk](../README.md) / BigCommercePaymentsPayPalPaymentInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / BigcommercePaymentsPaymentInitializeOptions
 
-# Interface: BigCommercePaymentsPayPalPaymentInitializeOptions
+# Interface: BigcommercePaymentsPaymentInitializeOptions
 
 A set of options that are required to initialize the BigCommercePayments payment
 method for presenting its PayPal button.
 
 Please note that the minimum version of checkout-sdk is 1.100
 
-Also, PayPal (also known as BigCommercePayments Platform) requires specific options to initialize the PayPal Smart Payment Button on checkout page that substitutes a standard submit button
+Also, BigCommercePayments requires specific options to initialize the PayPal Smart Payment Button on checkout page that substitutes a standard submit button
 ```html
-<!-- This is where the PayPal button will be inserted -->
+<!-- This is where the BigCommercePayments PayPal button will be inserted -->
 <div id="container"></div>
 ```
 
 ```js
 service.initializePayment({
-    methodId: 'bigcommerce_payments_paypal',
-    bigcommerce_payments_paypal: {
+    methodId: 'bigcommerce_payments',
+    bigcommerce_payments: {
         container: '#container',
 // Callback for submitting payment form that gets called when a buyer approves PayPal payment
         submitForm: () => {
         // Example function
             this.submitOrder(
                {
-                  payment: { methodId: 'bigcommerce_payments_paypal', }
+                  payment: { methodId: 'bigcommerce_payments', }
               }
            );
         },
@@ -49,17 +49,17 @@ service.initializePayment({
 
 ### Properties
 
-- [container](BigCommercePaymentsPayPalPaymentInitializeOptions.md#container)
-- [shouldRenderPayPalButtonOnInitialization](BigCommercePaymentsPayPalPaymentInitializeOptions.md#shouldrenderpaypalbuttononinitialization)
+- [container](BigcommercePaymentsPaymentInitializeOptions.md#container)
+- [shouldRenderPayPalButtonOnInitialization](BigcommercePaymentsPaymentInitializeOptions.md#shouldrenderpaypalbuttononinitialization)
 
 ### Methods
 
-- [getFieldsValues](BigCommercePaymentsPayPalPaymentInitializeOptions.md#getfieldsvalues)
-- [onError](BigCommercePaymentsPayPalPaymentInitializeOptions.md#onerror)
-- [onInit](BigCommercePaymentsPayPalPaymentInitializeOptions.md#oninit)
-- [onRenderButton](BigCommercePaymentsPayPalPaymentInitializeOptions.md#onrenderbutton)
-- [onValidate](BigCommercePaymentsPayPalPaymentInitializeOptions.md#onvalidate)
-- [submitForm](BigCommercePaymentsPayPalPaymentInitializeOptions.md#submitform)
+- [getFieldsValues](BigcommercePaymentsPaymentInitializeOptions.md#getfieldsvalues)
+- [onError](BigcommercePaymentsPaymentInitializeOptions.md#onerror)
+- [onInit](BigcommercePaymentsPaymentInitializeOptions.md#oninit)
+- [onRenderButton](BigcommercePaymentsPaymentInitializeOptions.md#onrenderbutton)
+- [onValidate](BigcommercePaymentsPaymentInitializeOptions.md#onvalidate)
+- [submitForm](BigcommercePaymentsPaymentInitializeOptions.md#submitform)
 
 ## Properties
 
@@ -168,7 +168,7 @@ ___
 ▸ **submitForm**(): `void`
 
 A callback for submitting payment form that gets called
-when buyer approved PayPal account.
+when buyer approves PayPal payment.
 
 #### Returns
 

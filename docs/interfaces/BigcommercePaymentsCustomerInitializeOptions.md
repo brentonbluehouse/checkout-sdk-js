@@ -1,21 +1,21 @@
-[@bigcommerce/checkout-sdk](../README.md) / BigCommercePaymentsPayPalCustomerInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / BigcommercePaymentsCustomerInitializeOptions
 
-# Interface: BigCommercePaymentsPayPalCustomerInitializeOptions
+# Interface: BigcommercePaymentsCustomerInitializeOptions
 
 A set of options that are required to initialize the customer step of
-checkout to support BigCommercePaymentsPayPal.
+checkout to support BigCommercePayments.
 
 ## Table of contents
 
 ### Properties
 
-- [container](BigCommercePaymentsPayPalCustomerInitializeOptions.md#container)
+- [container](BigcommercePaymentsCustomerInitializeOptions.md#container)
 
 ### Methods
 
-- [onClick](BigCommercePaymentsPayPalCustomerInitializeOptions.md#onclick)
-- [onComplete](BigCommercePaymentsPayPalCustomerInitializeOptions.md#oncomplete)
-- [onError](BigCommercePaymentsPayPalCustomerInitializeOptions.md#onerror)
+- [onClick](BigcommercePaymentsCustomerInitializeOptions.md#onclick)
+- [onComplete](BigcommercePaymentsCustomerInitializeOptions.md#oncomplete)
+- [onError](BigcommercePaymentsCustomerInitializeOptions.md#onerror)
 
 ## Properties
 

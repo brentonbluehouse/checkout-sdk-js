@@ -1,24 +1,24 @@
-[@bigcommerce/checkout-sdk](../README.md) / BigCommercePaymentsPayPalButtonInitializeOptions
+[@bigcommerce/checkout-sdk](../README.md) / BigcommercePaymentsButtonInitializeOptions
 
-# Interface: BigCommercePaymentsPayPalButtonInitializeOptions
+# Interface: BigcommercePaymentsButtonInitializeOptions
 
-A set of options that are required to initialize BigCommercePaymentsPayPal in cart or product details page.
+A set of options that are required to initialize BigCommercePaymentsButtonStrategy in cart or product details page.
 
-When BigCommercePaymentsPayPal is initialized, an BigCommercePaymentsPayPal button will be inserted into the
-DOM. When a customer clicks on it, it will trigger Apple sheet.
+When BigCommercePayments is initialized, an BigCommercePayments PayPal button will be inserted into the
+DOM. When a customer clicks on it, it will trigger PayPal flow.
 
 ## Table of contents
 
 ### Properties
 
-- [buyNowInitializeOptions](BigCommercePaymentsPayPalButtonInitializeOptions.md#buynowinitializeoptions)
-- [currencyCode](BigCommercePaymentsPayPalButtonInitializeOptions.md#currencycode)
-- [style](BigCommercePaymentsPayPalButtonInitializeOptions.md#style)
+- [buyNowInitializeOptions](BigcommercePaymentsButtonInitializeOptions.md#buynowinitializeoptions)
+- [currencyCode](BigcommercePaymentsButtonInitializeOptions.md#currencycode)
+- [style](BigcommercePaymentsButtonInitializeOptions.md#style)
 
 ### Methods
 
-- [onComplete](BigCommercePaymentsPayPalButtonInitializeOptions.md#oncomplete)
-- [onEligibilityFailure](BigCommercePaymentsPayPalButtonInitializeOptions.md#oneligibilityfailure)
+- [onComplete](BigcommercePaymentsButtonInitializeOptions.md#oncomplete)
+- [onEligibilityFailure](BigcommercePaymentsButtonInitializeOptions.md#oneligibilityfailure)
 
 ## Properties
 

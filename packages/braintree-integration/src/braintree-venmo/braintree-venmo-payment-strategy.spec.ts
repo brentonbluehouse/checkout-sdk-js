@@ -1,46 +1,56 @@
-import { Action, createAction } from '@bigcommerce/data-store';
-import { omit } from 'lodash';
-import { Observable, of } from 'rxjs';
+import {
+    MissingDataError,
+    OrderFinalizationNotRequiredError,
+    OrderRequestBody,
+    PaymentArgumentInvalidError,
+    PaymentInitializeOptions,
+    PaymentIntegrationService,
+    PaymentMethod,
+    PaymentMethodCancelledError,
+    PaymentMethodFailedError,
+    PaymentStrategy,
+} from '@bigcommerce/checkout-sdk/payment-integration-api';
 
-import { PaymentMethodFailedError } from '@bigcommerce/checkout-sdk/payment-integration-api';
-
-import { CheckoutStore, createCheckoutStore } from '../../../checkout';
-import { getCheckoutStoreState } from '../../../checkout/checkouts.mock';
-import { MissingDataError } from '../../../common/error/errors';
-import { getConfig } from '../../../config/configs.mock';
-import { OrderActionCreator, OrderActionType, OrderRequestBody } from '../../../order';
-import { OrderFinalizationNotRequiredError } from '../../../order/errors';
-import { getOrderRequestBody } from '../../../order/internal-orders.mock';
-import { PaymentArgumentInvalidError, PaymentMethodCancelledError } from '../../errors';
-import PaymentActionCreator from '../../payment-action-creator';
-import { PaymentActionType } from '../../payment-actions';
-import PaymentMethod from '../../payment-method';
-import PaymentMethodActionCreator from '../../payment-method-action-creator';
-import { PaymentMethodActionType } from '../../payment-method-actions';
-import { getBraintreeVenmo } from '../../payment-methods.mock';
-import { PaymentInitializeOptions } from '../../payment-request-options';
-import PaymentStrategy from '../payment-strategy';
-
-import { BraintreeTokenizePayload, BraintreeVenmoCheckout } from './braintree';
-import BraintreePaymentProcessor from './braintree-payment-processor';
 import BraintreeVenmoPaymentStrategy from './braintree-venmo-payment-strategy';
+import {
+    BraintreeIntegrationService,
+    BraintreeScriptLoader,
+    BraintreeSDKVersionManager,
+    BraintreeTokenizePayload,
+    BraintreeVenmoCheckout,
+} from '@bigcommerce/checkout-sdk/braintree-utils';
+import {
+    getConfig,
+    getOrderRequestBody,
+    PaymentIntegrationServiceMock,
+} from '@bigcommerce/checkout-sdk/payment-integrations-test-utils';
+import { getScriptLoader } from '@bigcommerce/script-loader';
+import { getBraintreeVenmo } from '../mocks/braintree.mock';
+import clearAllMocks = jest.clearAllMocks;
 
 describe('BraintreeVenmoPaymentStrategy', () => {
-    let orderActionCreator: OrderActionCreator;
-    let paymentActionCreator: PaymentActionCreator;
-    let paymentMethodActionCreator: PaymentMethodActionCreator;
-    let braintreePaymentProcessorMock: BraintreePaymentProcessor;
     let braintreeVenmoPaymentStrategy: PaymentStrategy;
+    let paymentIntegrationService: PaymentIntegrationService;
+    let braintreeScriptLoader: BraintreeScriptLoader;
+    let braintreeIntegrationService: BraintreeIntegrationService;
+    let braintreeSDKVersionManager: BraintreeSDKVersionManager;
     let paymentMethodMock: PaymentMethod;
-    let loadPaymentMethodAction: Observable<Action>;
-    let store: CheckoutStore;
-    let submitOrderAction: Observable<Action>;
-    let submitPaymentAction: Observable<Action>;
     let tokenizeMock: BraintreeVenmoCheckout['tokenize'];
     let options: PaymentInitializeOptions;
     const storeConfig = getConfig().storeConfig;
 
     beforeEach(() => {
+        paymentIntegrationService = new PaymentIntegrationServiceMock();
+        braintreeSDKVersionManager = new BraintreeSDKVersionManager(paymentIntegrationService);
+        braintreeScriptLoader = new BraintreeScriptLoader(
+            getScriptLoader(),
+            window,
+            braintreeSDKVersionManager,
+        );
+        braintreeIntegrationService = new BraintreeIntegrationService(
+            braintreeScriptLoader,
+            window,
+        );
         const braintreeTokenizePayload: BraintreeTokenizePayload = {
             nonce: 'sampleNonce',
             type: 'PaypalAccount',
@@ -51,58 +61,30 @@ describe('BraintreeVenmoPaymentStrategy', () => {
         };
 
         tokenizeMock = jest.fn((callback) => callback(undefined, braintreeTokenizePayload));
-        braintreePaymentProcessorMock = {} as BraintreePaymentProcessor;
-        braintreePaymentProcessorMock.initialize = jest.fn();
-        braintreePaymentProcessorMock.getVenmoCheckout = jest.fn(
-            (): Promise<BraintreeVenmoCheckout> =>
-                Promise.resolve({
-                    tokenize: tokenizeMock,
-                    isBrowserSupported: () => true,
-                    teardown: jest.fn(),
-                }),
-        );
-        braintreePaymentProcessorMock.getSessionId = jest.fn(() =>
-            Promise.resolve('my_session_id'),
-        );
-        braintreePaymentProcessorMock.deinitialize = jest.fn();
-
-        paymentMethodMock = { ...getBraintreeVenmo(), clientToken: 'myToken' };
+        paymentMethodMock = { ...getBraintreeVenmo() };
         options = { methodId: paymentMethodMock.id };
-        submitOrderAction = of(createAction(OrderActionType.SubmitOrderRequested));
-        submitPaymentAction = of(createAction(PaymentActionType.SubmitPaymentRequested));
-        loadPaymentMethodAction = of(
-            createAction(
-                PaymentMethodActionType.LoadPaymentMethodSucceeded,
-                paymentMethodMock,
-                options,
-            ),
-        );
-
-        store = createCheckoutStore(getCheckoutStoreState());
-
-        jest.spyOn(store, 'dispatch').mockReturnValue(Promise.resolve(store.getState()));
-        jest.spyOn(store.getState().paymentMethods, 'getPaymentMethodOrThrow').mockReturnValue(
-            paymentMethodMock,
-        );
-
-        orderActionCreator = {} as OrderActionCreator;
-        orderActionCreator.submitOrder = jest.fn().mockReturnValue(submitOrderAction);
-
-        paymentActionCreator = {} as PaymentActionCreator;
-        paymentActionCreator.submitPayment = jest.fn().mockReturnValue(submitPaymentAction);
-
-        paymentMethodActionCreator = {} as PaymentMethodActionCreator;
-        paymentMethodActionCreator.loadPaymentMethod = jest
-            .fn()
-            .mockReturnValue(loadPaymentMethodAction);
 
         braintreeVenmoPaymentStrategy = new BraintreeVenmoPaymentStrategy(
-            store,
-            orderActionCreator,
-            paymentActionCreator,
-            paymentMethodActionCreator,
-            braintreePaymentProcessorMock,
+            paymentIntegrationService,
+            braintreeIntegrationService,
         );
+        jest.spyOn(paymentIntegrationService.getState(), 'getPaymentMethodOrThrow').mockReturnValue(
+            getBraintreeVenmo(),
+        );
+        jest.spyOn(paymentIntegrationService.getState(), 'getStoreConfigOrThrow').mockReturnValue(
+            storeConfig,
+        );
+        jest.spyOn(braintreeScriptLoader, 'loadClient').mockResolvedValue({
+            create: jest.fn().mockResolvedValue({
+                request: jest.fn(),
+            }),
+        });
+        jest.spyOn(braintreeIntegrationService, 'getVenmoCheckout').mockResolvedValue({
+            tokenize: jest.fn().mockResolvedValue(tokenizeMock),
+            isBrowserSupported: jest.fn(),
+            teardown: jest.fn(),
+        });
+        jest.spyOn(braintreeIntegrationService, 'initialize');
     });
 
     it('creates an instance of the braintree venmo payment strategy', () => {
@@ -115,17 +97,18 @@ describe('BraintreeVenmoPaymentStrategy', () => {
 
             await braintreeVenmoPaymentStrategy.initialize(options);
 
-            expect(braintreePaymentProcessorMock.initialize).toHaveBeenCalledWith(
+            expect(braintreeIntegrationService.initialize).toHaveBeenCalledWith(
                 paymentMethodMock.clientToken,
             );
-            expect(braintreePaymentProcessorMock.getVenmoCheckout).toHaveBeenCalled();
+            expect(braintreeIntegrationService.getVenmoCheckout).toHaveBeenCalled();
         });
 
         it('throws error if clientToken does not exist', async () => {
             paymentMethodMock.clientToken = undefined;
-            jest.spyOn(store.getState().paymentMethods, 'getPaymentMethodOrThrow').mockReturnValue(
-                paymentMethodMock,
-            );
+            jest.spyOn(
+                paymentIntegrationService.getState(),
+                'getPaymentMethodOrThrow',
+            ).mockReturnValue(paymentMethodMock);
 
             try {
                 await braintreeVenmoPaymentStrategy.initialize(options);
@@ -135,7 +118,7 @@ describe('BraintreeVenmoPaymentStrategy', () => {
         });
 
         it('throw error if getVenmoCheckout fails', async () => {
-            jest.spyOn(braintreePaymentProcessorMock, 'getVenmoCheckout').mockReturnValue(
+            jest.spyOn(braintreeIntegrationService, 'getVenmoCheckout').mockReturnValue(
                 Promise.reject({
                     name: 'notBraintreeError',
                     message: 'my_message',
@@ -149,8 +132,11 @@ describe('BraintreeVenmoPaymentStrategy', () => {
             }
         });
 
-        it('should intialize Venmo with an appropriate config', async () => {
-            jest.spyOn(store.getState().config, 'getStoreConfigOrThrow').mockReturnValue({
+        it('should initialize Venmo with an appropriate config', async () => {
+            jest.spyOn(
+                paymentIntegrationService.getState(),
+                'getStoreConfigOrThrow',
+            ).mockReturnValue({
                 ...storeConfig,
                 checkoutSettings: {
                     ...storeConfig.checkoutSettings,
@@ -162,12 +148,12 @@ describe('BraintreeVenmoPaymentStrategy', () => {
 
             await braintreeVenmoPaymentStrategy.initialize(options);
 
-            expect(braintreePaymentProcessorMock.getVenmoCheckout).toHaveBeenCalledWith({
+            expect(braintreeIntegrationService.getVenmoCheckout).toHaveBeenCalledWith({
                 mobileWebFallBack: true,
             });
         });
 
-        it('should intialize Venmo with providing venmo options', async () => {
+        it('should initialize Venmo with providing venmo options', async () => {
             await braintreeVenmoPaymentStrategy.initialize({
                 ...options,
                 braintreevenmo: {
@@ -175,7 +161,7 @@ describe('BraintreeVenmoPaymentStrategy', () => {
                 },
             });
 
-            expect(braintreePaymentProcessorMock.getVenmoCheckout).toHaveBeenCalledWith({
+            expect(braintreeIntegrationService.getVenmoCheckout).toHaveBeenCalledWith({
                 allowDesktop: true,
                 mobileWebFallBack: true,
             });
@@ -186,51 +172,62 @@ describe('BraintreeVenmoPaymentStrategy', () => {
         let orderRequestBody: OrderRequestBody;
 
         beforeEach(() => {
+            jest.spyOn(paymentIntegrationService, 'submitOrder');
+            jest.spyOn(braintreeIntegrationService, 'getSessionId').mockResolvedValue(
+                'my_session_id',
+            );
             orderRequestBody = getOrderRequestBody();
+            braintreeIntegrationService.getVenmoCheckout = jest.fn(
+                (): Promise<BraintreeVenmoCheckout> =>
+                    Promise.resolve({
+                        tokenize: tokenizeMock,
+                        isBrowserSupported: () => true,
+                        teardown: jest.fn(),
+                    }),
+            );
+        });
+
+        afterEach(() => {
+            clearAllMocks();
         });
 
         it('calls submit order with the order request information', async () => {
             await braintreeVenmoPaymentStrategy.initialize(options);
             await braintreeVenmoPaymentStrategy.execute(orderRequestBody, options);
 
-            expect(orderActionCreator.submitOrder).toHaveBeenCalledWith(
-                omit(orderRequestBody, 'payment'),
-                expect.any(Object),
-            );
-            expect(store.dispatch).toHaveBeenCalledWith(submitOrderAction);
+            expect(paymentIntegrationService.submitOrder).toHaveBeenCalledWith({
+                useStoreCredit: false,
+            });
         });
 
         it('refresh the state if paymentMethod has nonce value', async () => {
             paymentMethodMock.nonce = 'some-nonce';
-            jest.spyOn(store.getState().paymentMethods, 'getPaymentMethodOrThrow').mockReturnValue(
-                paymentMethodMock,
-            );
 
             await braintreeVenmoPaymentStrategy.initialize(options);
             await braintreeVenmoPaymentStrategy.execute(orderRequestBody, options);
 
-            expect(paymentMethodActionCreator.loadPaymentMethod).toHaveBeenCalledTimes(1);
-            expect(braintreePaymentProcessorMock.initialize).toHaveBeenCalledTimes(1);
-            expect(orderActionCreator.submitOrder).toHaveBeenCalledTimes(1);
-            expect(paymentActionCreator.submitPayment).toHaveBeenCalledTimes(1);
+            expect(paymentIntegrationService.loadPaymentMethod).toHaveBeenCalledTimes(1);
+            expect(braintreeIntegrationService.initialize).toHaveBeenCalledTimes(1);
+            expect(paymentIntegrationService.submitOrder).toHaveBeenCalledTimes(1);
+            expect(paymentIntegrationService.submitPayment).toHaveBeenCalledTimes(1);
         });
 
         it('pass the options to submitOrder', async () => {
             await braintreeVenmoPaymentStrategy.initialize(options);
             await braintreeVenmoPaymentStrategy.execute(orderRequestBody, options);
 
-            expect(orderActionCreator.submitOrder).toHaveBeenCalledWith(
-                expect.any(Object),
-                options,
-            );
+            expect(paymentIntegrationService.submitOrder).toHaveBeenCalledWith({
+                useStoreCredit: false,
+            });
         });
 
         it('does not call braintreeVenmoCheckout.tokenize if a nonce is present', async () => {
             paymentMethodMock.nonce = 'some-nonce';
 
-            jest.spyOn(store.getState().paymentMethods, 'getPaymentMethodOrThrow').mockReturnValue(
-                paymentMethodMock,
-            );
+            jest.spyOn(
+                paymentIntegrationService.getState(),
+                'getPaymentMethodOrThrow',
+            ).mockReturnValue(paymentMethodMock);
 
             const expected = expect.objectContaining({
                 paymentData: {
@@ -250,8 +247,7 @@ describe('BraintreeVenmoPaymentStrategy', () => {
             await braintreeVenmoPaymentStrategy.execute(orderRequestBody, options);
 
             expect(tokenizeMock).not.toHaveBeenCalled();
-            expect(paymentActionCreator.submitPayment).toHaveBeenCalledWith(expected);
-            expect(store.dispatch).toHaveBeenCalledWith(submitPaymentAction);
+            expect(paymentIntegrationService.submitPayment).toHaveBeenCalledWith(expected);
         });
 
         it('throw error after user closed modal window', async () => {
@@ -266,7 +262,7 @@ describe('BraintreeVenmoPaymentStrategy', () => {
                 ),
             );
 
-            braintreePaymentProcessorMock.getVenmoCheckout = jest.fn(
+            braintreeIntegrationService.getVenmoCheckout = jest.fn(
                 (): Promise<BraintreeVenmoCheckout> =>
                     Promise.resolve({
                         tokenize: tokenizeMockError,
@@ -280,7 +276,7 @@ describe('BraintreeVenmoPaymentStrategy', () => {
             await expect(
                 braintreeVenmoPaymentStrategy.execute(orderRequestBody, options),
             ).rejects.toEqual(expect.any(PaymentMethodCancelledError));
-            expect(orderActionCreator.submitOrder).not.toHaveBeenCalled();
+            expect(paymentIntegrationService.submitOrder).not.toHaveBeenCalled();
         });
 
         it('throw error after tokenize error', async () => {
@@ -294,7 +290,7 @@ describe('BraintreeVenmoPaymentStrategy', () => {
                 ),
             );
 
-            braintreePaymentProcessorMock.getVenmoCheckout = jest.fn(
+            braintreeIntegrationService.getVenmoCheckout = jest.fn(
                 (): Promise<BraintreeVenmoCheckout> =>
                     Promise.resolve({
                         tokenize: tokenizeMockError,
@@ -308,7 +304,7 @@ describe('BraintreeVenmoPaymentStrategy', () => {
             await expect(
                 braintreeVenmoPaymentStrategy.execute(orderRequestBody, options),
             ).rejects.toEqual(expect.any(PaymentMethodFailedError));
-            expect(orderActionCreator.submitOrder).not.toHaveBeenCalled();
+            expect(paymentIntegrationService.submitOrder).not.toHaveBeenCalled();
         });
 
         it('throw error when no payment options exist', async () => {
@@ -320,17 +316,17 @@ describe('BraintreeVenmoPaymentStrategy', () => {
                 expect(error).toEqual(expect.any(PaymentArgumentInvalidError));
             }
 
-            expect(orderActionCreator.submitOrder).not.toHaveBeenCalled();
+            expect(paymentIntegrationService.submitOrder).not.toHaveBeenCalled();
         });
     });
 
     describe('#deinitialize()', () => {
         it('calls deinitialize in the braintree payment processor', async () => {
-            braintreePaymentProcessorMock.deinitialize = jest.fn(() => Promise.resolve());
+            braintreeIntegrationService.teardown = jest.fn(() => Promise.resolve());
 
             await braintreeVenmoPaymentStrategy.deinitialize();
 
-            expect(braintreePaymentProcessorMock.deinitialize).toHaveBeenCalled();
+            expect(braintreeIntegrationService.teardown).toHaveBeenCalled();
         });
     });
 

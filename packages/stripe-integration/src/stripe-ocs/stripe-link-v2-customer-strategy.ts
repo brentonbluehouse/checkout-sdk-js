@@ -60,7 +60,7 @@ export default class StripeLinkV2CustomerStrategy implements CustomerStrategy {
         options: CustomerInitializeOptions & WithStripeOCSCustomerInitializeOptions,
     ): Promise<void> {
         const { stripeocs } = options || {};
-
+        console.log(2123, options);
         if (!stripeocs) {
             throw new InvalidArgumentError(
                 `Unable to proceed because "options" argument is not provided.`,

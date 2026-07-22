@@ -194,21 +194,6 @@ describe('BraintreePaypalWalletService', () => {
             );
         });
 
-        it('includes the buyer email in the billing address query param', async () => {
-            await service.proxyTokenizationPayment(authorizeData, methodId, cartId);
-
-            const [inputData] = (
-                walletButtonIntegrationService.getRedirectToCheckoutUrl as jest.Mock
-            ).mock.calls[0] as [{ queryParams: Array<{ key: string; value: string }> }];
-            const billingAddressParam = inputData.queryParams.find(
-                (param) => param.key === 'billing_address',
-            );
-
-            expect(JSON.parse(decodeURIComponent(billingAddressParam?.value ?? ''))).toEqual(
-                expect.objectContaining({ email: getTokenizePayload().details.email }),
-            );
-        });
-
         it('redirects the buyer to the external checkout url', async () => {
             await service.proxyTokenizationPayment(authorizeData, methodId, cartId);
 

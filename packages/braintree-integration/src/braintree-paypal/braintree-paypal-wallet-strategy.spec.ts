@@ -256,16 +256,12 @@ describe('BraintreePaypalWalletStrategy', () => {
             });
         });
 
-        it('renders the Braintree PayPal PayLater button with the gold color', async () => {
+        it('does not render the Braintree PayPal PayLater button', async () => {
             await strategy.initialize(initializationOptions);
 
-            expect(paypalSdkMock.Buttons).toHaveBeenCalledWith({
-                env: 'sandbox',
-                fundingSource: paypalSdkMock.FUNDING.PAYLATER,
-                style: { shape: 'rect', height: 45, color: 'gold' },
-                createOrder: expect.any(Function),
-                onApprove: expect.any(Function),
-            });
+            expect(paypalSdkMock.Buttons).not.toHaveBeenCalledWith(
+                expect.objectContaining({ fundingSource: paypalSdkMock.FUNDING.PAYLATER }),
+            );
         });
 
         it('renders the Braintree PayPal button in production when not in test mode', async () => {

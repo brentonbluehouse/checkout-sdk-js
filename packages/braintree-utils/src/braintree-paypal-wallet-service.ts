@@ -90,7 +90,6 @@ export default class BraintreePaypalWalletService {
         const tokenizePayload = await braintreePaypalCheckout.tokenizePayment(authorizeData);
         const { details, nonce } = tokenizePayload;
 
-        const billingAddress = this.braintreeIntegrationService.mapToLegacyBillingAddress(details);
         const shippingAddress =
             this.braintreeIntegrationService.mapToLegacyShippingAddress(details);
 
@@ -104,10 +103,6 @@ export default class BraintreePaypalWalletService {
                 { key: 'payment_type', value: 'paypal' },
                 { key: 'action', value: 'set_external_checkout' },
                 { key: 'provider', value: methodId },
-                {
-                    key: 'billing_address',
-                    value: encodeURIComponent(JSON.stringify(billingAddress)),
-                },
                 {
                     key: 'shipping_address',
                     value: encodeURIComponent(JSON.stringify(shippingAddress)),

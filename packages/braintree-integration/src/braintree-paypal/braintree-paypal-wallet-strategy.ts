@@ -6,7 +6,6 @@ import {
     BraintreePaypalWalletService,
     isBraintreeError,
     PaypalAuthorizeData,
-    PaypalButtonStyleColorOption,
 } from '@bigcommerce/checkout-sdk/braintree-utils';
 import {
     CheckoutButtonInitializeOptions,
@@ -111,41 +110,27 @@ export default class BraintreePaypalWalletStrategy implements CheckoutButtonStra
             return;
         }
 
-        const fundingSources = [paypal.FUNDING.PAYPAL, paypal.FUNDING.PAYLATER];
-
-        let hasRenderedButton = false;
-
-        fundingSources.forEach((fundingSource) => {
-            const buttonStyle =
-                fundingSource === paypal.FUNDING.PAYLATER
-                    ? { ...getValidButtonStyle(style), color: PaypalButtonStyleColorOption.GOLD }
-                    : getValidButtonStyle(style);
-
-            const paypalButtonRender = paypal.Buttons({
-                env: testMode ? 'sandbox' : 'production',
-                fundingSource,
-                style: buttonStyle,
-                createOrder: () => this.setupPayment(braintreepaypal, intent),
-                onApprove: (authorizeData: PaypalAuthorizeData) =>
-                    this.tokenizePayment(
-                        authorizeData,
-                        methodId,
-                        braintreepaypal.cartId,
-                        braintreepaypal.onAuthorizeError,
-                    ),
-            });
-
-            if (paypalButtonRender.isEligible()) {
-                paypalButtonRender.render(`#${containerId}`);
-                hasRenderedButton = true;
-            }
+        const paypalButtonRender = paypal.Buttons({
+            env: testMode ? 'sandbox' : 'production',
+            fundingSource: paypal.FUNDING.PAYPAL,
+            style: getValidButtonStyle(style),
+            createOrder: () => this.setupPayment(braintreepaypal, intent),
+            onApprove: (authorizeData: PaypalAuthorizeData) =>
+                this.tokenizePayment(
+                    authorizeData,
+                    methodId,
+                    braintreepaypal.cartId,
+                    braintreepaypal.onAuthorizeError,
+                ),
         });
 
-        if (
-            !hasRenderedButton &&
-            onEligibilityFailure &&
-            typeof onEligibilityFailure === 'function'
-        ) {
+        if (paypalButtonRender.isEligible()) {
+            paypalButtonRender.render(`#${containerId}`);
+
+            return;
+        }
+
+        if (onEligibilityFailure && typeof onEligibilityFailure === 'function') {
             onEligibilityFailure();
         }
     }
